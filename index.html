@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Esparta">
+<meta name="theme-color" content="#050912">
+<title>ESPARTA | Futbol Pro</title>
+<link id="manifest-link" rel="manifest">
+<style>
+  :root {
+    --bg: #050912; --card: #0c1422; --card2: #131f34;
+    --accent: #00b0ff; --accent-dark: #0077c2; --accent-glow: rgba(0, 176, 255, 0.16);
+    --text: #f0f6fc; --muted: #8b9bb4;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: env(safe-area-inset-top) 14px calc(88px + env(safe-area-inset-bottom)) 14px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 10px 0; border-bottom: 1px solid #19263d; margin-bottom: 13px; }
+  h1 { margin: 0; font-size: 20px; letter-spacing: 2px; font-weight: 900; color: var(--accent); }
+  .badge { background: var(--card2); padding: 5px 10px; border-radius: 20px; font-size: 11px; color: var(--accent); font-weight: 700; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid #1b2942; }
+  .card h2 { margin: 0 0 10px 0; font-size: 16px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+  .card h3 { margin: 10px 0 6px 0; font-size: 14px; color: var(--accent); }
+  p, li { font-size: 13.5px; line-height: 1.5; color: #d6e2f0; }
+  ul { padding-left: 18px; margin: 6px 0; }
+  li { margin-bottom: 6px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 9px 0 4px 0; }
+  input, select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #233554; background: var(--card2); color: #fff; font-size: 14px; outline: none; }
+  button.btn { width: 100%; padding: 12px; border-radius: 12px; border: none; background: var(--accent); color: #030e1c; font-weight: 800; font-size: 14px; margin-top: 10px; cursor: pointer; }
+  button.btn-sec { background: var(--card2); color: var(--accent); border: 1px solid #233554; }
+  button.btn-sleep { background: linear-gradient(135deg, #0066b2, #00b0ff); color: #fff; font-size: 15px; padding: 14px; }
+  button.btn-wake { background: linear-gradient(135deg, #ef6c00, #ffb74d); color: #1a0d00; font-size: 15px; padding: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .stat-box { background: var(--card2); padding: 10px 6px; border-radius: 12px; text-align: center; border: 1px solid #1f304d; }
+  .stat-val { font-size: 16px; font-weight: 800; color: var(--accent); }
+  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .pill-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+  .pill { padding: 7px 12px; border-radius: 20px; background: var(--card2); color: var(--muted); font-size: 12.5px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; cursor: pointer; }
+  .pill.active { background: var(--accent-glow); color: var(--accent); border-color: var(--accent); }
+  .seg-control { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .seg-btn { padding: 10px; border-radius: 12px; background: var(--card2); color: var(--muted); border: 1px solid #1f304d; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .seg-btn.active { background: var(--accent); color: #030e1c; border-color: var(--accent); }
+  .streak-card { background: linear-gradient(135deg, #0e1a2e, #132542); border: 1px solid #1f3b66; border-radius: 16px; padding: 13px; margin-bottom: 12px; }
+  .streak-top { display: flex; justify-content: space-between; align-items: center; }
+  .streak-num { font-size: 22px; font-weight: 900; color: #fff; }
+  .streak-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .shield-pill { background: rgba(0, 176, 255, 0.14); border: 1px solid var(--accent); color: var(--accent); padding: 6px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .milestone-bar { display: flex; gap: 6px; margin-top: 10px; }
+  .ms-badge { flex: 1; text-align: center; padding: 5px 2px; border-radius: 8px; font-size: 10px; background: #0a111f; color: var(--muted); border: 1px solid #1b2942; font-weight: 700; }
+  .ms-badge.unlocked { background: rgba(0, 176, 255, 0.18); color: var(--accent); border-color: var(--accent); }
+  .task { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; background: var(--card2); border-radius: 12px; margin-bottom: 7px; }
+  .task-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .task input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+  .task.done span { text-decoration: line-through; color: var(--muted); }
+  .del-x { color: var(--muted); font-size: 15px; padding: 0 4px; cursor: pointer; }
+  .add-row { display: flex; gap: 8px; margin-top: 8px; }
+  .add-row input { flex: 1; padding: 9px 11px; }
+  .add-row button { width: auto; margin-top: 0; padding: 0 14px; }
+  .fifa-wrap { display: flex; justify-content: center; margin: 6px 0 14px 0; }
+  .fifa-card { width: 245px; min-height: 350px; padding: 20px 18px 24px 18px; border-radius: 26px 26px 95px 95px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 12px 30px rgba(0,0,0,0.65); border: 2.5px solid; }
+  .tier-bronze { background: linear-gradient(155deg, #4e3322 0%, #8c5a3c 45%, #3d2516 100%); border-color: #d49b72; color: #fff4eb; }
+  .tier-silver { background: linear-gradient(155deg, #3c4654 0%, #9aa8b8 48%, #2b333e 100%); border-color: #e2ecf5; color: #ffffff; }
+  .tier-gold { background: linear-gradient(155deg, #5c4308 0%, #e6b83a 45%, #735309 100%); border-color: #ffe885; color: #fffdf0; box-shadow: 0 10px 32px rgba(230, 184, 58, 0.35); }
+  .fifa-top { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
+  .fifa-left { text-align: center; line-height: 1.05; }
+  .fifa-ovr { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
+  .fifa-pos { font-size: 14px; font-weight: 800; text-transform: uppercase; margin-top: 2px; }
+  .fifa-tier-tag { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,0.35); margin-top: 4px; display: inline-block; }
+  .fifa-photo { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; border: 2.5px solid rgba(255,255,255,0.6); background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-size: 42px; cursor: pointer; }
+  .fifa-name { font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin: 8px 0 6px 0; border-bottom: 1.5px solid rgba(255,255,255,0.3); width: 90%; text-align: center; padding-bottom: 4px; }
+  .fifa-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; width: 88%; font-size: 13px; font-weight: 800; }
+  .fifa-stat-row { display: flex; justify-content: space-between; }
+  .fifa-stat-row span:last-child { opacity: 0.85; font-weight: 600; }
+  .fifa-feet { margin-top: 10px; font-size: 11px; font-weight: 700; background: rgba(0,0,0,0.28); padding: 4px 10px; border-radius: 12px; }
+  .star-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
+  .stars span { font-size: 20px; cursor: pointer; color: #364866; padding: 0 2px; }
+  .stars span.on { color: #00b0ff; }
+  .science-tag { display: inline-block; background: var(--accent-glow); color: var(--accent); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; margin-bottom: 8px; }
+  .chat-box { height: 265px; overflow-y: auto; background: #070c17; border: 1px solid #1b2942; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; }
+  .msg.ai { background: var(--card2); color: #e6f0fa; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--accent); color: #030e1c; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat-input-row { display: flex; gap: 8px; margin-top: 10px; }
+  .chat-input-row input { flex: 1; }
+  .chat-input-row button { width: auto; margin-top: 0; padding: 0 16px; }
+  .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #1b2942; }
+  #onboard-modal { position: fixed; inset: 0; background: rgba(4, 7, 14, 0.98); z-index: 999; display: none; overflow-y: auto; padding: 18px; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(8, 13, 24, 0.96); backdrop-filter: blur(12px); border-top: 1px solid #1b2942; display: flex; justify-content: space-around; padding: 9px 0 calc(9px + env(safe-area-inset-bottom)) 0; }
+  .nav-btn { background: none; border: none; color: var(--muted); font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-weight: 600; }<script>
+const manifest = {
+  name: "Esparta Futbol Pro", short_name: "Esparta", start_url: ".", display: "standalone",
+  background_color: "#050912", theme_color: "#050912",
+  icons: [{ src: "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050912'/><text x='50' y='68' font-size='55' text-anchor='middle'>⚔️</text></svg>", sizes: "512x512", type: "image/svg+xml" }]
+};
+document.getElementById('manifest-link').setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest)));
+
+let htmlUI = `
+<div id="onboard-modal">
+  <div class="card" style="max-width:420px; margin:0 auto;">
+    <h2>⚔️ Prueba de Ingreso ESPARTA</h2>
+    <p style="font-size:12.5px; color:var(--muted);">Coach Ferguson evaluará tu nivel actual (1 a 99) para entregarte tu primera carta:</p>
+    <div class="grid-2">
+      <div><label>Tu Apodo</label><input type="text" id="ob-nombre" placeholder="Ej. Cuervo"></div>
+      <div><label>Posición</label>
+        <select id="ob-pos">
+          <option value="DC">Delantero (DC)</option>
+          <option value="MCO" selected>Mediocampista (MCO)</option>
+          <option value="DFC">Defensa (DFC)</option>
+          <option value="POR">Portero (POR)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div><label>Edad</label><input type="number" id="ob-edad" value="16"></div>
+      <div><label>Peso (kg)</label><input type="number" id="ob-peso" value="65"></div>
+      <div><label>Altura (cm)</label><input type="number" id="ob-altura" value="175"></div>
+    </div>
+    <label>1. Explosividad y arranque (primeros 10-15m):</label>
+    <select id="q-ri">
+      <option value="1">Nivel 1: Me cuesta arrancar rápido en espacios cortos</option>
+      <option value="2">Nivel 2: Velocidad normal, pierdo en carreras largas</option>
+      <option value="3" selected>Nivel 3: Buen arranque y ritmo competitivo</option>
+      <option value="4">Nivel 4: Muy explosivo, gano casi todos los piques</option>
+      <option value="5">Nivel 5: Velocidad de élite, imparable al espacio</option>
+    </select>
+    <label>2. Potencia y distancia de tiro:</label>
+    <select id="q-ti">
+      <option value="1">Nivel 1: Me cuesta llegar al arco desde fuera del área</option>
+      <option value="2">Nivel 2: Llego bien desde el borde del área (16m)</option>
+      <option value="3" selected>Nivel 3: Pego firme desde 20-25m y hago cambios largos</option>
+      <option value="4">Nivel 4: Tiro potente y colocado desde 25-30m</option>
+      <option value="5">Nivel 5: Máxima potencia y efecto con ambos perfiles</option>
+    </select>
+    <label>3. Visión y precisión de pase:</label>
+    <select id="q-pa">
+      <option value="1">Nivel 1: Solo pases cortos seguros sin presión</option>
+      <option value="2">Nivel 2: Buen pase corto, fallo en pases largos</option>
+      <option value="3" selected>Nivel 3: Filtro balones y juego a 2 toques bien</option>
+      <option value="4">Nivel 4: Gran visión, rompo líneas bajo presión</option>
+      <option value="5">Nivel 5: Precisión quirúrgica en corto y largo</option>
+    </select>
+    <label>4. Regate y control de balón:</label>
+    <select id="q-de">
+      <option value="1">Nivel 1: Se me va largo el control bajo presión</option>
+      <option value="2">Nivel 2: Control básico, evito el 1 contra 1</option>
+      <option value="3" selected>Nivel 3: Buen control orientado y salgo de marcas</option>
+      <option value="4">Nivel 4: Encaro y gano duelos 1v1 con frecuencia</option>
+      <option value="5">Nivel 5: Control pegado al pie y desequilibrio total</option>
+    </select>
+    <label>5. Resistencia 90 min y choque físico:</label>
+    <select id="q-fis">
+      <option value="1">Nivel 1: Me canso rápido antes del medio tiempo</option>
+      <option value="2">Nivel 2: Aguanto 60 min y pierdo choques fuertes</option>
+      <option value="3" selected>Nivel 3: Aguanto todo el partido a buen ritmo</option>
+      <option value="4">Nivel 4: Muy fuerte al choque y corro hasta el min 90</option>
+      <option value="5">Nivel 5: Motor físico incansable y dominio corporal</option>
+    </select>
+    <div class="grid-2">
+      <div><label>Pie Derecho (1-5 ★)</label><select id="ob-der"><option value="1">1 ★</option><option value="2">2 ★</option><option value="3">3 ★</option><option value="4" selected>4 ★</option><option value="5">5 ★</option></select></div>
+      <div><label>Pie Izquierdo (1-5 ★)</label><select id="ob-izq"><option value="1">1 ★</option><option value="2" selected>2 ★</option><option value="3">3 ★</option><option value="4">4 ★</option><option value="5">5 ★</option></select></div>
+    </div>
+    <button class="btn" onclick="finalizarTest()">Calcular Mi Carta FIFA</button>
+  </div>
+</div>
+<header><h1>⚔️ ESPARTA</h1><div class="badge" id="header-info">Cargando...</div></header>
+`;
+
+  .nav-btn.active { color: var(--accent); }
+  .nav-icon { font-size: 19px; }
+</style>
+</head>
+<body>
+<div id="app-root"></htmlUI += `
+<div id="sec-rutina" class="section active">
+  <div class="streak-card">
+    <div class="streak-top">
+      <div><div class="streak-num">🔥 <span id="streak-val">0</span> Días de Racha</div><div class="streak-sub" id="streak-msg">Completa tus ejercicios de hoy para sumar</div></div>
+      <button class="shield-pill" id="btn-shield" onclick="usarEscudo()">🛡️ Escudo: 1</button>
+    </div>
+    <div class="milestone-bar">
+      <div class="ms-badge" id="ms-3">🔥 3d<br>+1 FIS</div>
+      <div class="ms-badge" id="ms-7">🛡️ 7d<br>+1 RI</div>
+      <div class="ms-badge" id="ms-14">⚔️ 14d<br>+1 MED</div>
+      <div class="ms-badge" id="ms-30">👑 30d<br>+2 MED</div>
+    </div>
+  </div>
+  <div class="pill-row" id="day-pills"></div>
+  <div class="card">
+    <h2>⚽ Sesión 1: Mañana / Físico</h2>
+    <div id="list-s1"></div>
+    <div class="add-row"><input type="text" id="add-s1" placeholder="Añadir ejercicio a Sesión 1..."><button class="btn" onclick="agregarEjercicio(1)">+</button></div>
+  </div>
+  <div id="s2-container"></div>
+</div>
+
+<div id="sec-lab" class="section">
+  <div class="seg-control">
+    <button class="seg-btn active" id="btn-seg-plio" onclick="switchLab('plio')">⚡ Pliometría Científica</button>
+    <button class="seg-btn" id="btn-seg-iq" onclick="switchLab('iq')">🧠 IQ Futbolístico</button>
+  </div>
+  <div id="lab-plio">
+    <div class="card">
+      <span class="science-tag">🔬 PROTOCOLO CIENTÍFICO (CICLO SSC)</span>
+      <h2>Reglas Reales de Pliometría</h2>
+      <div class="grid-2" style="margin:8px 0;">
+        <div class="stat-box"><div class="stat-val">&lt; 250 ms</div><div class="stat-lbl">Contacto en suelo (como pisar lava)</div></div>
+        <div class="stat-box"><div class="stat-val">90 - 120s</div><div class="stat-lbl">Descanso obligatorio entre series</div></div>
+      </div>
+      <ul>
+        <li><b>Límite exacto:</b> <span id="plio-limit-txt">60-80</span> saltos por sesión, máx. 2 veces/semana. Hacer más fatiga el sistema nervioso y te vuelve más lento.</li>
+        <li><b>Siempre al inicio:</b> Se entrena descansado después de calentar, nunca agotado.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>🎯 Progresión en 3 Fases</h2>
+      <div class="pill-row">
+        <div class="pill active" onclick="verFasePlio(1, this)">Fase 1: Frenado</div>
+        <div class="pill" onclick="verFasePlio(2, this)">Fase 2: Impulso</div>
+        <div class="pill" onclick="verFasePlio(3, this)">Fase 3: Reactividad</div>
+      </div>
+      <div id="plio-detalle"></div>
+    </div>
+  </div>
+  <div id="lab-iq" style="display:none;">
+    <div class="card">
+      <h2>🧠 IQ Táctico: <span id="iq-pos-title" style="color:var(--accent);">Posición</span></h2>
+      <p style="font-size:12.5px; color:var(--muted);">Conceptos cognitivos de Coach Ferguson para pensar 2 segundos antes que el rival:</p>
+      <div id="iq-content"></div>
+    </div>
+  </div>
+</div>
+
+<div id="sec-energia" class="section">
+  <div class="card"><h2>🌙 Rastreador de Sueño</h2><div id="sleep-ui"></div><p id="sleep-last" style="font-size:12px; color:var(--muted); margin-bottom:0;"></p></div>
+  <div class="card">
+    <h2>🔥 Combustible Diario (<span id="cal-mode-lbl">1 Sesión</span>)</h2>
+    <div class="grid-3">
+      <div class="stat-box"><div class="stat-val" id="stat-cal">--</div><div class="stat-lbl">Calorías / día</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-agua">-- L</div><div class="stat-lbl">Agua / día</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-prot">-- g</div><div class="stat-lbl">Proteína / día</div></div>
+    </div>
+    <p style="font-size:11.5px; color:var(--muted); margin-bottom:0;">*Calculado según tu edad, peso y si hoy haces 1 o 2 entrenamientos.</p>
+  </div>
+  <div class="card">
+    <h2>🥗 Comida Saludable de Futbolista</h2>
+    <div class="pill-row">
+      <div class="pill active" onclick="verComida('pre', this)">Antes de entrenar</div>
+      <div class="pill" onclick="verComida('post', this)">Después (Recuperar)</div>
+      <div class="pill" onclick="verComida('partido', this)">Día de partido</div>
+    </div>
+    <div id="comida-detalle"></div>
+  </div>
+</div>
+
+<div id="sec-coach" class="section">
+  <div class="card">
+    <h2>💬 Coach Ferguson</h2>
+    <div class="pill-row">
+      <div class="pill" onclick="preguntaRapida('¿Cómo mejorar mi explosividad en los primeros 5 metros?')">⚡ Arranque 5m</div>
+      <div class="pill" onclick="preguntaRapida('¿Cómo entreno mi pie más débil?')">🦶 Pie débil</div>
+      <div class="pill" onclick="preguntaRapida('¿Qué debo comer hoy según mis calorías?')">🥗 Qué comer</div>
+    </div>
+    <div class="chat-box" id="chat-box"><div class="msg ai">Soy <b>Coach Ferguson</b>. Tengo tu carta, edad, peso y posición. Pregúntame sobre explosividad, músculos, pliometría, pie débil o táctica.</div></div>
+    <div class="chat-input-row"><input type="text" id="chat-input" placeholder="Escribe tu pregunta..." onkeypress="if(event.key==='Enter') enviarChat()"><button class="btn" onclick="enviarChat()">Enviar</button></div>
+  </div>
+</div>
+`;
+htmlUI += `
+<div id="sec-perfil" class="section">
+  <div class="fifa-wrap">
+    <div class="fifa-card tier-bronze" id="fifa-card-box">
+      <div class="fifa-top">
+        <div class="fifa-left">
+          <div class="fifa-ovr" id="card-ovr">60</div>
+          <div class="fifa-pos" id="card-pos">MCO</div>
+          <div class="fifa-tier-tag" id="card-tier">BRONCE</div>
+        </div>
+        <label for="photo-upload" id="card-photo-wrap" style="margin:0;"><div class="fifa-photo">⚽</div></label>
+        <input type="file" id="photo-upload" accept="image/*" style="display:none;" onchange="cargarFoto(event)">
+      </div>
+      <div class="fifa-name" id="card-name">GUERRERO</div>
+      <div class="fifa-stats">
+        <div class="fifa-stat-row"><span id="st-ri">60</span><span>RI</span></div>
+        <div class="fifa-stat-row"><span id="st-re">60</span><span>RE</span></div>
+        <div class="fifa-stat-row"><span id="st-ti">60</span><span>TI</span></div>
+        <div class="fifa-stat-row"><span id="st-de">60</span><span>DE</span></div>
+        <div class="fifa-stat-row"><span id="st-pa">60</span><span>PA</span></div>
+        <div class="fifa-stat-row"><span id="st-fis">60</span><span>FIS</span></div>
+      </div>
+      <div class="fifa-feet">DER <span id="card-der">4</span>★ • IZQ <span id="card-izq">2</span>★</div>
+    </div>
+  </div>
+  <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:-6px;">Toca el círculo de la carta para poner tu foto • Plata: 65+ • Oro: 75+</p>
+  <div class="card">
+    <h2>⚽ Récord de Dominadas (Toques)</h2>
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="stat-box"><div class="stat-val" id="dom-rank">🪵 Recluta</div><div class="stat-lbl">Rango actual</div></div>
+      <div class="stat-box"><div class="stat-val" id="dom-best">0</div><div class="stat-lbl">Máximo sin caer</div></div>
+    </div>
+    <div class="add-row"><input type="number" id="in-dominadas" placeholder="Nuevo récord de dominadas..."><button class="btn" onclick="guardarDominadas()">Guardar</button></div>
+  </div>
+  <div class="card">
+    <h2>🦶 Sensación con Cada Pie y Datos</h2>
+    <div class="star-row"><span>Pie Derecho:</span><div class="stars" id="stars-der"></div></div>
+    <div class="star-row"><span>Pie Izquierdo:</span><div class="stars" id="stars-izq"></div></div>
+    <div class="grid-2">
+      <div><label>Apodo</label><input type="text" id="in-nombre"></div>
+      <div><label>Posición</label><select id="in-pos"><option value="DC">Delantero (DC)</option><option value="MCO">Mediocampista (MCO)</option><option value="DFC">Defensa (DFC)</option><option value="POR">Portero (POR)</option></select></div>
+    </div>
+    <div class="grid-3">
+      <div><label>Edad</label><input type="number" id="in-edad"></div>
+      <div><label>Peso (kg)</label><input type="number" id="in-peso"></div>
+      <div><label>Altura (cm)</label><input type="number" id="in-altura"></div>
+    </div>
+    <label>Clave API Gemini (Opcional)</label>
+    <input type="password" id="in-apikey" placeholder="Dejar vacío para usar Ferguson integrado">
+    <button class="btn" onclick="guardarPerfil()">Actualizar Ficha</button>
+  </div>
+  <div class="card">
+    <h2>🔔 Notificaciones iPhone</h2>
+    <div class="switch-row"><span>⚽ Recordatorio de Entrenamiento</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div>
+    <div class="switch-row"><span>💧 Aviso de Hidratación</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div>
+    <div class="switch-row"><span>🌙 Hora de Dormir (8h meta)</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div>
+    <button class="btn btn-sec" onclick="probarNotificacion()">Probar Notificación Ahora</button>
+  </div>
+</div>
+<nav>
+  <button class="nav-btn active" onclick="tab('rutina', this)"><span class="nav-icon">⚽</span>Rutina</button>
+  <button class="nav-btn" onclick="tab('lab', this)"><span class="nav-icon">⚡</span>Lab / IQ</button>
+  <button class="nav-btn" onclick="tab('energia', this)"><span class="nav-icon">🔋</span>Energía</button>
+  <button class="nav-btn" onclick="tab('coach', this)"><span class="nav-icon">💬</span>Ferguson</button>
+  <button class="nav-btn" onclick="tab('perfil', this)"><span class="nav-icon">👤</span>Perfil</button>
+</nav>
+`;
+document.getElementById('app-root').innerHTML = htmlUI;const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+const RUTINA_BASE = {
+  Lun: { s1: ["Movilidad de cadera (8 min)", "Sprints 10m + cambios dirección (4x4)", "Fuerza piernas: sentadilla búlgara"], s2: ["Control orientado contra pared", "30 tiros a puerta con ambos pies"] },
+  Mar: { s1: ["Activación core y glúteo", "Pliometría reactiva (<250ms, descanso 90s)", "Estabilidad tobillo y rodilla"], s2: ["Conducción en eslalon", "Dominadas y control aéreo"] },
+  Mié: { s1: ["Trote suave regenerativo", "Core anti-rotación (plancha lateral)"], s2: ["Pase largo con pie bueno y débil", "Toma de decisiones"] },
+  Jue: { s1: ["Piques explosivos (5m a 15m)", "Peso muerto rumano + push-ups"], s2: ["Regate 1v1 conos + golpeo", "Circuito agilidad"] },
+  Vie: { s1: ["Movilidad suave", "3 sprints cortos al 80%"], s2: ["Toques técnicos suaves", "Visualización táctica"] },
+  Sáb: { s1: ["Día de partido o reto físico", "Descarga muscular"], s2: ["Análisis y recuperación"] },
+  Dom: { s1: ["Descanso activo: caminata suave", "Sueño y recuperación"], s2: ["Planificar semana"] }
+};
+const PLIO_FASES = {
+  1: { titulo: "Fase 1: Frenado (Sem 1-2)", desc: "Caídas suaves sobre punta del pie, amortiguando con rodilla y cadera alineadas.", tip: "Aterrizajes silenciosos antes de buscar altura." },
+  2: { titulo: "Fase 2: Impulso (Sem 3-6)", desc: "Conecta frenado con salto inmediato. Pogos de tobillo y saltos al cajón.", tip: "Descansa 90-120 seg entre series." },
+  3: { titulo: "Fase 3: Reactividad (Sem 7+)", desc: "Contacto ultrarrápido (<250 ms), como pisar brasas calientes.", tip: "Si notas fatiga, corta la sesión." }
+};
+const IQ_POR_POS = {
+  DC: ["<b>Escaneo previo:</b> Mira sobre el hombro antes de recibir.", "<b>Espacio ciego:</b> Muévete a la espalda del central.", "<b>Primer toque:</b> Orienta hacia ángulo de tiro."],
+  MCO: ["<b>Entre líneas:</b> Ubícate entre medios y defensas perfilado.", "<b>Cambio de orientación:</b> Lleva el balón al lado débil rival.", "<b>Pase con ventaja:</b> Entrega al pie bueno del compañero."],
+  DFC: ["<b>Perfil corporal:</b> Oriéntate de lado para ver balón y delantero.", "<b>Temporización:</b> Aguanta distancia sin tirarte a lo loco.", "<b>Salida limpia:</b> Levanta la cabeza antes de pasar."],
+  POR: ["<b>Comunicación:</b> Ordena tu defensa antes del centro.", "<b>Posicionamiento:</b> Ajusta tu ángulo según el tirador.", "<b>Inicio rápido:</b> Lee si conviene contraataque o pausa."]
+};
+const COMIDAS = {
+  pre: "<b>1.5-2h antes:</b> Avena con plátano o pan integral con huevo. Evita grasas pesadas.",
+  post: "<b>Al terminar:</b> Proteína + carbohidrato (pollo/atún con arroz o papa).",
+  partido: "<b>Día de partido:</b> Arroz o pasta moderada antes, hidratación constante y fruta ligera."
+};
+let state = JSON.parse(localStorage.getItem("esparta_v1") || "null") || {
+  onboarded: false, nombre: "Guerrero", pos: "MCO", edad: 16, peso: 65, altura: 175,
+  stats: { ri: 60, re: 60, ti: 60, de: 60, pa: 60, fis: 60 },
+  der: 4, izq: 2, foto: "", dominadas: 0, racha: 0, escudos: 1,
+  hitos: { d3: false, d7: false, d14: false, d30: false },
+  diaActual: "Lun", completados: {}, extraEjercicios: {},
+  sleep: { estado: "despierto", inicio: null, ultimaHoras: null }, apiKey: ""
+};
+function guardarEstado() { localStorage.setItem("esparta_v1", JSON.stringify(state)); }
+function calcularOVR() { const s = state.stats; return Math.min(99, Math.max(40, Math.round((s.ri + s.re + s.ti + s.de + s.pa + s.fis) / 6))); }
+function finalizarTest() {
+  state.nombre = document.getElementById("ob-nombre").value.trim() || "Guerrero";
+  state.pos = document.getElementById("ob-pos").value;
+  state.edad = parseInt(document.getElementById("ob-edad").value) || 16;
+  state.peso = parseFloat(document.getElementById("ob-peso").value) || 65;
+  state.altura = parseInt(document.getElementById("ob-altura").value) || 175;
+  const mapSt = v => 48 + (parseInt(v) - 1) * 7;
+  const ri = mapSt(document.getElementById("q-ri").value);
+  const ti = mapSt(document.getElementById("q-ti").value);
+  const pa = mapSt(document.getElementById("q-pa").value);
+  const de = mapSt(document.getElementById("q-de").value);
+  const fis = mapSt(document.getElementById("q-fis").value);
+  state.stats = { ri, re: Math.round((ri + de) / 2), ti, de, pa, fis };
+  state.der = parseInt(document.getElementById("ob-der").value) || 4;
+  state.izq = parseInt(document.getElementById("ob-izq").value) || 2;
+  state.onboarded = true;
+  guardarEstado();
+  document.getElementById("onboard-modal").style.display = "none";
+  renderTodo();
+}
+
+function renderTodo() {
+  if (!state.onboarded) document.getElementById("onboard-modal").style.display = "block";
+  document.getElementById("header-info").textContent = `${state.nombre} • ${state.pos} • OVR ${calcularOVR()}`;
+  renderRacha(); renderDias(); renderRutinaDia(); renderLab(); renderEnergia(); renderPerfil();
+}
+
+function renderRacha() {
+  document.getElementById("streak-val").textContent = state.racha;
+  document.getElementById("btn-shield").textContent = `🛡️ Escudo: ${state.escudos}`;
+  document.getElementById("ms-3").classList.toggle("unlocked", state.racha >= 3 || state.hitos.d3);
+  document.getElementById("ms-7").classList.toggle("unlocked", state.racha >= 7 || state.hitos.d7);
+  document.getElementById("ms-14").classList.toggle("unlocked", state.racha >= 14 || state.hitos.d14);
+  document.getElementById("ms-30").classList.toggle("unlocked", state.racha >= 30 || state.hitos.d30);
+}
+
+function verificarHitos() {
+  let subio = false;
+  if (state.racha >= 3 && !state.hitos.d3) { state.hitos.d3 = true; state.stats.fis = Math.min(99, state.stats.fis + 1); subio = true; }
+  if (state.racha >= 7 && !state.hitos.d7) { state.hitos.d7 = true; state.stats.ri = Math.min(99, state.stats.ri + 1); subio = true; }
+  if (state.racha >= 14 && !state.hitos.d14) { state.hitos.d14 = true; state.stats.pa = Math.min(99, state.stats.pa + 1); subio = true; }
+  if (state.racha >= 30 && !state.hitos.d30) { state.hitos.d30 = true; Object.keys(state.stats).forEach(k => state.stats[k] = Math.min(99, state.stats[k] + 2)); subio = true; }
+  if (subio) alert("⚔️ ¡Hito alcanzado! Tu carta FIFA subió de nivel.");
+}
+
+function usarEscudo() {
+  if (state.escudos > 0) { state.escudos -= 1; state.racha += 1; verificarHitos(); guardarEstado(); renderTodo(); }
+  else alert("No tienes escudos disponibles esta semana.");
+}
+
+function renderDias() {
+  const wrap = document.getElementById("day-pills"); wrap.innerHTML = "";
+  DIAS.forEach(d => {
+    const b = document.createElement("div");
+    b.className = "pill" + (d === state.diaActual ? " active" : "");
+    b.textContent = d;
+    b.onclick = () => { state.diaActual = d; guardarEstado(); renderDias(); renderRutinaDia(); renderEnergia(); };
+    wrap.appendChild(b);
+  });
+}
+
+function obtenerEjercicios(dia, sesion) {
+  const base = (RUTINA_BASE[dia] && RUTINA_BASE[dia]["s" + sesion]) || [];
+  const extra = (state.extraEjercicios[dia] && state.extraEjercicios[dia]["s" + sesion]) || [];
+  return [...base, ...extra.map(t => ({ texto: t, custom: true }))];
+}
+
+function renderRutinaDia() {
+  const dia = state.diaActual;
+  const s1 = obtenerEjercicios(dia, 1);
+  const s2 = obtenerEjercicios(dia, 2);
+  document.getElementById("list-s1").innerHTML = s1.map((item, idx) => {
+    const txt = typeof item === "string" ? item : item.texto;
+    const isCustom = typeof item === "object" && item.custom;
+    const key = `${dia}_1_${idx}`;
+    const done = !!state.completados[key];
+    return `<div class="task ${done ? "done" : ""}"><div class="task-left"><input type="checkbox" ${done ? "checked" : ""} onchange="toggleTarea('${key}')"><span>${txt}</span></div>${isCustom ? `<span class="del-x" onclick="borrarExtra('${dia}',1,${idx - RUTINA_BASE[dia].s1.length})">✕</span>` : ""}</div>`;
+  }).join("");
+  document.getElementById("s2-container").innerHTML = `<div class="card"><h2>🎯 Sesión 2: Tarde / Cancha</h2><div id="list-s2">${s2.map((item, idx) => {
+    const txt = typeof item === "string" ? item : item.texto;
+    const isCustom = typeof item === "object" && item.custom;
+    const key = `${dia}_2_${idx}`;
+    const done = !!state.completados[key];
+    return `<div class="task ${done ? "done" : ""}"><div class="task-left"><input type="checkbox" ${done ? "checked" : ""} onchange="toggleTarea('${key}')"><span>${txt}</span></div>${isCustom ? `<span class="del-x" onclick="borrarExtra('${dia}',2,${idx - RUTINA_BASE[dia].s2.length})">✕</span>` : ""}</div>`;
+  }).join("")}</div><div class="add-row"><input type="text" id="add-s2" placeholder="Añadir ejercicio a Sesión 2..."><button class="btn" onclick="agregarEjercicio(2)">+</button></div></div>`;
+}
+
+function toggleTarea(key) {
+  const estaba = !!state.completados[key];
+  state.completados[key] = !estaba;
+  if (!estaba) {
+    const total = obtenerEjercicios(state.diaActual, 1).length + obtenerEjercicios(state.diaActual, 2).length;
+    const hechas = Object.keys(state.completados).filter(k => k.startsWith(state.diaActual + "_") && state.completados[k]).length;
+    if (hechas === total && total > 0) { state.racha += 1; verificarHitos(); }
+  }
+  guardarEstado(); renderRacha(); renderRutinaDia();
+}
+
+function agregarEjercicio(s) {
+  const inp = document.getElementById("add-s" + s);
+  const val = inp.value.trim(); if (!val) return;
+  if (!state.extraEjercicios[state.diaActual]) state.extraEjercicios[state.diaActual] = { s1: [], s2: [] };
+  state.extraEjercicios[state.diaActual]["s" + s].push(val);
+  inp.value = ""; guardarEstado(); renderRutinaDia(); renderEnergia();
+}
+
+function borrarExtra(dia, s, idxExtra) {
+  if (state.extraEjercicios[dia] && state.extraEjercicios[dia]["s" + s]) {
+    state.extraEjercicios[dia]["s" + s].splice(idxExtra, 1);
+    guardarEstado(); renderRutinaDia(); renderEnergia();
+  }
+}
+function activarNotif() { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); }
+function probarNotificacion() {
+  if ("Notification" in window && Notification.permission === "granted") new Notification("⚔️ ESPARTA", { body: "¡Hora de entrenar y cuidar tu recuperación!" });
+  else alert("🔔 Recordatorio ESPARTA: Mantén tu hidratación, cumple tu rutina y duerme 8h+.");
+}
+
+function tab(nombre, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-" + nombre).classList.add("active");
+  document.querySelectorAll("nav .nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+
+function respuestaFergusonLocal(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes("5 metros") || m.includes("arranque") || m.includes("explosiv") || m.includes("plio"))
+    return `Para tu posición de <b>${state.pos}</b>: los primeros 5-10m dependen de inclinar el torso hacia adelante, empujar fuerte con el antepié y usar pliometría fresca (<250 ms de contacto, 90-120s de descanso, máx. 2 días/semana).`;
+  if (m.includes("débil") || m.includes("pie") || m.includes("izquierdo") || m.includes("derecho"))
+    return `Tienes <b>${state.der}★</b> con derecha y <b>${state.izq}★</b> con izquierda. Empieza cada sesión técnica con 5 minutos exclusivos con tu pie menos dominante antes de exigir potencia.`;
+  if (m.includes("comer") || m.includes("calor") || m.includes("prote") || m.includes("agua"))
+    return `Con <b>${state.peso} kg</b> y <b>${state.edad} años</b>, tu meta ronda <b>${Math.round(state.peso * 32 + (state.edad < 18 ? 250 : 0) + 220)} kcal</b> y <b>${Math.round(state.peso * 1.8)}g de proteína</b>. Carbohidratos antes de entrenar y proteína al terminar.`;
+  return `Como <b>${state.pos}</b> (OVR ${calcularOVR()}), enfócate en calidad sobre cantidad: técnica limpia, descanso completo entre series explosivas y 8h+ de sueño.`;
+}
+async function enviarChat() {
+  const inp = document.getElementById("chat-input");
+  const txt = inp.value.trim(); if (!txt) return;
+  const box = document.getElementById("chat-box");
+  box.innerHTML += `<div class="msg user">${txt}</div>`;
+  inp.value = ""; box.scrollTop = box.scrollHeight;
+  if (state.apiKey) {
+    try {
+      const url = "https://googleapis.com" + encodeURIComponent(state.apiKey);
+      const prompt = `Eres Coach Ferguson, entrenador de fútbol. Jugador: ${state.nombre}, ${state.edad} años, ${state.peso}kg, posición ${state.pos}, OVR ${calcularOVR()}, pie der ${state.der}★, pie izq ${state.izq}★. Responde breve y práctico en español a: ${txt}`;
+      const res = await fetch(url, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || respuestaFergusonLocal(txt);
+      box.innerHTML += `<div class="msg ai">${reply.replace(/\n/g, "<br>")}</div>`;
+      box.scrollTop = box.scrollHeight; return;
+    } catch (e) {}
+  }
+  box.innerHTML += `<div class="msg ai">${respuestaFergusonLocal(txt)}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function preguntaRapida(q) { document.getElementById("chat-input").value = q; enviarChat(); }
+
+renderTodo();
+</script>
+</body>
+</html>
+
+
