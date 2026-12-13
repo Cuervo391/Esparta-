@@ -202,7 +202,7 @@ function finalizarTest() {
   state.edad = parseInt(document.getElementById("ob-edad").value) || 16;
   state.peso = parseFloat(document.getElementById("ob-peso").value) || 65;
   state.altura = parseInt(document.getElementById("ob-altura").value) || 175;
-  const mapAttr = (a,b) => Math.max(1, Math.min(99, Math.round(1 + ((((parseInt(document.getElementById(a).value) + parseInt(document.getElementById(b).value)) / 2) - 1) * 24.5)));
+  const mapAttr = (a,b) => { const avg = (parseInt(document.getElementById(a).value) + parseInt(document.getElementById(b).value)) / 2; return Math.max(1, Math.min(99, Math.round(1 + (avg - 1) * 24.5))); };
   const ri = mapAttr("q-ri1","q-ri2"), re = mapAttr("q-re1","q-re2"), ti = mapAttr("q-ti1","q-ti2");
   const de = mapAttr("q-de1","q-de2"), pa = mapAttr("q-pa1","q-pa2"), fis = mapAttr("q-fis1","q-fis2");
   state.stats = { ri, re, ti, de, pa, fis };
@@ -246,7 +246,8 @@ function renderDias() {
 function obtenerEjercicios(dia, sesion) {
   const base = (RUTINA_BASE[dia] && RUTINA_BASE[dia]["s" + sesion]) || [];
   const extra = (state.extraEjercicios[dia] && state.extraEjercicios[dia]["s" + sesion]) || [];
-  const especificos = (POSITION_TRAINING[state.pos] && POSITION_TRAINING[state.pos]["s" + sesion]) || [];\n  return [...base, ...extra.map(t => ({ texto: t, custom: true })), ...especificos];
+  const especificos = (POSITION_TRAINING[state.pos] && POSITION_TRAINING[state.pos]["s" + sesion]) || [];
+  return [...base, ...extra.map(t => ({ texto: t, custom: true })), ...especificos];
 }
 function renderRutinaDia() {
   const dia = state.diaActual; const s1 = obtenerEjercicios(dia, 1); const s2 = obtenerEjercicios(dia, 2);
@@ -377,7 +378,8 @@ function respuestaFergusonLocal(msg) {
     return "Tienes <b>" + state.der + "★</b> derecha y <b>" + state.izq + "★</b> izquierda. Dedica los primeros 5 min de cada sesión solo a tu pie menos hábil.";
   if (m.includes("comer") || m.includes("calor") || m.includes("prote") || m.includes("agua"))
     return "Con <b>" + state.peso + " kg</b> y <b>" + state.edad + " años</b>, tu meta ronda <b>" + Math.round(state.peso * 32 + 220) + " kcal</b> y <b>" + Math.round(state.peso * 1.8) + "g proteína</b>.";
-  const consejos = (IQ_POR_POS[state.pos] || IQ_POR_POS.MC).map(x => x.replace(/<[^>]*>/g, ""));\n  return "Como <b>" + state.pos + "</b> (OVR " + calcularOVR() + "), enfócate en: " + consejos.join(" • ") + ". Mantén técnica limpia y recuperación suficiente.";
+  const consejos = (IQ_POR_POS[state.pos] || IQ_POR_POS.MC).map(x => x.replace(/<[^>]*>/g, ""));
+  return "Como <b>" + state.pos + "</b> (OVR " + calcularOVR() + "), enfócate en: " + consejos.join(" • ") + ". Mantén técnica limpia y recuperación suficiente.";
 }
 async function enviarChat() {
   const inp = document.getElementById("chat-input"); const txt = inp.value.trim(); if (!txt) return;
