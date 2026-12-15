@@ -31,8 +31,8 @@ function partsToOpenAI(contents) {
 }
 export default {
   async fetch(request, env) {
-    const allowed = env.ALLOWED_ORIGIN || "https://cuervo391.github.io";
-    const origin = request.headers.get("Origin") || "";
+    const allowed = (env.ALLOWED_ORIGIN || "https://cuervo391.github.io").trim().replace(/\/+$/, "");
+    const origin = (request.headers.get("Origin") || "").trim().replace(/\/+$/, "");
     if (origin && origin !== allowed) return new Response("Origin not allowed", { status: 403 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(allowed) });
     if (new URL(request.url).pathname !== "/api/ai") return json({ error: "Ruta no encontrada." }, 404, allowed);
