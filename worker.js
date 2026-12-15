@@ -57,7 +57,7 @@ export default {
       } else if (provider === "groq" || provider === "openai") {
         key = provider === "groq" ? env.GROQ_API_KEY : env.OPENAI_API_KEY;
         if (!key) return json({ error: "Falta configurar la clave del proveedor elegido en Cloudflare." }, 503, allowed);
-        const model = provider === "groq" ? (env.GROQ_MODEL || "meta-llama/llama-4-scout-17b-16e-instruct") : (env.OPENAI_MODEL || "gpt-4.1-mini");
+        const model = provider === "groq" ? (env.GROQ_MODEL || "openai/gpt-oss-120b") : (env.OPENAI_MODEL || "gpt-4.1-mini");
         upstream = provider === "groq" ? "https://api.groq.com/openai/v1/chat/completions" : "https://api.openai.com/v1/chat/completions";
         payload = { model, messages: partsToOpenAI(body.contents), temperature: body.generationConfig?.temperature ?? 0.7, max_tokens: 1800 };
       } else return json({ error: "Proveedor no reconocido. Elige Groq, Gemini u OpenAI." }, 400, allowed);
