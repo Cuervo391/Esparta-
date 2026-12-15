@@ -35,7 +35,9 @@ export default {
     const origin = (request.headers.get("Origin") || "").trim().replace(/\/+$/, "");
     if (origin && origin !== allowed) return new Response("Origin not allowed", { status: 403 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(allowed) });
-    if (new URL(request.url).pathname !== "/api/ai") return json({ error: "Ruta no encontrada." }, 404, allowed);
+    const path = new URL(request.url).pathname;
+    if (path.startsWith("/api/push/")) return handlePush(request,env,allowed,path);
+    if (path !== "/api/ai") return json({ error: "Ruta no encontrada." }, 404, allowed);
     if (request.method !== "POST") return json({ error: "Método no permitido." }, 405, allowed);
     const auth = request.headers.get("Authorization") || "";
     const supplied = auth.startsWith("Bearer ") ? auth.slice(7) : "";
@@ -74,4 +76,138 @@ export default {
       return json({ error: error.message || "Error interno del servidor ESPARTA." }, 500, allowed);
     }
   }
+  },
+  async scheduled(event,env,ctx) {
+    ctx.waitUntil(runPushSchedule(env));
+  }
 };
+
+
+// ---- ESPARTA Web Push + D1 ----
+function b64uBytes(s) {
+  const b = atob(s.replace(/-/g,"+").replace(/_/g,"/") + "=".repeat((4-s.length%4)%4));
+  return Uint8Array.from(b,c=>c.charCodeAt(0));
+}
+function bytesB64u(bytes) {
+  let s=""; for (const b of bytes) s+=String.fromCharCode(b);
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function concatBytes(...arrays) {
+  const out=new Uint8Array(arrays.reduce((n,a)=>n+a.length,0)); let p=0;
+  for(const a of arrays){out.set(a,p);p+=a.length;} return out;
+}
+async function hmac(key,data) {
+  const k=await crypto.subtle.importKey("raw",key,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC",k,data));
+}
+async function hkdfExpand(prk,info,length) {
+  let t=new Uint8Array(0), out=new Uint8Array(0), counter=1;
+  while(out.length<length){t=await hmac(prk,concatBytes(t,info,new Uint8Array([counter++])));out=concatBytes(out,t);}
+  return out.slice(0,length);
+}
+function utf8(s){return new TextEncoder().encode(s);}
+function u32(n){return new Uint8Array([(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255]);}
+async function vapidToken(endpoint,env) {
+  const url=new URL(endpoint), now=Math.floor(Date.now()/1000);
+  const head=bytesB64u(utf8(JSON.stringify({typ:"JWT",alg:"ES256"})));
+  const claims=bytesB64u(utf8(JSON.stringify({aud:url.origin,exp:now+43200,sub:env.VAPID_SUBJECT||"mailto:admin@esparta.app"})));
+  const input=head+"."+claims;
+  const raw=b64uBytes(env.VAPID_PRIVATE_KEY);
+  const pkcs8=concatBytes(b64uBytes("MDECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEIgAg"),raw);
+  const key=await crypto.subtle.importKey("pkcs8",pkcs8,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
+  const sig=new Uint8Array(await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},key,utf8(input)));
+  return input+"."+bytesB64u(sig);
+}
+async function encryptPush(subscription,payload) {
+  const keys=subscription.keys||{};
+  const uaPub=b64uBytes(keys.p256dh||"");
+  const auth=b64uBytes(keys.auth||"");
+  if(uaPub.length!==65||auth.length!==16) throw new Error("Suscripción Push inválida.");
+  const receiver=await crypto.subtle.importKey("raw",uaPub,{name:"ECDH",namedCurve:"P-256"},false,[]);
+  const sender=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveBits"]);
+  const shared=new Uint8Array(await crypto.subtle.deriveBits({name:"ECDH",public:receiver},sender.privateKey,256));
+  const asPub=new Uint8Array(await crypto.subtle.exportKey("raw",sender.publicKey));
+  const prk=await hmac(auth,shared);
+  const info=concatBytes(utf8("WebPush: info\0"),uaPub,asPub);
+  const ikm=await hkdfExpand(prk,info,32);
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const prk2=await hmac(salt,ikm);
+  const cek=await hkdfExpand(prk2,utf8("Content-Encoding: aes128gcm\0"),16);
+  const nonce=await hkdfExpand(prk2,utf8("Content-Encoding: nonce\0"),12);
+  const plain=concatBytes(utf8(JSON.stringify(payload)),new Uint8Array([2]));
+  const aes=await crypto.subtle.importKey("raw",cek,{name:"AES-GCM"},false,["encrypt"]);
+  const cipher=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:nonce,tagLength:128},aes,plain));
+  return concatBytes(salt,u32(4096),new Uint8Array([asPub.length]),asPub,cipher);
+}
+async function sendWebPush(subscription,payload,env) {
+  const body=await encryptPush(subscription,payload);
+  const token=await vapidToken(subscription.endpoint,env);
+  return fetch(subscription.endpoint,{method:"POST",headers:{
+    "Authorization":"vapid t="+token+", k="+env.VAPID_PUBLIC_KEY,
+    "Content-Encoding":"aes128gcm","Content-Type":"application/octet-stream",
+    "TTL":"86400","Urgency":"normal"
+  },body});
+}
+async function handlePush(request,env,origin,path) {
+  const auth=request.headers.get("Authorization")||"";
+  const supplied=auth.startsWith("Bearer ")?auth.slice(7):"";
+  if(!equalSecret(supplied,env.ESPARTA_ACCESS_TOKEN||"")) return json({error:"Acceso privado no autorizado."},401,origin);
+  if(request.method!=="POST") return json({error:"Método no permitido."},405,origin);
+  let body; try{body=await request.json();}catch{return json({error:"JSON inválido."},400,origin);}
+  if(path==="/api/push/subscribe") {
+    const sub=body.subscription;
+    if(!sub?.endpoint||!sub?.keys?.p256dh||!sub?.keys?.auth||!sub.endpoint.startsWith("https://")) return json({error:"Suscripción Push incompleta."},400,origin);
+    const old=await env.DB.prepare("SELECT id FROM push_subscriptions WHERE endpoint=?").bind(sub.endpoint).first();
+    let id;
+    if(old){id=old.id;await env.DB.prepare("UPDATE push_subscriptions SET subscription_json=?,created_at=CURRENT_TIMESTAMP WHERE id=?").bind(JSON.stringify(sub),id).run();}
+    else {const row=await env.DB.prepare("INSERT INTO push_subscriptions(endpoint,subscription_json) VALUES(?,?) RETURNING id").bind(sub.endpoint,JSON.stringify(sub)).first();id=row.id;}
+    return json({ok:true,subscriptionId:id},200,origin);
+  }
+  if(path==="/api/push/settings") {
+    const id=Number(body.subscriptionId);
+    if(!Number.isInteger(id)||id<1) return json({error:"Falta el identificador de suscripción."},400,origin);
+    const exists=await env.DB.prepare("SELECT id FROM push_subscriptions WHERE id=?").bind(id).first();
+    if(!exists) return json({error:"No se encontró la suscripción Push."},404,origin);
+    const validTime=v=>typeof v==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+    const n=body.notifications||{};
+    for(const k of ["training","water","sleep"]) if(!n[k]||typeof n[k].enabled!=="boolean"||!validTime(n[k].time)) return json({error:"Configuración de horarios inválida."},400,origin);
+    const timezone=typeof body.timezone==="string"&&body.timezone.length<80?body.timezone:"America/New_York";
+    const prior=await env.DB.prepare("SELECT id FROM notification_settings WHERE subscription_id=?").bind(id).first();
+    const vals=[n.training.enabled?1:0,n.training.time,n.water.enabled?1:0,n.water.time,n.sleep.enabled?1:0,n.sleep.time,timezone];
+    if(prior) await env.DB.prepare("UPDATE notification_settings SET training_enabled=?,training_time=?,water_enabled=?,water_time=?,sleep_enabled=?,sleep_time=?,timezone=? WHERE id=?").bind(...vals,prior.id).run();
+    else await env.DB.prepare("INSERT INTO notification_settings(subscription_id,training_enabled,training_time,water_enabled,water_time,sleep_enabled,sleep_time,timezone) VALUES(?,?,?,?,?,?,?,?)").bind(id,...vals).run();
+    return json({ok:true},200,origin);
+  }
+  if(path==="/api/push/test") {
+    const rows=await env.DB.prepare("SELECT subscription_json FROM push_subscriptions").all();
+    let sent=0,failed=0;
+    for(const row of rows.results||[]) {
+      try{const res=await sendWebPush(JSON.parse(row.subscription_json),{title:"⚔️ ESPARTA",body:"¡Las notificaciones Push están funcionando!",tag:"esparta-test"},env);if(res.ok)sent++;else failed++;}
+      catch{failed++;}
+    }
+    return json({ok:sent>0,sent,failed},200,origin);
+  }
+  return json({error:"Ruta Push no encontrada."},404,origin);
+}
+async function runPushSchedule(env) {
+  const rows=await env.DB.prepare("SELECT s.id AS sid,s.subscription_json,n.* FROM notification_settings n JOIN push_subscriptions s ON s.id=n.subscription_id WHERE n.training_enabled=1 OR n.water_enabled=1 OR n.sleep_enabled=1").all();
+  const now=new Date();
+  for(const row of rows.results||[]) {
+    let local;
+    try{local=new Intl.DateTimeFormat("en-CA",{timeZone:row.timezone,hour:"2-digit",minute:"2-digit",year:"numeric",month:"2-digit",day:"2-digit",hourCycle:"h23"}).formatToParts(now).reduce((a,p)=>(a[p.type]=p.value,a),{});}catch{continue;}
+    const hhmm=local.hour+":"+local.minute, today=local.year+"-"+local.month+"-"+local.day;
+    const jobs=[
+      ["training",row.training_enabled,row.training_time,row.last_training_date,"⚽ ESPARTA · Entrenamiento","¡Es hora de tu entrenamiento! Calienta y cumple tu sesión con buena técnica."],
+      ["water",row.water_enabled,row.water_time,row.last_water_date,"💧 ESPARTA · Hidratación","Tómate un momento para beber agua."],
+      ["sleep",row.sleep_enabled,row.sleep_time,row.last_sleep_date,"🌙 ESPARTA · Descanso","Es hora de prepararte para dormir y cuidar tu recuperación."]
+    ];
+    for(const [key,on,time,last,title,body] of jobs) {
+      if(!on||time!==hhmm||last===today) continue;
+      try {
+        const res=await sendWebPush(JSON.parse(row.subscription_json),{title,body,tag:"esparta-"+key},env);
+        if(res.status===404||res.status===410) await env.DB.prepare("DELETE FROM push_subscriptions WHERE id=?").bind(row.sid).run();
+        else if(res.ok) await env.DB.prepare("UPDATE notification_settings SET last_"+key+"_date=? WHERE id=?").bind(today,row.id).run();
+      } catch(e) { console.error("ESPARTA push schedule error",key,e); }
+    }
+  }
+}
