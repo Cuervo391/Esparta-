@@ -84,6 +84,12 @@
   .msg { max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; }
   .msg.ai { background: var(--card2); color: #e6f0fa; align-self: flex-start; border-bottom-left-radius: 4px; }
   .msg.user { background: var(--accent); color: #030e1c; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .thinking-msg { display:flex; align-items:center; gap:8px; color:#a9b8cc; font-size:12px; align-self:flex-start; padding:5px 8px; }
+  .thinking-dots { display:inline-flex; gap:4px; align-items:center; }
+  .thinking-dots span { width:5px; height:5px; border-radius:50%; background:#a9b8cc; animation: thinkingPulse 1.2s infinite ease-in-out; }
+  .thinking-dots span:nth-child(2) { animation-delay:.18s; }
+  .thinking-dots span:nth-child(3) { animation-delay:.36s; }
+  @keyframes thinkingPulse { 0%,60%,100% { opacity:.3; transform:translateY(0); } 30% { opacity:1; transform:translateY(-4px); } }
   .chat-input-row { display: flex; gap: 8px; margin-top: 10px; }
   .chat-input-row input { flex: 1; }
   .chat-input-row button { width: auto; margin-top: 0; padding: 0 16px; }
@@ -535,14 +541,20 @@ function respuestaFergusonLocal(msg) {
 async function enviarChat() {
   const inp = document.getElementById("chat-input"); const txt = inp.value.trim(); if (!txt) return;
   const box = document.getElementById("chat-box"); box.innerHTML += '<div class="msg user">' + txt + '</div>';
-  inp.value = ""; box.scrollTop = box.scrollHeight;
+  inp.value = "";
+  const thinking = document.createElement("div");
+  thinking.className = "thinking-msg";
+  thinking.innerHTML = 'Coach Ferguson está pensando <span class="thinking-dots"><span></span><span></span><span></span></span>';
+  box.appendChild(thinking); box.scrollTop = box.scrollHeight;
   if (aiReady()) {
     try {
       const prompt = "Eres Coach Ferguson, entrenador de fútbol de ESPARTA. Jugador: " + state.nombre + ", " + state.edad + " años, " + state.peso + "kg, posición " + state.pos + ", OVR " + calcularOVR() + ", atributos " + JSON.stringify(state.stats) + ". Prioriza sus debilidades y responde en español con consejos prácticos y seguros. MENTALIDAD DE ENTRENADOR: inspírate en el liderazgo de Sir Alex Ferguson en el Manchester United de 2008, sin afirmar que eres él ni imitar literalmente su identidad. Sé disciplinado, competitivo, exigente, directo y justo. No aceptes excusas repetidas: si el jugador admite que no entrenó o no cumplió, llámale la atención con firmeza, explícale la responsabilidad que tiene y ayúdale a fijar una acción concreta para corregirlo. Señala errores con claridad y exige esfuerzo, constancia, puntualidad y compromiso; reconoce los avances reales y apoya al jugador cuando atraviese dificultades. Corrige sin insultar, humillar, amenazar ni desmotivar. Nunca recomiendes entrenar con dolor o lesión, sobreentrenar ni poner en riesgo su salud; adapta la exigencia a su edad y recuperación. ESTILO DE RESPUESTA: por defecto responde de forma breve, clara, natural y directa (aproximadamente 2 a 5 frases). No des discursos largos, no repitas información ni añadas detalles que no te pidieron. Si el usuario pide explícitamente más detalle, una explicación completa, ejemplos o pasos, entonces amplía la respuesta todo lo necesario. En una conversación de entrenamiento, habla como un entrenador: escucha, corrige y haz una pregunta a la vez cuando sea útil. Nunca sacrifiques la precisión ni la seguridad por ser breve. Pregunta: " + txt;
       const reply = await geminiCall(prompt) || respuestaFergusonLocal(txt);
+      if (thinking.parentNode) thinking.remove();
       box.innerHTML += '<div class="msg ai">' + reply.replace(/\n/g, "<br>") + '</div>'; box.scrollTop = box.scrollHeight; return;
     } catch (e) {}
   }
+  if (thinking.parentNode) thinking.remove();
   box.innerHTML += '<div class="msg ai">' + respuestaFergusonLocal(txt) + '</div>'; box.scrollTop = box.scrollHeight;
 }
 function preguntaRapida(q) { document.getElementById("chat-input").value = q; enviarChat(); }
