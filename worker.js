@@ -61,7 +61,8 @@ export default {
         upstream = provider === "groq" ? "https://api.groq.com/openai/v1/chat/completions" : "https://api.openai.com/v1/chat/completions";
         payload = { model, messages: partsToOpenAI(body.contents), temperature: body.generationConfig?.temperature ?? 0.7, max_tokens: 1800 };
       } else return json({ error: "Proveedor no reconocido. Elige Groq, Gemini u OpenAI." }, 400, allowed);
-      const response = await fetch(upstream, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": provider === "gemini" ? undefined : "Bearer " + key }, body: JSON.stringify(payload) });
+      const upstreamHeaders = { "Content-Type": "application/json" }; if (provider !== "gemini") upstreamHeaders.Authorization = "Bearer " + key;
+      const response = await fetch(upstream, { method: "POST", headers: upstreamHeaders, body: JSON.stringify(payload) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) return json({ error: result.error?.message || result.error?.type || "El proveedor de IA devolvió un error." }, response.status, allowed);
       const answer = provider === "gemini"
