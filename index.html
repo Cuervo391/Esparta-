@@ -512,6 +512,23 @@ function renderNotificaciones() {
     if (time) time.value = n[key].time || "17:00";
   });
 }
+async function registrarServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    const status = document.getElementById("notif-status");
+    if (status) status.textContent = "Este navegador no admite el servicio de notificaciones en segundo plano.";
+    return null;
+  }
+  try {
+    const registration = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+    await navigator.serviceWorker.ready;
+    return registration;
+  } catch (error) {
+    console.error("ESPARTA: no se pudo registrar el service worker", error);
+    const status = document.getElementById("notif-status");
+    if (status) status.textContent = "No se pudo preparar el servicio de notificaciones. Revisa tu conexión e inténtalo más tarde.";
+    return null;
+  }
+}
 function guardarNotificaciones() {
   const read = (key,id) => ({
     enabled: document.getElementById("notif-"+id+"-on").checked,
@@ -613,6 +630,7 @@ async function enviarChat() {
   box.innerHTML += '<div class="msg ai">' + respuestaFergusonLocal(txt) + '</div>'; box.scrollTop = box.scrollHeight;
 }
 function preguntaRapida(q) { document.getElementById("chat-input").value = q; enviarChat(); }
+registrarServiceWorker();
 renderTodo();
 setInterval(revisarNotificaciones, 15000);
 </script>
