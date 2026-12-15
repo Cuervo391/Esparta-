@@ -93,6 +93,24 @@
   .nav-btn { background: none; border: none; color: var(--muted); font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-weight: 600; }
   .nav-btn.active { color: var(--accent); }
   .nav-icon { font-size: 19px; }
+
+/* ESPARTA expansion */
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.feature-tile{background:var(--card2);border:1px solid #233554;border-radius:13px;padding:12px}
+.feature-tile b{display:block;color:var(--accent);margin-bottom:5px}
+.pitch{position:relative;height:260px;border:2px solid #6ca77a;border-radius:14px;background:repeating-linear-gradient(0deg,#123d2a 0,#123d2a 32px,#174832 32px,#174832 64px);overflow:hidden}
+.pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #b9e3c3}
+.pitch:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #b9e3c3;border-radius:50%;left:calc(50% - 45px);top:calc(50% - 45px)}
+.pitch-player,.pitch-cone,.pitch-ball{position:absolute;z-index:2;font-size:22px}
+.pitch-path{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.drill-step{background:#101e36;border:1px solid #29436b;border-radius:12px;padding:11px;margin-top:8px}
+.progress-track{height:8px;background:#1b2942;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);width:0}
+.video-preview{width:100%;max-height:280px;border-radius:12px;background:#000;margin-top:8px}
+.metric-big{font-size:25px;font-weight:900;color:var(--accent)}
+.food-row{display:flex;justify-content:space-between;gap:8px;padding:9px;background:var(--card2);border-radius:10px;margin:6px 0}
+@media(max-width:370px){.feature-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -135,7 +153,50 @@ partesUI.push('<div class="card"><h2>⚽ Récord de Dominadas (Toques)</h2><div 
 partesUI.push('<div class="card"><h2>🦶 Sensación con Cada Pie y Datos</h2><div class="star-row"><span>Pie Derecho:</span><div class="stars" id="stars-der"></div></div><div class="star-row"><span>Pie Izquierdo:</span><div class="stars" id="stars-izq"></div></div><div class="grid-2"><div><label>Apodo</label><input type="text" id="in-nombre"></div><div><label>Posición</label><select id="in-pos"><option value="POR">Portero (POR)</option><option value="DFC">Defensa central (DFC)</option><option value="LI">Lateral izquierdo (LI)</option><option value="LD">Lateral derecho (LD)</option><option value="CAI">Carrilero izquierdo (CAI)</option><option value="CAD">Carrilero derecho (CAD)</option><option value="MCD">Mediocentro defensivo (MCD)</option><option value="MC">Mediocentro (MC)</option><option value="MCO">Mediapunta (MCO)</option><option value="MI">Mediocampista izquierdo (MI)</option><option value="MD">Mediocampista derecho (MD)</option><option value="EI">Extremo izquierdo (EI)</option><option value="ED">Extremo derecho (ED)</option><option value="SD">Segundo delantero (SD)</option><option value="DC">Delantero centro (DC)</option></select></div></div><div class="grid-3"><div><label>Edad</label><input type="number" id="in-edad"></div><div><label>Peso (kg)</label><input type="number" id="in-peso"></div><div><label>Altura (cm)</label><input type="number" id="in-altura"></div></div><label>Clave API Gemini (Opcional)</label><input type="password" id="in-apikey" placeholder="Dejar vacío para usar Ferguson integrado"><button class="btn" onclick="guardarPerfil()">Actualizar Ficha</button></div>');
 partesUI.push('<div class="card"><h2>📈 Evolución mensual de tu carta</h2><p id="monthly-status"></p><button class="btn" id="monthly-start" onclick="iniciarEvaluacionMensual()">Comenzar evaluación mensual con Gemini</button><div id="monthly-form"></div><h3>Historial de cartas</h3><div id="evaluation-history"></div></div>');
 partesUI.push('<div class="card"><h2>🔔 Notificaciones iPhone</h2><div class="switch-row"><span>⚽ Recordatorio de Entrenamiento</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div><div class="switch-row"><span>💧 Aviso de Hidratación</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div><div class="switch-row"><span>🌙 Hora de Dormir (8h meta)</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div><button class="btn btn-sec" onclick="probarNotificacion()">Probar Notificación Ahora</button></div></div>');
-partesUI.push('<nav><button class="nav-btn active" data-tab="inicio" onclick="tab(\'inicio\', this)"><span class="nav-icon">🏠</span>Inicio</button><button class="nav-btn" data-tab="rutina" onclick="tab(\'rutina\', this)"><span class="nav-icon">⚽</span>Rutina</button><button class="nav-btn" onclick="tab(\'lab\', this)"><span class="nav-icon">⚡</span>Lab / IQ</button><button class="nav-btn" onclick="tab(\'energia\', this)"><span class="nav-icon">🔋</span>Energía</button><button class="nav-btn" onclick="tab(\'coach\', this)"><span class="nav-icon">💬</span>Ferguson</button><button class="nav-btn" onclick="tab(\'perfil\', this)"><span class="nav-icon">👤</span>Perfil</button></nav>');
+partesUI.push('
+<div id="sec-drills" class="section">
+ <div class="card"><h2>🎯 Drills · Biblioteca visual</h2><p>Aprende movimientos paso a paso. Elige un ejercicio y reproduce sus indicaciones.</p>
+  <label>Ejercicio</label><select id="drill-select" onchange="renderDrill()"><option value="feint">Body feint · Amago corporal</option><option value="first">Primer toque orientado</option><option value="slalom">Conducción en eslalon</option><option value="pass">Pase y perfil corporal</option><option value="finish">Control y definición</option></select>
+  <div class="pitch" id="drill-pitch"><svg class="pitch-path" viewBox="0 0 320 260"><polyline id="drill-line" points="160,220 110,170 190,130 190,55" fill="none" stroke="#4b83ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/></svg><span class="pitch-player" style="left:48%;top:78%">🔵</span><span class="pitch-ball" style="left:57%;top:45%">⚽</span><span class="pitch-cone" style="left:28%;top:42%">🔺</span><span class="pitch-cone" style="left:68%;top:25%">🔺</span></div>
+  <div class="row" style="display:flex;gap:8px"><button class="btn" onclick="drillPrev()">Anterior</button><button class="btn" onclick="drillNext()">Siguiente</button></div>
+  <div class="grid-2"><button class="btn btn-sec" onclick="speakDrill()">🔊 Escuchar paso</button><button class="btn btn-sec" onclick="toggleDrillPlay()" id="drill-play">▶ Reproducir</button></div>
+  <label>Velocidad</label><div class="seg-control"><button class="seg-btn active" id="drill-half" onclick="setDrillSpeed(.5)">0.5x</button><button class="seg-btn" id="drill-one" onclick="setDrillSpeed(1)">1x</button></div>
+  <div class="drill-step"><b id="drill-step-title">Paso 1 de 5</b><p id="drill-step-text"></p><div class="progress-track"><div class="progress-fill" id="drill-progress"></div></div></div>
+ </div>
+ <div class="card"><h2>📚 Aprende según tu posición</h2><p id="drill-position-tip"></p><button class="btn btn-sec" onclick="tab('coach',document.querySelector('[data-tab=coach]'))">Preguntar a Coach Ferguson</button></div>
+</div>
+<div id="sec-film" class="section">
+ <div class="card"><h2>🎥 Film Room · Analiza tu vídeo</h2><p>Sube un clip corto de tu entrenamiento. Gemini puede revisar el vídeo si tu clave/API y el formato son compatibles. Los clips grandes necesitarán un servicio de subida seguro.</p>
+  <label>Selecciona un vídeo (recomendado: menos de 20 MB)</label><input id="film-file" type="file" accept="video/*" onchange="previewFilm(event)">
+  <video id="film-preview" class="video-preview" controls playsinline style="display:none"></video>
+  <label>¿Qué estabas practicando?</label><select id="film-focus"><option>Regate y uno contra uno</option><option>Primer toque y control</option><option>Pase y visión</option><option>Tiro y definición</option><option>Defensa y posicionamiento</option><option>Movimiento específico de mi posición</option></select>
+  <label>¿Qué quieres que revise?</label><input id="film-question" placeholder="Ej. ¿Cómo puedo mejorar mi primer toque?">
+  <button class="btn" id="film-analyze" onclick="analyzeFilm()">Analizar con Gemini</button><div id="film-result"></div>
+ </div>
+ <div class="card"><h2>📝 Registro de análisis</h2><div id="film-history"><p>Aún no has guardado análisis.</p></div></div>
+</div>
+<div id="sec-run" class="section">
+ <div class="card"><h2>🏃 Run Tracking · GPS</h2><p>Registra una carrera con permiso de ubicación. Mantén esta pantalla abierta durante la actividad.</p>
+  <div class="grid-3"><div class="stat-box"><div class="metric-big" id="run-distance">0.00</div><div class="stat-lbl">KM</div></div><div class="stat-box"><div class="metric-big" id="run-time">00:00</div><div class="stat-lbl">MIN:SEG</div></div><div class="stat-box"><div class="metric-big" id="run-pace">--</div><div class="stat-lbl">MIN/KM</div></div></div>
+  <p id="run-status">Listo para comenzar. GPS requiere permiso y puede no funcionar dentro de todos los navegadores.</p>
+  <div class="grid-2"><button class="btn" id="run-start" onclick="startRun()">▶ Iniciar</button><button class="btn btn-sec" onclick="stopRun()">■ Terminar</button></div>
+  <button class="btn btn-sec" onclick="resetRun()">Reiniciar medición</button>
+ </div><div class="card"><h2>📈 Historial de carreras</h2><div id="run-history"><p>Aún no hay carreras registradas.</p></div></div>
+</div>
+<div id="sec-nutrition" class="section">
+ <div class="card"><h2>🥗 Nutrición · Diario de comidas</h2><p>Registra lo que comes para llevar un seguimiento orientativo. Los valores nutricionales son estimaciones, no una prescripción.</p>
+  <label>Alimento o comida</label><input id="food-name" placeholder="Ej. arroz, pollo y verduras">
+  <div class="grid-2"><div><label>Calorías</label><input id="food-cal" type="number" min="0" placeholder="Ej. 450"></div><div><label>Proteína (g)</label><input id="food-protein" type="number" min="0" placeholder="Ej. 30"></div></div>
+  <div class="grid-2"><div><label>Carbohidratos (g)</label><input id="food-carbs" type="number" min="0" placeholder="Ej. 55"></div><div><label>Grasas (g)</label><input id="food-fat" type="number" min="0" placeholder="Ej. 12"></div></div>
+  <button class="btn" onclick="addFood()">Guardar comida</button>
+  <label>Escanear código de barras (introduce el número)</label><input id="food-barcode" inputmode="numeric" placeholder="Código EAN/UPC"><p class="streak-sub">El código se guarda como referencia; para consultar una base de productos se necesita conectar un catálogo nutricional.</p>
+  <label>Foto de comida para estimación con Gemini</label><input id="food-photo" type="file" accept="image/*" capture="environment">
+  <button class="btn btn-sec" onclick="estimateFoodPhoto()">Estimar desde fotografía</button><div id="food-photo-result"></div>
+ </div>
+ <div class="card"><h2>📊 Resumen de hoy</h2><div class="grid-3"><div class="stat-box"><div class="stat-val" id="food-total-cal">0</div><div class="stat-lbl">KCAL</div></div><div class="stat-box"><div class="stat-val" id="food-total-protein">0g</div><div class="stat-lbl">PROTEÍNA</div></div><div class="stat-box"><div class="stat-val" id="food-total-carbs">0g</div><div class="stat-lbl">CARBOS</div></div></div><div id="food-list"></div></div>
+</div>
+
+<nav><button class="nav-btn active" data-tab="inicio" onclick="tab(\'inicio\', this)"><span class="nav-icon">🏠</span>Inicio</button><button class="nav-btn" data-tab="rutina" onclick="tab(\'rutina\', this)"><span class="nav-icon">⚽</span>Rutina</button><button class="nav-btn" onclick="tab(\'lab\', this)"><span class="nav-icon">⚡</span>Lab / IQ</button><button class="nav-btn" onclick="tab(\'energia\', this)"><span class="nav-icon">🔋</span>Energía</button><button class="nav-btn" onclick="tab(\'coach\', this)"><span class="nav-icon">💬</span>Ferguson</button><button class="nav-btn" onclick="tab(\'perfil\', this)"><span class="nav-icon">👤</span>Perfil</button></nav>');
 root.innerHTML = partesUI.join('');
 const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const RUTINA_BASE = {
@@ -192,7 +253,7 @@ const COMIDAS = {
   partido: "<b>Día de partido:</b> Arroz o pasta moderada antes, hidratación constante y fruta ligera."
 };
 let state = JSON.parse(localStorage.getItem("esparta_v1") || "null") || {
-  onboarded: false, nombre: "Guerrero", pos: "MCO", edad: 16, peso: 65, altura: 175,
+  onboarded: false, weekKey: "", foodLog: [], runHistory: [], filmHistory: [], nombre: "Guerrero", pos: "MCO", edad: 16, peso: 65, altura: 175,
   stats: { ri: 60, re: 60, ti: 60, de: 60, pa: 60, fis: 60 },
   der: 4, izq: 2, foto: "", dominadas: 0, racha: 0, escudos: 1,
   hitos: { d3: false, d7: false, d14: false, d30: false },
@@ -200,7 +261,12 @@ let state = JSON.parse(localStorage.getItem("esparta_v1") || "null") || {
   sleep: { estado: "despierto", inicio: null, ultimaHoras: null }, apiKey: "", evaluations: [], monthlyQuestions: []
 };
 state.evaluations = Array.isArray(state.evaluations) ? state.evaluations : [];
+state.foodLog = Array.isArray(state.foodLog) ? state.foodLog : []; state.runHistory = Array.isArray(state.runHistory) ? state.runHistory : []; state.filmHistory = Array.isArray(state.filmHistory) ? state.filmHistory : [];
 state.monthlyQuestions = Array.isArray(state.monthlyQuestions) ? state.monthlyQuestions : [];
+
+function localDateKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function syncTrainingWeek(){const now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));const key=localDateKey(monday);if(state.weekKey!==key){state.completados={};state.weekKey=key;state.racha=Number(state.racha)||0;state.weeklyResetAt=key;}const names=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];state.diaActual=names[now.getDay()];guardarEstado();}
+
 function guardarEstado() { localStorage.setItem("esparta_v1", JSON.stringify(state)); }
 function calcularOVR() { const s = state.stats; return Math.min(99, Math.max(1, Math.round((s.ri + s.re + s.ti + s.de + s.pa + s.fis) / 6))); }
 function finalizarTest() {
@@ -218,10 +284,43 @@ function finalizarTest() {
   state.onboarded = true; guardarEstado();
   document.getElementById("onboard-modal").style.display = "none"; renderTodo();
 }
+
+/* Feature modules: drills, video review, GPS runs and nutrition log */
+const DRILLS={
+ feint:{title:"Body feint",steps:["Acércate al defensor con pasos cortos y el balón cerca.","Mira y carga el hombro hacia un lado para vender el amago.","Cambia el peso del cuerpo y toca el balón hacia el lado contrario.","Acelera con dos o tres pasos explosivos manteniendo el balón controlado.","Levanta la cabeza y elige pase, centro o tiro."],tip:"Como "+(state.pos||"jugador")+", practica el amago antes de acelerar."},
+ first:{title:"Primer toque orientado",steps:["Colócate de perfil antes de recibir.","Mira por encima de ambos hombros.","Acompaña el balón con el interior del pie.","Orienta el primer toque lejos de la presión.","Juega el siguiente pase con pocos contactos."],tip:"Escanea antes de recibir y orienta tu primer toque."},
+ slalom:{title:"Conducción en eslalon",steps:["Coloca conos separados y empieza a baja velocidad.","Usa toques cortos con ambos pies.","Mantén el balón cerca al cambiar de dirección.","Acelera al salir del último cono.","Repite con el pie menos hábil."],tip:"Controla el balón sin bajar la cabeza todo el tiempo."},
+ pass:{title:"Pase y perfil corporal",steps:["Abre el cuerpo hacia el objetivo.","Apoya el pie junto al balón.","Golpea con el interior y tobillo firme.","Acompaña el pase hacia el compañero.","Muévete después de pasar para ofrecer otra línea."],tip:"Escanea, perfílate y juega con intención."},
+ finish:{title:"Control y definición",steps:["Ataca el espacio con una carrera equilibrada.","Prepara el cuerpo antes de que llegue el pase.","Orienta el primer toque hacia el espacio de tiro.","Mira la posición del portero y elige superficie.","Finaliza y recupera la posición para repetir."],tip:"Prioriza técnica y precisión antes que potencia."}
+};
+let drillIndex=0,drillSpeed=.5,drillTimer=null,runWatch=null,runStarted=0,runElapsed=0,runPoints=[],runTimer=null;
+const drillKeys=Object.keys(DRILLS);
+function renderDrill(){const d=DRILLS[document.getElementById("drill-select").value]||DRILLS.feint;drillIndex=0;showDrillStep();document.getElementById("drill-position-tip").textContent=d.tip;}
+function showDrillStep(){const d=DRILLS[document.getElementById("drill-select").value]||DRILLS.feint;document.getElementById("drill-step-title").textContent="Paso "+(drillIndex+1)+" de "+d.steps.length;document.getElementById("drill-step-text").textContent=d.steps[drillIndex];document.getElementById("drill-progress").style.width=((drillIndex+1)/d.steps.length*100)+"%";document.getElementById("drill-line").style.strokeDashoffset=String(drillIndex*8);}
+function drillNext(){const d=DRILLS[document.getElementById("drill-select").value]||DRILLS.feint;drillIndex=(drillIndex+1)%d.steps.length;showDrillStep();if(document.getElementById("drill-play").textContent.includes("Pausar"))speakDrill();}
+function drillPrev(){const d=DRILLS[document.getElementById("drill-select").value]||DRILLS.feint;drillIndex=(drillIndex+d.steps.length-1)%d.steps.length;showDrillStep();}
+function speakDrill(){if(!("speechSynthesis"in window))return alert("La lectura en voz no está disponible en este navegador.");const d=DRILLS[document.getElementById("drill-select").value]||DRILLS.feint;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Paso "+(drillIndex+1)+". "+d.steps[drillIndex]);u.lang="es-ES";u.rate=drillSpeed===.5?.85:1;speechSynthesis.speak(u);}
+function setDrillSpeed(v){drillSpeed=v;document.getElementById("drill-half").classList.toggle("active",v===.5);document.getElementById("drill-one").classList.toggle("active",v===1);}
+function toggleDrillPlay(){const b=document.getElementById("drill-play");if(drillTimer){clearInterval(drillTimer);drillTimer=null;b.textContent="▶ Reproducir";return;}b.textContent="Ⅱ Pausar";speakDrill();drillTimer=setInterval(()=>{drillNext();},6000/drillSpeed);}
+function previewFilm(e){const f=e.target.files[0],v=document.getElementById("film-preview");if(!f)return;if(!f.type.startsWith("video/"))return alert("Selecciona un vídeo.");v.src=URL.createObjectURL(f);v.style.display="block";document.getElementById("film-result").textContent="Vídeo cargado: "+f.name+" ("+(f.size/1048576).toFixed(1)+" MB).";}
+function fileAsBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(file);});}
+async function analyzeFilm(){const f=document.getElementById("film-file").files[0];if(!f)return alert("Primero selecciona un vídeo.");if(!state.apiKey)return alert("Configura tu clave Gemini en Perfil. No la compartas con nadie.");if(f.size>18*1024*1024)return alert("Este clip supera 18 MB. Recorta un fragmento más corto; la versión actual no sube vídeos grandes a un servidor.");const b=document.getElementById("film-analyze"),out=document.getElementById("film-result");b.disabled=true;b.textContent="Analizando vídeo...";try{const data=await fileAsBase64(f),mime=f.type||"video/mp4",focus=document.getElementById("film-focus").value,q=document.getElementById("film-question").value;const url="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(state.apiKey);const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Analiza este clip de fútbol como entrenador. Jugador posición "+state.pos+". Enfoque: "+focus+". Pregunta: "+q+". Describe solo lo que realmente se vea, separa observaciones de inferencias, da 3 aciertos, 3 mejoras y 2 ejercicios. No inventes métricas ni lesiones. Responde en español."},{inlineData:{mimeType:mime,data}}]}],generationConfig:{temperature:.35}})});const j=await res.json();if(!res.ok)throw Error(j.error?.message||"Gemini no pudo analizar el vídeo.");const answer=j.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"No se recibió análisis.";out.innerHTML="<div class='drill-step'></div>";out.firstChild.textContent=answer;state.filmHistory=state.filmHistory||[];state.filmHistory.unshift({date:new Date().toLocaleDateString("es"),focus,answer});state.filmHistory=state.filmHistory.slice(0,10);guardarEstado();renderFilmHistory();}catch(e){out.textContent="No se pudo analizar: "+e.message;}finally{b.disabled=false;b.textContent="Analizar con Gemini";}}
+function renderFilmHistory(){const box=document.getElementById("film-history");if(!box)return;const a=state.filmHistory||[];box.innerHTML=a.length?a.map(x=>"<div class='drill-step'><b>"+x.date+" · "+x.focus+"</b><p></p></div>").join(""):"<p>Aún no has guardado análisis.</p>";[...box.querySelectorAll("p")].forEach((p,i)=>p.textContent=a[i].answer);}
+function haversine(a,b){const R=6371000,to=x=>x*Math.PI/180,dLat=to(b.lat-a.lat),dLon=to(b.lon-a.lon),x=Math.sin(dLat/2)**2+Math.cos(to(a.lat))*Math.cos(to(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function updateRunUI(){const km=runPoints.length>1?runPoints.slice(1).reduce((s,p,i)=>s+haversine(runPoints[i],p),0)/1000:0,sec=runElapsed;document.getElementById("run-distance").textContent=km.toFixed(2);document.getElementById("run-time").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(Math.floor(sec%60)).padStart(2,"0");document.getElementById("run-pace").textContent=km>.02?(sec/60/km).toFixed(1):"--";}
+function startRun(){if(!navigator.geolocation)return alert("Este navegador no ofrece GPS.");if(runWatch!==null)return;runPoints=[];runElapsed=0;runStarted=Date.now();document.getElementById("run-status").textContent="Solicitando ubicación...";runTimer=setInterval(()=>{runElapsed=(Date.now()-runStarted)/1000;updateRunUI();},1000);runWatch=navigator.geolocation.watchPosition(p=>{const point={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy};if(point.accuracy<50){const last=runPoints[runPoints.length-1];if(!last||haversine(last,point)>3)runPoints.push(point);}document.getElementById("run-status").textContent="GPS activo · precisión aproximada "+Math.round(p.coords.accuracy)+" m";updateRunUI();},e=>{document.getElementById("run-status").textContent="Error GPS: "+e.message;stopRun();},{enableHighAccuracy:true,maximumAge:1000,timeout:15000});}
+function stopRun(){if(runWatch!==null){navigator.geolocation.clearWatch(runWatch);runWatch=null;}if(runTimer){clearInterval(runTimer);runTimer=null;}if(runStarted){runElapsed=(Date.now()-runStarted)/1000;const km=runPoints.length>1?runPoints.slice(1).reduce((s,p,i)=>s+haversine(runPoints[i],p),0)/1000:0;if(km>0||runElapsed>5){state.runHistory=state.runHistory||[];state.runHistory.unshift({date:new Date().toLocaleString("es"),km,seconds:runElapsed});guardarEstado();renderRunHistory();}runStarted=0;}document.getElementById("run-status").textContent="Carrera finalizada.";updateRunUI();}
+function resetRun(){stopRun();runPoints=[];runElapsed=0;updateRunUI();document.getElementById("run-status").textContent="Listo para comenzar.";}
+function renderRunHistory(){const box=document.getElementById("run-history"),a=state.runHistory||[];box.innerHTML=a.length?a.map(x=>"<div class='food-row'><span>"+x.date+"</span><b>"+x.km.toFixed(2)+" km · "+Math.round(x.seconds/60)+" min</b></div>").join(""):"<p>Aún no hay carreras registradas.</p>";}
+function addFood(){const name=document.getElementById("food-name").value.trim(),cal=Number(document.getElementById("food-cal").value),protein=Number(document.getElementById("food-protein").value),carbs=Number(document.getElementById("food-carbs").value),fat=Number(document.getElementById("food-fat").value);if(!name)return alert("Escribe el nombre de la comida.");state.foodLog=state.foodLog||[];state.foodLog.push({date:new Date().toISOString().slice(0,10),name,cal:Math.max(0,cal),protein:Math.max(0,protein),carbs:Math.max(0,carbs),fat:Math.max(0,fat),barcode:document.getElementById("food-barcode").value.trim()});guardarEstado();["food-name","food-cal","food-protein","food-carbs","food-fat","food-barcode"].forEach(id=>document.getElementById(id).value="");renderFood();}
+function renderFood(){const today=new Date().toISOString().slice(0,10),a=(state.foodLog||[]).filter(x=>x.date===today),sum=k=>a.reduce((s,x)=>s+(Number(x[k])||0),0);document.getElementById("food-total-cal").textContent=Math.round(sum("cal"));document.getElementById("food-total-protein").textContent=Math.round(sum("protein"))+"g";document.getElementById("food-total-carbs").textContent=Math.round(sum("carbs"))+"g";document.getElementById("food-list").innerHTML=a.length?a.map(x=>"<div class='food-row'><span>"+x.name+"<small> · "+Math.round(x.protein)+"g proteína</small></span><b>"+Math.round(x.cal)+" kcal</b></div>").join(""):"<p>Aún no registras comidas hoy.</p>";}
+async function estimateFoodPhoto(){const f=document.getElementById("food-photo").files[0],out=document.getElementById("food-photo-result");if(!f)return alert("Selecciona una foto.");if(!state.apiKey)return alert("Configura Gemini en Perfil.");if(f.size>8*1024*1024)return alert("La foto debe pesar menos de 8 MB.");out.textContent="Estimando por imagen...";try{const data=await fileAsBase64(f),res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(state.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Identifica visualmente los alimentos y estima una porción razonable. Devuelve SOLO JSON con name, calories, protein_g, carbs_g, fat_g. Aclara que son estimaciones y no inventes precisión."},{inlineData:{mimeType:f.type||"image/jpeg",data}}]}]})});const j=await res.json();if(!res.ok)throw Error(j.error?.message||"Error de Gemini");let raw=j.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";raw=raw.replace(/\`\`\`json|\`\`\`/g,"").trim();const d=JSON.parse(raw.slice(raw.indexOf("{"),raw.lastIndexOf("}")+1));document.getElementById("food-name").value=d.name||"Comida estimada";document.getElementById("food-cal").value=d.calories||0;document.getElementById("food-protein").value=d.protein_g||0;document.getElementById("food-carbs").value=d.carbs_g||0;document.getElementById("food-fat").value=d.fat_g||0;out.textContent="Estimación orientativa cargada. Revísala antes de guardarla.";}catch(e){out.textContent="No se pudo estimar: "+e.message;}}
+
 function renderTodo() {
   if (!state.onboarded) document.getElementById("onboard-modal").style.display = "block";
+  syncTrainingWeek();
   document.getElementById("header-info").textContent = state.nombre + " • " + state.pos + " • OVR " + calcularOVR();
-  renderInicio(); renderRacha(); renderDias(); renderRutinaDia(); renderLab(); renderEnergia(); renderPerfil();
+  renderInicio(); renderRacha(); renderDias(); renderRutinaDia(); renderLab(); renderEnergia(); renderPerfil(); renderDrill(); renderFilmHistory(); renderRunHistory(); renderFood();
 }
 function renderRacha() {
   document.getElementById("streak-val").textContent = state.racha;
@@ -341,7 +440,7 @@ function renderEstrellas(id, valor, lado) {
 }
 function renderPerfil() {
   const ovr = calcularOVR();
-  const tier = ovr >= 90 ? { cls: "tier-elite", tag: "ÉLITE" } : ovr >= 75 ? { cls: "tier-gold", tag: "ORO" } : ovr >= 65 ? { cls: "tier-silver", tag: "PLATA" } : { cls: "tier-bronze", tag: "BRONCE" };
+  const tier = ovr >= 95 ? { cls: "tier-elite", tag: "LEYENDA" } : ovr >= 90 ? { cls: "tier-elite", tag: "ÉLITE" } : ovr >= 75 ? { cls: "tier-gold", tag: "ORO" } : ovr >= 65 ? { cls: "tier-silver", tag: "PLATA" } : { cls: "tier-bronze", tag: "BRONCE" };
   document.getElementById("fifa-card-box").className = "fifa-card " + tier.cls;
   document.getElementById("card-ovr").textContent = ovr; document.getElementById("card-pos").textContent = state.pos;
   document.getElementById("card-tier").textContent = tier.tag; document.getElementById("card-name").textContent = state.nombre.toUpperCase();
