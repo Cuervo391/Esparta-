@@ -538,7 +538,7 @@ async function enviarChat() {
   inp.value = ""; box.scrollTop = box.scrollHeight;
   if (aiReady()) {
     try {
-      const prompt = "Eres Coach Ferguson. Jugador: " + state.nombre + ", " + state.edad + " años, " + state.peso + "kg, posición " + state.pos + ", OVR " + calcularOVR() + ", atributos " + JSON.stringify(state.stats) + ". Prioriza las debilidades del jugador y responde en español con consejos prácticos y seguros. Pregunta: " + txt;
+      const prompt = "Eres Coach Ferguson, entrenador de fútbol de ESPARTA. Jugador: " + state.nombre + ", " + state.edad + " años, " + state.peso + "kg, posición " + state.pos + ", OVR " + calcularOVR() + ", atributos " + JSON.stringify(state.stats) + ". Prioriza sus debilidades y responde en español con consejos prácticos y seguros. ESTILO DE RESPUESTA: por defecto responde de forma breve, clara, natural y directa (aproximadamente 2 a 5 frases). No des discursos largos, no repitas información ni añadas detalles que no te pidieron. Si el usuario pide explícitamente más detalle, una explicación completa, ejemplos o pasos, entonces amplía la respuesta todo lo necesario. En una conversación de entrenamiento, habla como un entrenador: escucha, corrige y haz una pregunta a la vez cuando sea útil. Nunca sacrifiques la precisión ni la seguridad por ser breve. Pregunta: " + txt;
       const reply = await geminiCall(prompt) || respuestaFergusonLocal(txt);
       box.innerHTML += '<div class="msg ai">' + reply.replace(/\n/g, "<br>") + '</div>'; box.scrollTop = box.scrollHeight; return;
     } catch (e) {}
