@@ -162,7 +162,7 @@ partesUI.push('<div id="sec-perfil" class="section"><div class="fifa-wrap"><div 
 partesUI.push('<div class="card"><h2>⚽ Récord de Dominadas (Toques)</h2><div class="grid-2" style="margin-bottom:8px;"><div class="stat-box"><div class="stat-val" id="dom-rank">🪵 Recluta</div><div class="stat-lbl">Rango actual</div></div><div class="stat-box"><div class="stat-val" id="dom-best">0</div><div class="stat-lbl">Máximo sin caer</div></div></div><div class="add-row"><input type="number" id="in-dominadas" placeholder="Nuevo récord de dominadas..."><button class="btn" onclick="guardarDominadas()">Guardar</button></div></div>');
 partesUI.push('<div class="card"><h2>🦶 Sensación con Cada Pie y Datos</h2><div class="star-row"><span>Pie Derecho:</span><div class="stars" id="stars-der"></div></div><div class="star-row"><span>Pie Izquierdo:</span><div class="stars" id="stars-izq"></div></div><div class="grid-2"><div><label>Apodo</label><input type="text" id="in-nombre"></div><div><label>Posición</label><select id="in-pos"><option value="POR">Portero (POR)</option><option value="DFC">Defensa central (DFC)</option><option value="LI">Lateral izquierdo (LI)</option><option value="LD">Lateral derecho (LD)</option><option value="CAI">Carrilero izquierdo (CAI)</option><option value="CAD">Carrilero derecho (CAD)</option><option value="MCD">Mediocentro defensivo (MCD)</option><option value="MC">Mediocentro (MC)</option><option value="MCO">Mediapunta (MCO)</option><option value="MI">Mediocampista izquierdo (MI)</option><option value="MD">Mediocampista derecho (MD)</option><option value="EI">Extremo izquierdo (EI)</option><option value="ED">Extremo derecho (ED)</option><option value="SD">Segundo delantero (SD)</option><option value="DC">Delantero centro (DC)</option></select></div></div><div class="grid-3"><div><label>Edad</label><input type="number" id="in-edad"></div><div><label>Peso (kg)</label><input type="number" id="in-peso"></div><div><label>Altura (cm)</label><input type="number" id="in-altura"></div></div><h3>🤖 Conexión privada de IA</h3><p style="font-size:12px;color:var(--muted)">Las claves de Gemini, Groq u OpenAI se guardan en el servidor, nunca aquí.</p><label>Dirección del servidor ESPARTA</label><input type="url" id="in-ai-url" placeholder="https://tu-worker.tudominio.workers.dev"><label>Proveedor de IA</label><select id="in-ai-provider"><option value="groq">Groq</option><option value="gemini">Gemini</option><option value="openai">OpenAI</option></select><label>Clave privada de acceso a ESPARTA</label><input type="password" id="in-ai-token" autocomplete="off" placeholder="La configurarás en tu servidor"><button class="btn btn-sec" onclick="probarConexionIA()">Probar conexión privada</button><button class="btn" onclick="guardarPerfil()">Actualizar Ficha</button></div>');
 partesUI.push('<div class="card"><h2>📈 Evolución mensual de tu carta</h2><p id="monthly-status"></p><button class="btn" id="monthly-start" onclick="iniciarEvaluacionMensual()">Comenzar evaluación mensual con IA</button><div id="monthly-form"></div><h3>Historial de cartas</h3><div id="evaluation-history"></div></div>');
-partesUI.push('<div class="card"><h2>🔔 Notificaciones iPhone</h2><div class="switch-row"><span>⚽ Recordatorio de Entrenamiento</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div><div class="switch-row"><span>💧 Aviso de Hidratación</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div><div class="switch-row"><span>🌙 Hora de Dormir (8h meta)</span><input type="checkbox" style="width:20px;height:20px;" onchange="activarNotif()"></div><button class="btn btn-sec" onclick="probarNotificacion()">Probar Notificación Ahora</button></div></div>');
+partesUI.push('<div class="card"><h2>🔔 Notificaciones iPhone</h2><p style="font-size:12px;color:var(--muted);">Activa cada aviso y elige la hora. Puedes cambiarla cualquier día; ESPARTA guardará tus horarios.</p><div class="switch-row"><span>⚽ Recordatorio de Entrenamiento</span><input id="notif-training-on" type="checkbox" style="width:20px;height:20px;"></div><label for="notif-training-time">Hora de entrenamiento</label><input id="notif-training-time" type="time" value="17:00"><div class="switch-row"><span>💧 Aviso de Hidratación</span><input id="notif-water-on" type="checkbox" style="width:20px;height:20px;"></div><label for="notif-water-time">Hora de hidratación</label><input id="notif-water-time" type="time" value="12:00"><div class="switch-row"><span>🌙 Hora de Dormir (8h meta)</span><input id="notif-sleep-on" type="checkbox" style="width:20px;height:20px;"></div><label for="notif-sleep-time">Hora de dormir</label><input id="notif-sleep-time" type="time" value="21:30"><button class="btn" onclick="guardarNotificaciones()">Guardar horarios</button><button class="btn btn-sec" onclick="activarNotif()">Permitir notificaciones</button><button class="btn btn-sec" onclick="probarNotificacion()">Probar Notificación Ahora</button><p id="notif-status" style="font-size:12px;color:var(--muted);margin-bottom:0;">Los avisos automáticos de esta versión se comprueban mientras ESPARTA está abierta.</p></div></div>');
 partesUI.push(`<div id="sec-drills" class="section">
  <div class="card"><h2>🎯 Drills · Biblioteca visual</h2><p>Aprende movimientos paso a paso. Elige un ejercicio y reproduce sus indicaciones.</p>
   <label>Ejercicio</label><select id="drill-select" onchange="renderDrill()"><option value="feint">Body feint · Amago corporal</option><option value="first">Primer toque orientado</option><option value="slalom">Conducción en eslalon</option><option value="pass">Pase y perfil corporal</option><option value="finish">Control y definición</option></select>
@@ -267,8 +267,13 @@ let state = JSON.parse(localStorage.getItem("esparta_v1") || "null") || {
   der: 4, izq: 2, foto: "", dominadas: 0, racha: 0, escudos: 1,
   hitos: { d3: false, d7: false, d14: false, d30: false },
   diaActual: "Lun", completados: {}, extraEjercicios: {},
-  sleep: { estado: "despierto", inicio: null, ultimaHoras: null }, aiBaseUrl: "", aiProvider: "groq", aiAccessToken: "", evaluations: [], monthlyQuestions: []
+  sleep: { estado: "despierto", inicio: null, ultimaHoras: null }, notifications: { training: { enabled: false, time: "17:00" }, water: { enabled: false, time: "12:00" }, sleep: { enabled: false, time: "21:30" } }, notificationLast: {}, aiBaseUrl: "", aiProvider: "groq", aiAccessToken: "", evaluations: [], monthlyQuestions: []
 };
+state.notifications = state.notifications || {};
+state.notifications.training = Object.assign({ enabled: false, time: "17:00" }, state.notifications.training || {});
+state.notifications.water = Object.assign({ enabled: false, time: "12:00" }, state.notifications.water || {});
+state.notifications.sleep = Object.assign({ enabled: false, time: "21:30" }, state.notifications.sleep || {});
+state.notificationLast = state.notificationLast || {};
 state.evaluations = Array.isArray(state.evaluations) ? state.evaluations : [];
 state.foodLog = Array.isArray(state.foodLog) ? state.foodLog : []; state.runHistory = Array.isArray(state.runHistory) ? state.runHistory : []; state.filmHistory = Array.isArray(state.filmHistory) ? state.filmHistory : [];
 state.monthlyQuestions = Array.isArray(state.monthlyQuestions) ? state.monthlyQuestions : [];
@@ -349,7 +354,7 @@ function renderTodo() {
   if (!state.onboarded) document.getElementById("onboard-modal").style.display = "block";
   syncTrainingWeek();
   document.getElementById("header-info").textContent = state.nombre + " • " + state.pos + " • OVR " + calcularOVR();
-  renderInicio(); renderRacha(); renderDias(); renderRutinaDia(); renderLab(); renderEnergia(); renderPerfil(); renderDrill(); renderFilmHistory(); renderRunHistory(); renderFood();
+  renderInicio(); renderRacha(); renderDias(); renderRutinaDia(); renderLab(); renderEnergia(); renderPerfil(); renderNotificaciones(); renderDrill(); renderFilmHistory(); renderRunHistory(); renderFood();
 }
 function renderRacha() {
   document.getElementById("streak-val").textContent = state.racha;
@@ -499,10 +504,60 @@ function guardarPerfil() {
   state.aiAccessToken = document.getElementById("in-ai-token").value.trim();
   guardarEstado(); renderTodo(); alert("✅ Ficha actualizada.");
 }
-function activarNotif() { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); }
+function renderNotificaciones() {
+  const n = state.notifications;
+  [["training","training"],["water","water"],["sleep","sleep"]].forEach(([key,id]) => {
+    const on = document.getElementById("notif-"+id+"-on"), time = document.getElementById("notif-"+id+"-time");
+    if (on) on.checked = !!n[key].enabled;
+    if (time) time.value = n[key].time || "17:00";
+  });
+}
+function guardarNotificaciones() {
+  const read = (key,id) => ({
+    enabled: document.getElementById("notif-"+id+"-on").checked,
+    time: document.getElementById("notif-"+id+"-time").value || "17:00"
+  });
+  state.notifications = { training: read("training","training"), water: read("water","water"), sleep: read("sleep","sleep") };
+  guardarEstado();
+  document.getElementById("notif-status").textContent = "✅ Horarios guardados. Puedes volver y cambiarlos cuando quieras.";
+  revisarNotificaciones();
+}
+async function activarNotif() {
+  if (!("Notification" in window)) {
+    alert("Este navegador no admite notificaciones. En iPhone, abre ESPARTA desde la pantalla de inicio si está instalada como app.");
+    return;
+  }
+  if (Notification.permission === "granted") {
+    document.getElementById("notif-status").textContent = "✅ Permiso de notificaciones concedido.";
+    return;
+  }
+  if (Notification.permission === "denied") {
+    alert("Las notificaciones están bloqueadas en los ajustes del navegador o del iPhone. Actívalas allí y vuelve a ESPARTA.");
+    return;
+  }
+  const permission = await Notification.requestPermission();
+  document.getElementById("notif-status").textContent = permission === "granted" ? "✅ Permiso concedido. Guarda tus horarios." : "No se concedió permiso para notificaciones.";
+}
 function probarNotificacion() {
-  if ("Notification" in window && Notification.permission === "granted") new Notification("⚔️ ESPARTA", { body: "¡Hora de entrenar!" });
-  else alert("🔔 Recordatorio ESPARTA: Mantén tu hidratación, cumple tu rutina y duerme 8h+.");
+  if ("Notification" in window && Notification.permission === "granted") new Notification("⚔️ ESPARTA", { body: "¡Esta es una prueba de tus notificaciones!" });
+  else activarNotif();
+}
+function revisarNotificaciones() {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const now = new Date(), hhmm = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"), today = localDateKey(now);
+  const items = [
+    ["training","⚽ ESPARTA · Entrenamiento","¡Es hora de tu entrenamiento! Calienta y cumple tu sesión con buena técnica."],
+    ["water","💧 ESPARTA · Hidratación","Tómate un momento para beber agua."],
+    ["sleep","🌙 ESPARTA · Descanso","Es hora de prepararte para dormir y cuidar tu recuperación."]
+  ];
+  items.forEach(([key,title,body]) => {
+    const setting = state.notifications[key];
+    if (setting && setting.enabled && setting.time === hhmm && state.notificationLast[key] !== today) {
+      new Notification(title,{body});
+      state.notificationLast[key] = today;
+      guardarEstado();
+    }
+  });
 }
 function tab(nombre, btn) {
   document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
@@ -559,6 +614,7 @@ async function enviarChat() {
 }
 function preguntaRapida(q) { document.getElementById("chat-input").value = q; enviarChat(); }
 renderTodo();
+setInterval(revisarNotificaciones, 15000);
 </script>
 </body>
 </html>
