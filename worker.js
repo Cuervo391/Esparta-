@@ -75,7 +75,6 @@ export default {
     } catch (error) {
       return json({ error: error.message || "Error interno del servidor ESPARTA." }, 500, allowed);
     }
-  }
   },
   async scheduled(event,env,ctx) {
     ctx.waitUntil(runPushSchedule(env));
