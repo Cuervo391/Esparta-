@@ -112,8 +112,12 @@ async function vapidToken(endpoint,env) {
   const claims=bytesB64u(utf8(JSON.stringify({aud:url.origin,exp:now+43200,sub:env.VAPID_SUBJECT||"mailto:admin@esparta.app"})));
   const input=head+"."+claims;
   const raw=b64uBytes(env.VAPID_PRIVATE_KEY);
-  const pkcs8=concatBytes(b64uBytes("MDECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEIgAg"),raw);
-  const key=await crypto.subtle.importKey("pkcs8",pkcs8,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
+  const pub=b64uBytes(env.VAPID_PUBLIC_KEY);
+  if(raw.length!==32||pub.length!==65||pub[0]!==4) throw new Error("Las claves VAPID deben ser P-256 válidas.");
+  const key=await crypto.subtle.importKey("jwk",{
+    kty:"EC",crv:"P-256",d:bytesB64u(raw),
+    x:bytesB64u(pub.slice(1,33)),y:bytesB64u(pub.slice(33,65)),ext:true
+  },{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
   const sig=new Uint8Array(await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},key,utf8(input)));
   return input+"."+bytesB64u(sig);
 }
