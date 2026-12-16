@@ -181,6 +181,16 @@ async function handlePush(request,env,origin,path) {
     else await env.DB.prepare("INSERT INTO notification_settings(subscription_id,training_enabled,training_time,water_enabled,water_time,sleep_enabled,sleep_time,timezone) VALUES(?,?,?,?,?,?,?,?)").bind(id,...vals).run();
     return json({ok:true},200,origin);
   }
+  if(path==="/api/push/diagnostics") {
+    const rows=await env.DB.prepare("SELECT s.id AS sid,n.training_enabled,n.training_time,n.water_enabled,n.water_time,n.sleep_enabled,n.sleep_time,n.timezone,n.last_training_date,n.last_water_date,n.last_sleep_date FROM notification_settings n JOIN push_subscriptions s ON s.id=n.subscription_id ORDER BY s.id").all();
+    const now=new Date();
+    const schedules=(rows.results||[]).map(row=>{
+      let local={};
+      try{local=new Intl.DateTimeFormat("en-CA",{timeZone:row.timezone,hour:"2-digit",minute:"2-digit",year:"numeric",month:"2-digit",day:"2-digit",hourCycle:"h23"}).formatToParts(now).reduce((a,p)=>(a[p.type]=p.value,a),{});}catch{}
+      return {subscriptionId:row.sid,timezone:row.timezone,localTime:local.hour&&local.minute?local.hour+":"+local.minute:null,today:local.year&&local.month&&local.day?local.year+"-"+local.month+"-"+local.day:null,training:{enabled:!!row.training_enabled,time:row.training_time,lastSent:row.last_training_date},water:{enabled:!!row.water_enabled,time:row.water_time,lastSent:row.last_water_date},sleep:{enabled:!!row.sleep_enabled,time:row.sleep_time,lastSent:row.last_sleep_date}};
+    });
+    return json({ok:true,serverTime:now.toISOString(),subscriptions:(await env.DB.prepare("SELECT COUNT(*) AS count FROM push_subscriptions").first())?.count||0,schedules},200,origin);
+  }
   if(path==="/api/push/test") {
     const rows=await env.DB.prepare("SELECT id,subscription_json FROM push_subscriptions").all();
     let sent=0,failed=0;
