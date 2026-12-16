@@ -598,11 +598,17 @@ async function probarNotificacion() {
     document.getElementById("notif-status").textContent="Primero pulsa «Permitir notificaciones» para registrar este iPhone.";
     return;
   }
+  const status=document.getElementById("notif-status");
+  status.textContent="Enviando prueba Push…";
   try {
     const result=await pushApi("/api/push/test",{});
-    document.getElementById("notif-status").textContent=result.sent>0?"✅ Prueba Push enviada al servidor. Revisa tu iPhone.":"El servidor no pudo enviar la prueba. Comprueba la suscripción.";
+    if(result.sent>0) status.textContent="✅ Prueba enviada ("+result.sent+"). Revisa tu iPhone.";
+    else {
+      const d=(result.diagnostics||[]).map(x=>x.error||("HTTP "+(x.status||"?")+(x.detail?": "+x.detail:""))).join(" | ");
+      status.textContent="Falló el envío. "+(d||("Suscripciones: "+(result.failed||0)+". Sin detalle del servidor."));
+    }
   } catch(error) {
-    document.getElementById("notif-status").textContent="Falló la prueba Push: "+error.message;
+    status.textContent="Falló la prueba Push: "+error.message;
   }
 }
 function revisarNotificaciones() {
