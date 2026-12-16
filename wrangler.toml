@@ -1,0 +1,11 @@
+name = "esparta-ai"
+main = "worker.js"
+compatibility_date = "2026-12-15"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "esparta-db"
+database_id = "8011ad27-b5e3-48fd-9265-f523f2eb513c"
+
+[triggers]
+crons = ["* * * * *"]
