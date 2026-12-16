@@ -182,13 +182,17 @@ async function handlePush(request,env,origin,path) {
     return json({ok:true},200,origin);
   }
   if(path==="/api/push/test") {
-    const rows=await env.DB.prepare("SELECT subscription_json FROM push_subscriptions").all();
+    const rows=await env.DB.prepare("SELECT id,subscription_json FROM push_subscriptions").all();
     let sent=0,failed=0;
+    const diagnostics=[];
     for(const row of rows.results||[]) {
-      try{const res=await sendWebPush(JSON.parse(row.subscription_json),{title:"⚔️ ESPARTA",body:"¡Las notificaciones Push están funcionando!",tag:"esparta-test"},env);if(res.ok)sent++;else failed++;}
-      catch{failed++;}
+      try {
+        const res=await sendWebPush(JSON.parse(row.subscription_json),{title:"⚔️ ESPARTA",body:"¡Las notificaciones Push están funcionando!",tag:"esparta-test"},env);
+        if(res.ok) sent++;
+        else { failed++; diagnostics.push({id:row.id,status:res.status,detail:(await res.text()).slice(0,300)}); }
+      } catch(e) { failed++; diagnostics.push({id:row.id,error:String(e?.message||e).slice(0,300)}); }
     }
-    return json({ok:sent>0,sent,failed},200,origin);
+    return json({ok:sent>0,sent,failed,diagnostics},200,origin);
   }
   return json({error:"Ruta Push no encontrada."},404,origin);
 }
