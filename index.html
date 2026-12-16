@@ -602,10 +602,13 @@ async function probarNotificacion() {
   status.textContent="Enviando prueba Push…";
   try {
     const result=await pushApi("/api/push/test",{});
-    if(result.sent>0) status.textContent="✅ Prueba enviada ("+result.sent+"). Revisa tu iPhone.";
+    let diag=null;
+    try{diag=await pushApi("/api/push/diagnostics",{});}catch(e){}
+    const schedule=diag?.schedules?.map(x=>"Agua: "+(x.water.enabled?"ACTIVADA":"apagada")+", hora guardada "+(x.water.time||"sin hora")+", hora del servidor "+(x.localTime||"no disponible")+", último envío "+(x.water.lastSent||"ninguno")+". Zona: "+x.timezone+".").join(" ")||"No se pudo leer el diagnóstico de horarios.";
+    if(result.sent>0) status.textContent="✅ Prueba enviada ("+result.sent+"). "+schedule;
     else {
       const d=(result.diagnostics||[]).map(x=>x.error||("HTTP "+(x.status||"?")+(x.detail?": "+x.detail:""))).join(" | ");
-      status.textContent="Falló el envío. "+(d||("Suscripciones: "+(result.failed||0)+". Sin detalle del servidor."));
+      status.textContent="Falló el envío. "+(d||("Suscripciones: "+(result.failed||0)+". Sin detalle del servidor."))+" "+schedule;
     }
   } catch(error) {
     status.textContent="Falló la prueba Push: "+error.message;
