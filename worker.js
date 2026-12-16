@@ -83,7 +83,8 @@ export default {
 
 
 // ---- ESPARTA Web Push + D1 ----
-function b64uBytes(s) {
+function b64uBytes(s,label="dato") {
+  if(typeof s!=="string"||!s.length) throw new Error(label+" falta o está vacío en la configuración de Push.");
   const b = atob(s.replace(/-/g,"+").replace(/_/g,"/") + "=".repeat((4-s.length%4)%4));
   return Uint8Array.from(b,c=>c.charCodeAt(0));
 }
@@ -111,8 +112,8 @@ async function vapidToken(endpoint,env) {
   const head=bytesB64u(utf8(JSON.stringify({typ:"JWT",alg:"ES256"})));
   const claims=bytesB64u(utf8(JSON.stringify({aud:url.origin,exp:now+43200,sub:env.VAPID_SUBJECT||"mailto:admin@esparta.app"})));
   const input=head+"."+claims;
-  const raw=b64uBytes(env.VAPID_PRIVATE_KEY);
-  const pub=b64uBytes(env.VAPID_PUBLIC_KEY);
+  const raw=b64uBytes(env.VAPID_PRIVATE_KEY,"VAPID_PRIVATE_KEY");
+  const pub=b64uBytes(env.VAPID_PUBLIC_KEY,"VAPID_PUBLIC_KEY");
   if(raw.length!==32||pub.length!==65||pub[0]!==4) throw new Error("Las claves VAPID deben ser P-256 válidas.");
   const key=await crypto.subtle.importKey("jwk",{
     kty:"EC",crv:"P-256",d:bytesB64u(raw),
@@ -123,8 +124,8 @@ async function vapidToken(endpoint,env) {
 }
 async function encryptPush(subscription,payload) {
   const keys=subscription.keys||{};
-  const uaPub=b64uBytes(keys.p256dh||"");
-  const auth=b64uBytes(keys.auth||"");
+  const uaPub=b64uBytes(keys.p256dh,"clave p256dh de la suscripción");
+  const auth=b64uBytes(keys.auth,"clave auth de la suscripción");
   if(uaPub.length!==65||auth.length!==16) throw new Error("Suscripción Push inválida.");
   const receiver=await crypto.subtle.importKey("raw",uaPub,{name:"ECDH",namedCurve:"P-256"},false,[]);
   const sender=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveBits"]);
