@@ -10,7 +10,7 @@
 <title>ESPARTA | Futbol Pro</title>
 <link id="manifest-link" rel="manifest">
 <style>
-  :root { --bg: #050912; --card: #0c1422; --card2: #131f34; --accent: #00b0ff; --accent-dark: #0077c2; --accent-glow: rgba(0, 176, 255, 0.16); --text: #f0f6fc; --muted: #8b9bb4; }
+  :root { --bg: #050a14; --card: #0b1525; --card2: #111f33; --accent: #16baff; --accent-dark: #078bd0; --accent-glow: rgba(22,186,255,.15); --text: #f4f8ff; --muted: #91a2ba; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--text); padding: calc(54px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom)) 14px; }
   header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 12px 0; border-bottom: 1px solid #19263d; margin-bottom: 14px; }
@@ -57,8 +57,7 @@
   .task { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; background: var(--card2); border-radius: 12px; margin-bottom: 7px; }
   .task-left { display:flex; align-items:center; gap:10px; flex:1; min-width:0; }
   .task-left span { flex:1; }
-  .task input[type="checkbox"] { order:2; margin-left:auto; }
-  .task input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+  .task input[type="checkbox"] { order:2; margin-left:auto; width:20px; height:20px; accent-color:var(--accent); flex-shrink:0; }
   .task.done span { text-decoration: line-through; color: var(--muted); }
   .del-x { color: var(--muted); font-size: 15px; padding: 0 4px; cursor: pointer; }
   .add-row { display: flex; gap: 8px; margin-top: 8px; }
@@ -146,7 +145,7 @@ nav .nav-btn { min-width: 58px; flex: 0 0 auto; }
 
 
 /* ===== ESPARTA ELITE · visual refresh ===== */
-:root{--bg:#050a14;--card:#0b1525;--card2:#111f33;--accent:#16baff;--accent-dark:#078bd0;--accent-glow:rgba(22,186,255,.15);--text:#f4f8ff;--muted:#91a2ba}
+/* Variables ESPARTA ELITE consolidadas en :root */
 body{background:radial-gradient(ellipse at 50% -12%,rgba(0,126,210,.17),transparent 42%),#050a14;padding-left:16px;padding-right:16px}
 header{padding:12px 2px 15px;border-bottom:1px solid rgba(74,132,190,.22);margin-bottom:20px}
 header h1{font-size:21px;letter-spacing:3px;text-shadow:0 0 22px rgba(22,186,255,.28)}
