@@ -10,7 +10,7 @@
 <title>ESPARTA | Futbol Pro</title>
 <link id="manifest-link" rel="manifest">
 <style>
-  :root { --bg: #050912; --card: #0c1422; --card2: #131f34; --accent: #00b0ff; --accent-dark: #0077c2; --accent-glow: rgba(0, 176, 255, 0.16); --text: #f0f6fc; --muted: #8b9bb4; }
+  :root { --bg: #050a14; --card: #0b1525; --card2: #111f33; --accent: #16baff; --accent-dark: #078bd0; --accent-glow: rgba(22,186,255,.15); --text: #f4f8ff; --muted: #91a2ba; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--text); padding: calc(54px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom)) 14px; }
   header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 12px 0; border-bottom: 1px solid #19263d; margin-bottom: 14px; }
@@ -57,8 +57,7 @@
   .task { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; background: var(--card2); border-radius: 12px; margin-bottom: 7px; }
   .task-left { display:flex; align-items:center; gap:10px; flex:1; min-width:0; }
   .task-left span { flex:1; }
-  .task input[type="checkbox"] { order:2; margin-left:auto; }
-  .task input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+  .task input[type="checkbox"] { order:2; margin-left:auto; width:20px; height:20px; accent-color:var(--accent); flex-shrink:0; }
   .task.done span { text-decoration: line-through; color: var(--muted); }
   .del-x { color: var(--muted); font-size: 15px; padding: 0 4px; cursor: pointer; }
   .add-row { display: flex; gap: 8px; margin-top: 8px; }
@@ -126,6 +125,90 @@ nav .nav-btn { min-width: 58px; flex: 0 0 auto; }
 .food-row{display:flex;justify-content:space-between;gap:8px;padding:9px;background:var(--card2);border-radius:10px;margin:6px 0}
 @media(max-width:370px){.feature-grid{grid-template-columns:1fr}}
 
+
+  .progress-card-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .progress-chart{width:100%;display:block;overflow:visible}
+  .progress-chart-wrap{background:#080f1d;border:1px solid #1b2942;border-radius:12px;padding:10px;margin-top:8px}
+  .progress-empty{background:#101b2d;border:1px dashed #29436b;border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+  .progress-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:7px}
+  .progress-legend span{display:flex;align-items:center;gap:5px}
+  .progress-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+  .progress-bar-swatch{width:8px;height:8px;border-radius:2px;background:#00b0ff;display:inline-block}
+  .radar-panel{background:radial-gradient(circle at 50% 42%,#142b45 0%,#0a1424 58%,#080f1d 100%);border:1px solid #29436b;border-radius:16px;padding:10px;margin-top:8px;overflow:hidden}
+  .radar-chart{width:100%;max-width:430px;height:auto;display:block;margin:0 auto}
+  .radar-value{font-size:11px;font-weight:900;fill:#f0f6fc}
+  .radar-label{font-size:10px;font-weight:800;fill:#b9cbe0;letter-spacing:.3px}
+  .radar-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+  .radar-skill{background:#101e32;border:1px solid #233b5d;border-radius:9px;padding:7px 4px;text-align:center}
+  .radar-skill b{display:block;color:var(--accent);font-size:14px}
+  .radar-skill span{font-size:9px;color:var(--muted);font-weight:700}
+
+
+/* ===== ESPARTA ELITE · visual refresh ===== */
+/* Variables ESPARTA ELITE consolidadas en :root */
+body{background:radial-gradient(ellipse at 50% -12%,rgba(0,126,210,.17),transparent 42%),#050a14;padding-left:16px;padding-right:16px}
+header{padding:12px 2px 15px;border-bottom:1px solid rgba(74,132,190,.22);margin-bottom:20px}
+header h1{font-size:21px;letter-spacing:3px;text-shadow:0 0 22px rgba(22,186,255,.28)}
+.badge{background:rgba(16,34,57,.92);border:1px solid rgba(22,186,255,.22);padding:7px 11px}
+.header-settings{border-color:#294361;background:#101e32;color:#d6e9fb}
+.card{background:linear-gradient(145deg,rgba(16,30,50,.98),rgba(9,18,32,.98));border:1px solid rgba(82,132,184,.19);border-radius:19px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.card h2{font-size:16px;letter-spacing:.1px}
+.card h3{letter-spacing:.35px}
+.stat-box{background:linear-gradient(145deg,#142944,#0d1a2d);border:1px solid rgba(91,151,207,.18);border-radius:14px}
+button.btn{background:linear-gradient(105deg,#0798e8,#22c5ff);box-shadow:0 7px 20px rgba(0,157,232,.18);transition:transform .18s ease,filter .18s ease}
+button.btn:active{transform:scale(.98);filter:brightness(.94)}
+button.btn-sec,.seg-btn{background:#12243b;border-color:#294461}
+.seg-btn.active{background:linear-gradient(105deg,#078fd8,#20bfff);color:#04111e}
+.pill{background:#122139;border-color:rgba(104,150,194,.12)}
+.pill.active{background:rgba(22,186,255,.13);box-shadow:inset 0 0 0 1px rgba(22,186,255,.14)}
+nav{background:rgba(5,11,21,.94);border-top:1px solid rgba(75,130,185,.22);backdrop-filter:blur(20px);padding-top:11px}
+.nav-btn{font-size:10px;letter-spacing:.1px;min-width:62px!important;padding:2px 4px 4px;border-radius:12px}
+.nav-icon{font-size:20px;filter:saturate(.85)}
+.nav-btn.active{color:#27bdff;text-shadow:0 0 14px rgba(22,186,255,.35)}
+.fifa-card{box-shadow:0 18px 45px rgba(0,0,0,.42),0 0 0 5px rgba(22,186,255,.035);transform:translateY(-2px)}
+#my-progress{background:linear-gradient(150deg,#101f35,#091321);border-color:rgba(22,186,255,.28);box-shadow:0 14px 35px rgba(0,0,0,.22)}
+#my-progress>h2{color:#f4f8ff}
+.progress-chart-wrap,.radar-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+/* Inicio premium */
+.elite-kicker{display:flex;align-items:center;gap:8px;color:#83a3c5;font-size:9px;font-weight:900;letter-spacing:2px;margin:2px 2px 12px}
+.elite-kicker-dot{width:7px;height:7px;border-radius:50%;background:#18baff;box-shadow:0 0 12px #18baff}
+.elite-hero{position:relative;overflow:hidden;padding:20px 18px 17px;border:1px solid rgba(54,164,231,.36);border-radius:23px;background:radial-gradient(circle at 90% 10%,rgba(0,167,255,.23),transparent 34%),linear-gradient(145deg,#142b47 0%,#0b192d 55%,#081321 100%);box-shadow:0 18px 38px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:23px}
+.elite-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(72,178,238,.09);border-radius:50%;right:-86px;top:80px;box-shadow:0 0 0 22px rgba(72,178,238,.025),0 0 0 44px rgba(72,178,238,.018);pointer-events:none}
+.elite-hero-top{display:flex;justify-content:space-between;align-items:flex-start}
+.elite-eyebrow,.elite-overline{font-size:9px;font-weight:900;letter-spacing:2px;color:#8ea9c8}
+.elite-title{font-size:25px;line-height:1.12;letter-spacing:-.7px;margin:8px 0 0;font-weight:900}
+.elite-title span{color:#20bdff}
+.elite-emblem{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:rgba(19,177,255,.11);border:1px solid rgba(41,190,255,.3);font-size:23px;box-shadow:0 0 25px rgba(0,160,255,.1)}
+.elite-date{font-size:11px;color:#91a9c5;text-transform:capitalize;margin:12px 0 17px}
+.elite-rating-row{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.elite-rating-label{font-size:9px;letter-spacing:1.5px;color:#91aac6;font-weight:900}
+.elite-rating-number{font-size:66px;line-height:.98;font-weight:950;letter-spacing:-4px;color:#f4fbff;text-shadow:0 0 28px rgba(20,182,255,.18)}
+.elite-rating-tier{font-size:9px;letter-spacing:1.4px;color:#22bfff;font-weight:900;margin-top:5px}
+.elite-rating-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.elite-position{font-size:21px;font-weight:900;color:#eaf7ff;background:rgba(17,184,255,.12);border:1px solid rgba(32,189,255,.28);border-radius:10px;padding:7px 12px}
+.elite-position-caption{font-size:8px;letter-spacing:1.5px;color:#8ea9c8;font-weight:800}
+.elite-flame{font-size:11px;color:#ffbf69;background:rgba(255,165,65,.1);border:1px solid rgba(255,177,84,.17);padding:6px 9px;border-radius:9px;margin-top:7px}
+.elite-hero-line{height:1px;background:linear-gradient(90deg,rgba(41,186,255,.4),rgba(41,186,255,0));margin:17px 0 4px}
+.elite-primary{display:flex;justify-content:space-between;align-items:center;text-align:left;letter-spacing:1px;font-size:11px!important;padding:13px 15px!important;margin-top:10px!important;position:relative;z-index:1}
+.elite-primary span{font-size:17px}
+.elite-section-heading{display:flex;justify-content:space-between;align-items:flex-end;margin:0 2px 12px}
+.elite-section-heading h2{font-size:20px;margin:4px 0 0;letter-spacing:-.4px}
+.elite-live{font-size:8px;letter-spacing:.8px;color:#7fa2c5;font-weight:900;padding-bottom:4px}
+.elite-live:first-letter{color:#20c58a}
+.elite-focus-card{display:flex;gap:12px;align-items:flex-start;padding:15px;border-radius:17px;background:linear-gradient(120deg,#112943,#0d1b2e);border:1px solid rgba(50,145,210,.2);margin-bottom:10px}
+.elite-focus-icon,.elite-info-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:rgba(18,181,255,.12);font-size:17px}
+.elite-focus-label,.elite-info-label{font-size:8px;letter-spacing:1.5px;color:#21baff;font-weight:900}
+.elite-focus-card h3{font-size:15px;color:#f3f8ff;margin:4px 0}
+.elite-focus-card p,.elite-info-card p{font-size:12px;color:#aebed2;margin:0;line-height:1.5}
+.elite-info-grid{gap:9px}
+.elite-info-card{padding:13px 11px;border-radius:16px;background:#0c192a;border:1px solid rgba(85,133,182,.18);min-width:0}
+.elite-info-icon{margin-bottom:10px}
+.elite-info-card p{font-size:11px;margin-top:6px}
+.elite-footer-note{text-align:center;color:#607d9e;font-size:8px;font-weight:900;letter-spacing:2px;margin:21px 0 8px}
+.elite-footer-note span{color:#20baff}
+@media(max-width:370px){.elite-title{font-size:22px}.elite-rating-number{font-size:58px}.elite-live{font-size:7px}}
+@media(prefers-reduced-motion:no-preference){.elite-hero{animation:eliteRise .45s ease-out both}.elite-focus-card{animation:eliteRise .55s ease-out both}@keyframes eliteRise{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+
 </style>
 </head>
 <body>
@@ -158,7 +241,20 @@ preguntas.forEach((p,i) => partesUI.push('<label>' + (i+1) + '. ' + p[0] + '</la
 partesUI.push('<div class="grid-2"><div><label>Pie Derecho (1-5 ★)</label><select id="ob-der"><option value="1">1 ★</option><option value="2">2 ★</option><option value="3">3 ★</option><option value="4" selected>4 ★</option><option value="5">5 ★</option></select></div><div><label>Pie Izquierdo (1-5 ★)</label><select id="ob-izq"><option value="1">1 ★</option><option value="2" selected>2 ★</option><option value="3">3 ★</option><option value="4">4 ★</option><option value="5">5 ★</option></select></div></div>');
 partesUI.push('<button class="btn" onclick="finalizarTest()">Calcular Mi Carta FIFA</button></div></div>');
 partesUI.push('<header><h1>⚔️ ESPARTA</h1><div class="header-actions"><div class="badge" id="header-info">Cargando...</div><button class="header-settings" onclick="tab(&quot;ajustes&quot;, this)" aria-label="Ajustes de ESPARTA">⚙ Ajustes</button></div></header>');
-partesUI.push('<div id="sec-inicio" class="section active"><div class="card"><h2>🏠 Bienvenido a ESPARTA</h2><p id="home-date"></p><div class="stat-box"><div class="stat-val" id="home-ovr">--</div><div class="stat-lbl">TU OVR ACTUAL</div></div><h3 id="daily-title"></h3><p id="daily-tip"></p><h3>⚽ Enfoque de fútbol</h3><p id="daily-football"></p><h3>🥗 Nutrición</h3><p id="daily-food"></p><button class="btn" onclick="tab(\'rutina\',document.querySelector(\'[data-tab=rutina]\'))">Ir a mi entrenamiento</button></div></div>');
+partesUI.push(`<div id="sec-inicio" class="section active">
+<div class="elite-kicker"><span class="elite-kicker-dot"></span> CENTRO DE RENDIMIENTO · ESPARTA</div>
+<section class="elite-hero">
+  <div class="elite-hero-top"><div><div class="elite-eyebrow">BIENVENIDO DE VUELTA</div><h2 class="elite-title">Tu próxima mejora<br><span>empieza hoy.</span></h2></div><div class="elite-emblem">⚔️</div></div>
+  <p class="elite-date" id="home-date"></p>
+  <div class="elite-rating-row"><div><div class="elite-rating-label">VALORACIÓN GENERAL</div><div class="elite-rating-number" id="home-ovr">--</div><div class="elite-rating-tier" id="home-tier">JUGADOR EN DESARROLLO</div></div><div class="elite-rating-side"><span class="elite-position" id="home-position">MCO</span><span class="elite-position-caption">POSICIÓN</span><span class="elite-flame">🔥 <b id="home-streak">0</b> días</span></div></div>
+  <div class="elite-hero-line"></div>
+  <button class="btn elite-primary" onclick="tab('rutina',document.querySelector('[data-tab=rutina]'))">ENTRAR A ENTRENAR <span>↗</span></button>
+</section>
+<div class="elite-section-heading"><div><span class="elite-overline">TU JORNADA</span><h2>Plan de hoy</h2></div><span class="elite-live">● ENFOQUE DIARIO</span></div>
+<div class="elite-focus-card"><div class="elite-focus-icon">🎯</div><div><div class="elite-focus-label">MENTALIDAD</div><h3 id="daily-title"></h3><p id="daily-tip"></p></div></div>
+<div class="grid-2 elite-info-grid"><div class="elite-info-card"><div class="elite-info-icon">⚽</div><div class="elite-info-label">EN EL CAMPO</div><p id="daily-football"></p></div><div class="elite-info-card"><div class="elite-info-icon">🥗</div><div class="elite-info-label">RECARGA</div><p id="daily-food"></p></div></div>
+<div class="elite-footer-note"><span>⚡</span> DISCIPLINA. CONSTANCIA. PROGRESO.</div>
+</div>`);
 partesUI.push('<div id="sec-rutina" class="section"><div class="streak-card"><div class="streak-top"><div><div class="streak-num">🔥 <span id="streak-val">0</span> Días de Racha</div><div class="streak-sub" id="streak-msg">Completa tus ejercicios de hoy para sumar</div></div><button class="shield-pill" id="btn-shield" onclick="usarEscudo()">🛡️ Escudo: 1</button></div><div class="milestone-bar"><div class="ms-badge" id="ms-3">🔥 3d<br>+1 FIS</div><div class="ms-badge" id="ms-7">🛡️ 7d<br>+1 RI</div><div class="ms-badge" id="ms-14">⚔️ 14d<br>+1 MED</div><div class="ms-badge" id="ms-30">👑 30d<br>+2 MED</div></div></div><div class="pill-row" id="day-pills"></div><div class="card"><h2>⚽ Sesión 1: Mañana / Físico</h2><div id="list-s1"></div><div class="add-row"><input type="text" id="add-s1" placeholder="Añadir ejercicio a Sesión 1..."><button class="btn" onclick="agregarEjercicio(1)">+</button></div></div><div id="s2-container"></div></div>');
 partesUI.push('<div id="sec-lab" class="section"><div class="seg-control"><button class="seg-btn active" id="btn-seg-plio" onclick="switchLab(\'plio\')">⚡ Pliometría Científica</button><button class="seg-btn" id="btn-seg-iq" onclick="switchLab(\'iq\')">🧠 IQ Futbolístico</button></div><div id="lab-plio"><div class="card"><span class="science-tag">🔬 PROTOCOLO CIENTÍFICO (CICLO SSC)</span><h2>Reglas Reales de Pliometría</h2><div class="grid-2" style="margin:8px 0;"><div class="stat-box"><div class="stat-val">&lt; 250 ms</div><div class="stat-lbl">Contacto en suelo (como pisar lava)</div></div><div class="stat-box"><div class="stat-val">90 - 120s</div><div class="stat-lbl">Descanso obligatorio entre series</div></div></div><ul><li><b>Límite exacto:</b> <span id="plio-limit-txt">60-80</span> saltos por sesión, máx. 2 veces/semana.</li><li><b>Siempre al inicio:</b> Se entrena descansado después de calentar.</li></ul></div><div class="card"><h2>🎯 Progresión en 3 Fases</h2><div class="pill-row"><div class="pill active" onclick="verFasePlio(1, this)">Fase 1: Frenado</div><div class="pill" onclick="verFasePlio(2, this)">Fase 2: Impulso</div><div class="pill" onclick="verFasePlio(3, this)">Fase 3: Reactividad</div></div><div id="plio-detalle"></div></div></div><div id="lab-iq" style="display:none;"><div class="card"><h2>🧠 IQ Táctico: <span id="iq-pos-title" style="color:var(--accent);">Posición</span></h2><p style="font-size:12.5px;color:var(--muted);">Conceptos cognitivos de Coach Ferguson:</p><div id="iq-content"></div></div></div></div>');
 partesUI.push('<div id="sec-energia" class="section"><div class="card"><h2>🌙 Rastreador de Sueño</h2><div id="sleep-ui"></div><p id="sleep-last" style="font-size:12px;color:var(--muted);margin-bottom:0;"></p></div><div class="card"><h2>🔥 Combustible Diario (<span id="cal-mode-lbl">1 Sesión</span>)</h2><div class="grid-3"><div class="stat-box"><div class="stat-val" id="stat-cal">--</div><div class="stat-lbl">Calorías / día</div></div><div class="stat-box"><div class="stat-val" id="stat-agua">-- L</div><div class="stat-lbl">Agua / día</div></div><div class="stat-box"><div class="stat-val" id="stat-prot">-- g</div><div class="stat-lbl">Proteína / día</div></div></div></div><div class="card"><h2>🥗 Comida Saludable</h2><div class="pill-row"><div class="pill active" onclick="verComida(\'pre\', this)">Antes de entrenar</div><div class="pill" onclick="verComida(\'post\', this)">Después</div><div class="pill" onclick="verComida(\'partido\', this)">Día de partido</div></div><div id="comida-detalle"></div></div></div>');
@@ -166,6 +262,7 @@ partesUI.push('<div id="sec-coach" class="section"><div class="card"><h2>💬 Co
 partesUI.push('<div id="sec-perfil" class="section"><div class="fifa-wrap"><div class="fifa-card tier-bronze" id="fifa-card-box"><div class="fifa-top"><div class="fifa-left"><div class="fifa-ovr" id="card-ovr">60</div><div class="fifa-pos" id="card-pos">MCO</div><div class="fifa-tier-tag" id="card-tier">BRONCE</div></div><label for="photo-upload" id="card-photo-wrap" style="margin:0;"><div class="fifa-photo">⚽</div></label><input type="file" id="photo-upload" accept="image/*" style="display:none;" onchange="cargarFoto(event)"></div><div class="fifa-name" id="card-name">GUERRERO</div><div class="fifa-stats"><div class="fifa-stat-row"><span id="st-ri">60</span><span>RIT</span></div><div class="fifa-stat-row"><span id="st-re">60</span><span>REG</span></div><div class="fifa-stat-row"><span id="st-ti">60</span><span>TIR</span></div><div class="fifa-stat-row"><span id="st-de">60</span><span>DEF</span></div><div class="fifa-stat-row"><span id="st-pa">60</span><span>PAS</span></div><div class="fifa-stat-row"><span id="st-fis">60</span><span>FIS</span></div></div><div class="fifa-feet">DER <span id="card-der">4</span>★ • IZQ <span id="card-izq">2</span>★</div></div></div><p style="text-align:center;font-size:11px;color:var(--muted);margin-top:-6px;">Toca el círculo de la carta para tu foto • Plata: 65+ • Oro: 75+ • Élite: 90+ • 99: Élite mundial</p>');
 partesUI.push('<div class="card"><h2>⚽ Récord de Dominadas (Toques)</h2><div class="grid-2" style="margin-bottom:8px;"><div class="stat-box"><div class="stat-val" id="dom-rank">🪵 Recluta</div><div class="stat-lbl">Rango actual</div></div><div class="stat-box"><div class="stat-val" id="dom-best">0</div><div class="stat-lbl">Máximo sin caer</div></div></div><div class="add-row"><input type="number" id="in-dominadas" placeholder="Nuevo récord de dominadas..."><button class="btn" onclick="guardarDominadas()">Guardar</button></div></div>');
 partesUI.push('<div class="card"><h2>🦶 Sensación con Cada Pie y Datos</h2><div class="star-row"><span>Pie Derecho:</span><div class="stars" id="stars-der"></div></div><div class="star-row"><span>Pie Izquierdo:</span><div class="stars" id="stars-izq"></div></div><div class="grid-2"><div><label>Apodo</label><input type="text" id="in-nombre"></div><div><label>Posición</label><select id="in-pos"><option value="POR">Portero (POR)</option><option value="DFC">Defensa central (DFC)</option><option value="LI">Lateral izquierdo (LI)</option><option value="LD">Lateral derecho (LD)</option><option value="CAI">Carrilero izquierdo (CAI)</option><option value="CAD">Carrilero derecho (CAD)</option><option value="MCD">Mediocentro defensivo (MCD)</option><option value="MC">Mediocentro (MC)</option><option value="MCO">Mediapunta (MCO)</option><option value="MI">Mediocampista izquierdo (MI)</option><option value="MD">Mediocampista derecho (MD)</option><option value="EI">Extremo izquierdo (EI)</option><option value="ED">Extremo derecho (ED)</option><option value="SD">Segundo delantero (SD)</option><option value="DC">Delantero centro (DC)</option></select></div></div><div class="grid-3"><div><label>Edad</label><input type="number" id="in-edad"></div><div><label>Peso (kg)</label><input type="number" id="in-peso"></div><div><label>Altura (cm)</label><input type="number" id="in-altura"></div></div><button class="btn" onclick="guardarPerfil()">Actualizar Ficha</button></div>');
+partesUI.push('<div class="card" id="my-progress"><h2>📈 Mi progreso</h2><p style="font-size:12px;color:var(--muted);margin-top:-4px;">Tu evolución basada en entrenamientos y registros reales.</p><div class="grid-2"><div class="stat-box"><div class="stat-val" id="progress-ovr">--</div><div class="stat-lbl">OVR ACTUAL</div></div><div class="stat-box"><div class="stat-val" id="progress-sessions">0</div><div class="stat-lbl">ENTRENAMIENTOS COMPLETOS</div></div><div class="stat-box"><div class="stat-val" id="progress-km">0.00</div><div class="stat-lbl">KM REGISTRADOS</div></div><div class="stat-box"><div class="stat-val" id="progress-dom">0</div><div class="stat-lbl">RÉCORD DE DOMINADAS</div></div></div><h3>🕸️ Mapa de habilidades</h3><p style="font-size:11px;color:var(--muted);margin:0;">Tu perfil de futbolista en seis atributos · escala 1–99</p><div id="progress-radar-chart"></div><h3>⚽ Actividad · últimos 7 días</h3><div id="progress-activity-chart"></div><h3>📊 Evolución de tu carta</h3><div id="progress-ovr-chart"></div><p style="font-size:10px;color:var(--muted);margin-bottom:0;">Las gráficas se completan conforme guardas entrenamientos y evaluaciones. No se generan datos ficticios.</p></div>');
 partesUI.push('<div class="card"><h2>📈 Evolución mensual de tu carta</h2><p id="monthly-status"></p><button class="btn" id="monthly-start" onclick="iniciarEvaluacionMensual()">Comenzar evaluación mensual con IA</button><div id="monthly-form"></div><h3>Historial de cartas</h3><div id="evaluation-history"></div></div>');
 partesUI.push('</div>');partesUI.push('<div id="sec-ajustes" class="section"><button class="settings-back" onclick="volverDeAjustes()">← Volver</button><div class="seg-control settings-tabs"><button class="seg-btn active" id="settings-provider-tab" onclick="mostrarPestanaAjustes(\'proveedor\')">Cambio de proveedor</button><button class="seg-btn" id="settings-notifications-tab" onclick="mostrarPestanaAjustes(\'notificaciones\')">Notificaciones</button></div><div id="settings-provider-panel" class="settings-panel"><div class="card"><h2>🤖 Conexión privada de IA</h2><p style="font-size:12px;color:var(--muted)">Configura el proveedor de IA de ESPARTA. Las claves del proveedor permanecen protegidas en el servidor.</p><label>Dirección del servidor ESPARTA</label><input type="url" id="in-ai-url" placeholder="https://tu-worker.tudominio.workers.dev"><label>Proveedor de IA</label><select id="in-ai-provider"><option value="groq">Groq</option><option value="gemini">Gemini</option><option value="openai">OpenAI</option></select><label>Clave privada de acceso a ESPARTA</label><input type="password" id="in-ai-token" autocomplete="off" placeholder="La configurarás en tu servidor"><button class="btn btn-sec" onclick="probarConexionIA()">Probar conexión privada</button></div></div><div id="settings-notifications-panel" class="settings-panel" style="display:none"><div class="card"><h2>🔔 Notificaciones iPhone</h2><p style="font-size:12px;color:var(--muted);">Activa cada aviso y elige la hora. Pulsa Permitir notificaciones para registrar este iPhone y guardar los horarios en el servidor.</p><div class="switch-row"><span>⚽ Recordatorio de Entrenamiento</span><input id="notif-training-on" type="checkbox" style="width:20px;height:20px;"></div><label for="notif-training-time">Hora de entrenamiento</label><input id="notif-training-time" type="time" value="17:00"><div class="switch-row"><span>💧 Aviso de Hidratación</span><input id="notif-water-on" type="checkbox" style="width:20px;height:20px;"></div><label for="notif-water-time">Hora de hidratación</label><input id="notif-water-time" type="time" value="12:00"><div class="switch-row"><span>🌙 Hora de Dormir (8h meta)</span><input id="notif-sleep-on" type="checkbox" style="width:20px;height:20px;"></div><label for="notif-sleep-time">Hora de dormir</label><input id="notif-sleep-time" type="time" value="21:30"><button class="btn" onclick="guardarNotificaciones()">Guardar horarios</button><button class="btn btn-sec" onclick="activarNotif()">Permitir notificaciones</button><button class="btn btn-sec" onclick="probarNotificacion()">Probar Notificación Ahora</button><p id="notif-status" style="font-size:12px;color:var(--muted);margin-bottom:0;">Para recibir avisos con ESPARTA cerrada, instala la app en la pantalla de inicio y activa Push.</p></div></div></div>');partesUI.push(`<div id="sec-drills" class="section">
  <div class="card"><h2>🎯 Drills · Biblioteca visual</h2><p>Aprende movimientos paso a paso. Elige un ejercicio y reproduce sus indicaciones.</p>
@@ -266,7 +363,7 @@ const COMIDAS = {
   partido: "<b>Día de partido:</b> Arroz o pasta moderada antes, hidratación constante y fruta ligera."
 };
 let state = JSON.parse(localStorage.getItem("esparta_v1") || "null") || {
-  onboarded: false, weekKey: "", foodLog: [], runHistory: [], filmHistory: [], nombre: "Guerrero", pos: "MCO", edad: 16, peso: 65, altura: 175,
+  onboarded: false, weekKey: "", foodLog: [], runHistory: [], filmHistory: [], trainingHistory: [], nombre: "Guerrero", pos: "MCO", edad: 16, peso: 65, altura: 175,
   stats: { ri: 60, re: 60, ti: 60, de: 60, pa: 60, fis: 60 },
   der: 4, izq: 2, foto: "", dominadas: 0, racha: 0, escudos: 1,
   hitos: { d3: false, d7: false, d14: false, d30: false },
@@ -279,7 +376,7 @@ state.notifications.water = Object.assign({ enabled: false, time: "12:00" }, sta
 state.notifications.sleep = Object.assign({ enabled: false, time: "21:30" }, state.notifications.sleep || {});
 state.notificationLast = state.notificationLast || {};
 state.evaluations = Array.isArray(state.evaluations) ? state.evaluations : [];
-state.foodLog = Array.isArray(state.foodLog) ? state.foodLog : []; state.runHistory = Array.isArray(state.runHistory) ? state.runHistory : []; state.filmHistory = Array.isArray(state.filmHistory) ? state.filmHistory : [];
+state.foodLog = Array.isArray(state.foodLog) ? state.foodLog : []; state.runHistory = Array.isArray(state.runHistory) ? state.runHistory : []; state.filmHistory = Array.isArray(state.filmHistory) ? state.filmHistory : []; state.trainingHistory = Array.isArray(state.trainingHistory) ? state.trainingHistory : [];
 state.monthlyQuestions = Array.isArray(state.monthlyQuestions) ? state.monthlyQuestions : [];
 if (Object.prototype.hasOwnProperty.call(state, "apiKey")) { delete state.apiKey; localStorage.setItem("esparta_v1", JSON.stringify(state)); }
 state.aiBaseUrl = state.aiBaseUrl || ""; state.aiProvider = state.aiProvider || "groq"; state.aiAccessToken = state.aiAccessToken || "";
@@ -339,7 +436,7 @@ function renderFilmHistory(){const box=document.getElementById("film-history");i
 function haversine(a,b){const R=6371000,to=x=>x*Math.PI/180,dLat=to(b.lat-a.lat),dLon=to(b.lon-a.lon),x=Math.sin(dLat/2)**2+Math.cos(to(a.lat))*Math.cos(to(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function updateRunUI(){const km=runPoints.length>1?runPoints.slice(1).reduce((s,p,i)=>s+haversine(runPoints[i],p),0)/1000:0,sec=runElapsed;document.getElementById("run-distance").textContent=km.toFixed(2);document.getElementById("run-time").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(Math.floor(sec%60)).padStart(2,"0");document.getElementById("run-pace").textContent=km>.02?(sec/60/km).toFixed(1):"--";}
 function startRun(){if(!navigator.geolocation)return alert("Este navegador no ofrece GPS.");if(runWatch!==null)return;runPoints=[];runElapsed=0;runStarted=Date.now();document.getElementById("run-status").textContent="Solicitando ubicación...";runTimer=setInterval(()=>{runElapsed=(Date.now()-runStarted)/1000;updateRunUI();},1000);runWatch=navigator.geolocation.watchPosition(p=>{const point={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy};if(point.accuracy<50){const last=runPoints[runPoints.length-1];if(!last||haversine(last,point)>3)runPoints.push(point);}document.getElementById("run-status").textContent="GPS activo · precisión aproximada "+Math.round(p.coords.accuracy)+" m";updateRunUI();},e=>{document.getElementById("run-status").textContent="Error GPS: "+e.message;stopRun();},{enableHighAccuracy:true,maximumAge:1000,timeout:15000});}
-function stopRun(){if(runWatch!==null){navigator.geolocation.clearWatch(runWatch);runWatch=null;}if(runTimer){clearInterval(runTimer);runTimer=null;}if(runStarted){runElapsed=(Date.now()-runStarted)/1000;const km=runPoints.length>1?runPoints.slice(1).reduce((s,p,i)=>s+haversine(runPoints[i],p),0)/1000:0;if(km>0||runElapsed>5){state.runHistory=state.runHistory||[];state.runHistory.unshift({date:new Date().toLocaleString("es"),km,seconds:runElapsed});guardarEstado();renderRunHistory();}runStarted=0;}document.getElementById("run-status").textContent="Carrera finalizada.";updateRunUI();}
+function stopRun(){if(runWatch!==null){navigator.geolocation.clearWatch(runWatch);runWatch=null;}if(runTimer){clearInterval(runTimer);runTimer=null;}if(runStarted){runElapsed=(Date.now()-runStarted)/1000;const km=runPoints.length>1?runPoints.slice(1).reduce((s,p,i)=>s+haversine(runPoints[i],p),0)/1000:0;if(km>0||runElapsed>5){state.runHistory=state.runHistory||[];state.runHistory.unshift({date:new Date().toLocaleString("es"),km,seconds:runElapsed});guardarEstado();renderRunHistory();if(typeof renderMiProgreso==="function")renderMiProgreso();}runStarted=0;}document.getElementById("run-status").textContent="Carrera finalizada.";updateRunUI();}
 function resetRun(){stopRun();runPoints=[];runElapsed=0;updateRunUI();document.getElementById("run-status").textContent="Listo para comenzar.";}
 function renderRunHistory(){const box=document.getElementById("run-history"),a=state.runHistory||[];box.innerHTML=a.length?a.map(x=>"<div class='food-row'><span>"+x.date+"</span><b>"+x.km.toFixed(2)+" km · "+Math.round(x.seconds/60)+" min</b></div>").join(""):"<p>Aún no hay carreras registradas.</p>";}
 function addFood(){const name=document.getElementById("food-name").value.trim(),cal=Number(document.getElementById("food-cal").value),protein=Number(document.getElementById("food-protein").value),carbs=Number(document.getElementById("food-carbs").value),fat=Number(document.getElementById("food-fat").value);if(!name)return alert("Escribe el nombre de la comida.");state.foodLog=state.foodLog||[];state.foodLog.push({date:new Date().toISOString().slice(0,10),name,cal:Math.max(0,cal),protein:Math.max(0,protein),carbs:Math.max(0,carbs),fat:Math.max(0,fat),barcode:document.getElementById("food-barcode").value.trim()});guardarEstado();["food-name","food-cal","food-protein","food-carbs","food-fat","food-barcode"].forEach(id=>document.getElementById(id).value="");renderFood();}
@@ -358,7 +455,7 @@ function renderTodo() {
   if (!state.onboarded) document.getElementById("onboard-modal").style.display = "block";
   syncTrainingWeek();
   document.getElementById("header-info").textContent = state.nombre + " • " + state.pos + " • OVR " + calcularOVR();
-  renderInicio(); renderRacha(); renderDias(); renderRutinaDia(); renderLab(); renderEnergia(); renderPerfil(); renderNotificaciones(); renderDrill(); renderFilmHistory(); renderRunHistory(); renderFood();
+  renderInicio(); renderRacha(); renderDias(); renderRutinaDia(); renderLab(); renderEnergia(); renderPerfil(); renderMiProgreso(); renderNotificaciones(); renderDrill(); renderFilmHistory(); renderRunHistory(); renderFood();
 }
 function renderRacha() {
   document.getElementById("streak-val").textContent = state.racha;
@@ -411,7 +508,7 @@ function toggleTarea(key) {
   if (!estaba) {
     const total = obtenerEjercicios(state.diaActual, 1).length + obtenerEjercicios(state.diaActual, 2).length;
     const hechas = Object.keys(state.completados).filter(k => k.startsWith(state.diaActual + "_") && state.completados[k]).length;
-    if (hechas === total && total > 0) { state.racha += 1; verificarHitos(); }
+    if (hechas === total && total > 0) { const fecha=localDateKey(); if(!state.trainingHistory.some(x=>x.date===fecha)){state.trainingHistory.push({date:fecha,day:state.diaActual,tasks:total});} state.racha += 1; verificarHitos(); }
   }
   guardarEstado(); renderRacha(); renderRutinaDia();
 }
@@ -638,7 +735,7 @@ function mostrarPestanaAjustes(pestana){
   document.getElementById("settings-provider-tab").classList.toggle("active",proveedor);
   document.getElementById("settings-notifications-tab").classList.toggle("active",!proveedor);
 }
-function renderInicio(){const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const items=[["Escanea antes de recibir","Mira por encima de ambos hombros antes de que llegue el balón.","Recibe perfilado y orienta tu primer toque al espacio libre.","Combina carbohidratos, proteína, frutas y verduras en tus comidas."],["Recuperar también es entrenar","Alterna sesiones intensas con días suaves y prioriza el sueño.","Recupera bien entre sprints para conservar la calidad.","Bebe agua regularmente y repón energía con una comida variada."],["Un primer toque con propósito","Tu primer toque debe preparar la siguiente acción.","Practica controles orientados con ambos perfiles.","Una fruta y yogur pueden ser una colación sencilla."],["Fuerza con técnica","La calidad del movimiento importa más que hacer más repeticiones.","Trabaja estabilidad de cadera, rodilla y tobillo con control.","Incluye alimentos variados y fuentes de proteína."],["Cabeza levantada","Detecta compañeros y espacios antes de recibir.","Practica pases a dos toques y cambia la orientación.","No esperes a tener sed intensa para hidratarte."],["Acelera con intención","Los primeros pasos requieren empuje y coordinación.","Haz aceleraciones cortas después de calentar; para si pierdes técnica.","Arroz, pasta, papa o pan pueden aportar energía para entrenar."],["Constancia inteligente","Una rutina sostenible vale más que entrenar al máximo a diario.","Registra tus sesiones y deja tiempo para recuperarte.","La variedad semanal importa más que un alimento milagroso."]];const x=items[((day%items.length)+items.length)%items.length];document.getElementById("home-date").textContent=d.toLocaleDateString("es",{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("home-ovr").textContent=calcularOVR();document.getElementById("daily-title").textContent=x[0];document.getElementById("daily-tip").textContent=x[1];document.getElementById("daily-football").textContent=x[2];document.getElementById("daily-food").textContent=x[3];}
+function renderInicio(){const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const items=[["Escanea antes de recibir","Mira por encima de ambos hombros antes de que llegue el balón.","Recibe perfilado y orienta tu primer toque al espacio libre.","Combina carbohidratos, proteína, frutas y verduras en tus comidas."],["Recuperar también es entrenar","Alterna sesiones intensas con días suaves y prioriza el sueño.","Recupera bien entre sprints para conservar la calidad.","Bebe agua regularmente y repón energía con una comida variada."],["Un primer toque con propósito","Tu primer toque debe preparar la siguiente acción.","Practica controles orientados con ambos perfiles.","Una fruta y yogur pueden ser una colación sencilla."],["Fuerza con técnica","La calidad del movimiento importa más que hacer más repeticiones.","Trabaja estabilidad de cadera, rodilla y tobillo con control.","Incluye alimentos variados y fuentes de proteína."],["Cabeza levantada","Detecta compañeros y espacios antes de recibir.","Practica pases a dos toques y cambia la orientación.","No esperes a tener sed intensa para hidratarte."],["Acelera con intención","Los primeros pasos requieren empuje y coordinación.","Haz aceleraciones cortas después de calentar; para si pierdes técnica.","Arroz, pasta, papa o pan pueden aportar energía para entrenar."],["Constancia inteligente","Una rutina sostenible vale más que entrenar al máximo a diario.","Registra tus sesiones y deja tiempo para recuperarte.","La variedad semanal importa más que un alimento milagroso."]];const x=items[((day%items.length)+items.length)%items.length];const ovr=calcularOVR();const tier=ovr>=95?"LEYENDA":ovr>=90?"ÉLITE":ovr>=75?"ORO":ovr>=65?"PLATA":"JUGADOR EN DESARROLLO";document.getElementById("home-date").textContent=d.toLocaleDateString("es",{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("home-ovr").textContent=ovr;document.getElementById("home-tier").textContent=tier;document.getElementById("home-position").textContent=state.pos||"—";document.getElementById("home-streak").textContent=Number(state.racha)||0;document.getElementById("daily-title").textContent=x[0];document.getElementById("daily-tip").textContent=x[1];document.getElementById("daily-football").textContent=x[2];document.getElementById("daily-food").textContent=x[3];}
 function currentMonth(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
 function aiReady(){return !!(state.aiBaseUrl&&state.aiAccessToken);}
 async function aiRequest(payload){
@@ -654,6 +751,52 @@ async function probarConexionIA(){
 async function iniciarEvaluacionMensual(){if(state.evaluations.some(e=>e.month===currentMonth()))return alert("Ya completaste la evaluación de este mes.");if(!aiReady())return alert("Configura la conexión privada de ESPARTA en Perfil.");const b=document.getElementById("monthly-start");b.disabled=true;b.textContent="La IA está creando tus preguntas...";try{const weak=Object.entries(state.stats).sort((a,b)=>a[1]-b[1]).slice(0,3);const p='Crea 12 preguntas nuevas en español para evaluar a un futbolista este mes. Posición '+state.pos+'. Edad '+state.edad+'. Puntuaciones actuales '+JSON.stringify(state.stats)+'. Prioriza estas debilidades '+JSON.stringify(weak)+'. Dos preguntas por atributo: ri (ritmo), re (regate), ti (tiro), de (defensa), pa (pase), fis (físico). Preguntas concretas y adaptadas a su posición, no preguntas genéricas. Devuelve SOLO JSON: {"questions":[{"attr":"ri","question":"..."}]}';let raw=await geminiCall(p);raw=raw.replace(/```json|```/g,"").trim();const data=JSON.parse(raw.slice(raw.indexOf("{"),raw.lastIndexOf("}")+1));if(!Array.isArray(data.questions)||data.questions.length!==12||data.questions.some(q=>!["ri","re","ti","de","pa","fis"].includes(q.attr)||!q.question))throw Error("Gemini devolvió un formato de preguntas incorrecto.");state.monthlyQuestions=data.questions;guardarEstado();mostrarPreguntasMensuales();}catch(e){alert("No se pudo iniciar la evaluación: "+e.message);}finally{b.disabled=false;b.textContent="Comenzar evaluación mensual con Gemini";}}
 function mostrarPreguntasMensuales(){const box=document.getElementById("monthly-form");box.innerHTML="<h3>Preguntas personalizadas de Gemini</h3><p>Valora cada habilidad del 1 al 5 con sinceridad.</p>"+state.monthlyQuestions.map((q,i)=>'<label>'+(i+1)+". "+q.question+'</label><select id="monthly-a-'+i+'"><option value="1">1 · Muy bajo</option><option value="2">2 · Bajo</option><option value="3" selected>3 · Medio</option><option value="4">4 · Bueno</option><option value="5">5 · Excelente</option></select>').join("")+'<button class="btn" onclick="guardarEvaluacionMensual()">Guardar mi nueva carta</button>';box.scrollIntoView({behavior:"smooth"});}
 function guardarEvaluacionMensual(){const sums={ri:[],re:[],ti:[],de:[],pa:[],fis:[]};state.monthlyQuestions.forEach((q,i)=>sums[q.attr].push(Number(document.getElementById("monthly-a-"+i).value)));const stats={};Object.keys(sums).forEach(k=>{const v=sums[k];stats[k]=Math.max(1,Math.min(99,Math.round(1+(v.reduce((a,b)=>a+b,0)/v.length-1)*24.5)));});if(Object.values(sums).some(v=>v.length!==2))return alert("La evaluación no está completa. Vuelve a generar las preguntas.");state.stats=stats;const ovr=calcularOVR(),tier=ovr>=95?"LEYENDA":ovr>=90?"ÉLITE":ovr>=75?"ORO":ovr>=65?"PLATA":"BRONCE";state.evaluations.push({month:currentMonth(),ovr,stats:{...stats},tier,position:state.pos});state.monthlyQuestions=[];guardarEstado();renderTodo();document.getElementById("monthly-form").innerHTML="";alert("Carta actualizada: "+tier+" · OVR "+ovr);}
+
+function renderMiProgreso(){
+  const el=id=>document.getElementById(id);
+  if(!el("progress-ovr"))return;
+  const runs=Array.isArray(state.runHistory)?state.runHistory:[];
+  const sessions=Array.isArray(state.trainingHistory)?state.trainingHistory:[];
+  const totalKm=runs.reduce((sum,x)=>sum+(Number(x.km)||0),0);
+  el("progress-ovr").textContent=calcularOVR();
+  el("progress-sessions").textContent=sessions.length;
+  el("progress-km").textContent=totalKm.toFixed(2);
+  el("progress-dom").textContent=Number(state.dominadas)||0;
+
+  const radar=el("progress-radar-chart");
+  const skillDefs=[["RITMO","ri"],["REGATE","re"],["TIRO","ti"],["DEFENSA","de"],["PASE","pa"],["FÍSICO","fis"]];
+  const skillValues=skillDefs.map(([label,key])=>({label,key,value:Math.max(1,Math.min(99,Number(state.stats?.[key])||1))}));
+  const cx=180,cy=126,r=86;
+  const point=(index,scale)=>{const angle=(-90+index*60)*Math.PI/180;return {x:cx+Math.cos(angle)*r*scale,y:cy+Math.sin(angle)*r*scale};};
+  const radarGrid=[25,50,75,99].map(level=>{const pts=skillDefs.map((_,i)=>{const p=point(i,level/99);return p.x.toFixed(1)+","+p.y.toFixed(1);}).join(" ");return '<polygon points="'+pts+'" fill="none" stroke="#38516f" stroke-width="1" opacity="'+(level===99?".9":".55")+'"/><text x="184" y="'+(cy-r*level/99+3)+'" fill="#7187a3" font-size="8">'+level+'</text>';}).join("");
+  const radarAxes=skillDefs.map((_,i)=>{const p=point(i,1);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p.x.toFixed(1)+'" y2="'+p.y.toFixed(1)+'" stroke="#38516f" stroke-width="1"/>';}).join("");
+  const radarPoints=skillValues.map((item,i)=>{const p=point(i,item.value/99);return p.x.toFixed(1)+","+p.y.toFixed(1);}).join(" ");
+  const radarLabels=skillValues.map((item,i)=>{const p=point(i,1.22),anchor=p.x<cx-12?"end":p.x>cx+12?"start":"middle";return '<text class="radar-label" x="'+p.x.toFixed(1)+'" y="'+(p.y+3).toFixed(1)+'" text-anchor="'+anchor+'">'+item.label+'</text>';}).join("");
+  const radarDots=skillValues.map((item,i)=>{const p=point(i,item.value/99);return '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#f0f6fc" stroke="#00b0ff" stroke-width="2"/><text class="radar-value" x="'+p.x.toFixed(1)+'" y="'+(p.y-9).toFixed(1)+'" text-anchor="middle">'+item.value+'</text>';}).join("");
+  radar.innerHTML='<div class="radar-panel"><svg class="radar-chart" viewBox="0 0 360 250" role="img" aria-label="Mapa de habilidades: ritmo '+skillValues[0].value+', regate '+skillValues[1].value+', tiro '+skillValues[2].value+', defensa '+skillValues[3].value+', pase '+skillValues[4].value+', físico '+skillValues[5].value+'"><g>'+radarGrid+radarAxes+'</g><polygon points="'+radarPoints+'" fill="rgba(0,176,255,.25)" stroke="#00b0ff" stroke-width="2.8" stroke-linejoin="round"/>'+radarDots+radarLabels+'</svg><div class="radar-summary">'+skillValues.map(item=>'<div class="radar-skill"><b>'+item.value+'</b><span>'+item.label+'</span></div>').join("")+'</div></div>';
+
+  const activity=el("progress-activity-chart");
+  const days=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);const key=localDateKey(d);days.push({key,label:["D","L","M","X","J","V","S"][d.getDay()],count:sessions.filter(x=>x.date===key).length});}
+  const max=Math.max(1,...days.map(x=>x.count));
+  if(!sessions.length){
+    activity.innerHTML='<div class="progress-empty">Todavía necesitamos más registros para mostrar tu actividad. Completa una rutina diaria y aparecerá aquí.</div>';
+  }else{
+    activity.innerHTML='<div class="progress-chart-wrap"><svg class="progress-chart" viewBox="0 0 320 112" role="img" aria-label="Entrenamientos completos por día durante los últimos siete días">'+days.map((d,i)=>{const h=d.count?Math.max(5,d.count/max*68):2;const x=12+i*44;return '<rect x="'+x+'" y="'+(80-h)+'" width="25" height="'+h+'" rx="5" fill="#00b0ff" opacity="'+(d.count?'.95':'.18')+'"></rect><text x="'+(x+12.5)+'" y="99" text-anchor="middle" fill="#8b9bb4" font-size="10">'+d.label+'</text>'+(d.count?'<text x="'+(x+12.5)+'" y="'+(75-h)+'" text-anchor="middle" fill="#f0f6fc" font-size="9">'+d.count+'</text>':'');}).join("")+'</svg><div class="progress-legend"><span><i class="progress-bar-swatch"></i> Rutinas diarias completadas</span></div></div>';
+  }
+
+  const chart=el("progress-ovr-chart");
+  const history=(Array.isArray(state.evaluations)?state.evaluations:[]).filter(x=>Number.isFinite(Number(x.ovr))).slice().sort((a,b)=>String(a.month).localeCompare(String(b.month)));
+  if(!history.length){
+    chart.innerHTML='<div class="progress-empty">Aún no hay evaluaciones mensuales guardadas. Cuando completes la primera evaluación, comenzaremos a registrar tu evolución de OVR.</div>';
+  }else{
+    const W=320,H=126,left=24,right=12,top=12,bottom=28;
+    const pts=history.map((x,i)=>({x:history.length===1?W/2:left+i*(W-left-right)/(history.length-1),y:top+(99-Number(x.ovr))/98*(H-top-bottom),ovr:Number(x.ovr),month:String(x.month||"").slice(5)}));
+    const poly=pts.map(p=>p.x+","+p.y).join(" ");
+    chart.innerHTML='<div class="progress-chart-wrap"><svg class="progress-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolución mensual del OVR">'+[25,50,75].map(v=>{const y=top+(99-v)/98*(H-top-bottom);return '<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="#233554" stroke-width="1"/>';}).join("")+'<polyline points="'+poly+'" fill="none" stroke="#00b0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#00b0ff" stroke="#f0f6fc" stroke-width="1.5"/><text x="'+p.x+'" y="'+(p.y-9)+'" text-anchor="middle" fill="#f0f6fc" font-size="10">'+p.ovr+'</text><text x="'+p.x+'" y="'+(H-8)+'" text-anchor="middle" fill="#8b9bb4" font-size="9">'+p.month+'</text>').join("")+'</svg><div class="progress-legend"><span><i class="progress-dot"></i> OVR de cada evaluación mensual</span></div></div>';
+  }
+}
+
 function renderEvaluations(){const box=document.getElementById("evaluation-history");if(!box)return;const done=state.evaluations.some(e=>e.month===currentMonth());document.getElementById("monthly-status").textContent=done?"Evaluación de este mes completada.":"Tu evaluación mensual está disponible.";document.getElementById("monthly-start").disabled=done;box.innerHTML=state.evaluations.length?state.evaluations.slice().reverse().map(e=>'<div class="task"><div><b>'+e.month+" · "+e.tier+" · OVR "+e.ovr+'</b><p style="margin:3px 0;font-size:12px;">RIT '+e.stats.ri+" · REG "+e.stats.re+" · TIR "+e.stats.ti+" · DEF "+e.stats.de+" · PAS "+e.stats.pa+" · FIS "+e.stats.fis+"</p></div></div>").join(""):"<p>Aún no hay evaluaciones guardadas.</p>";if(state.evaluations.length>1){const a=state.evaluations[state.evaluations.length-1],z=state.evaluations[state.evaluations.length-2];box.insertAdjacentHTML("afterbegin","<p>Cambio desde la evaluación anterior: "+(a.ovr-z.ovr>0?"+":"")+(a.ovr-z.ovr)+" OVR.</p>");}}
 
 function respuestaFergusonLocal(msg) {
