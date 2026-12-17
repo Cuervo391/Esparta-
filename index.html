@@ -144,6 +144,72 @@ nav .nav-btn { min-width: 58px; flex: 0 0 auto; }
   .radar-skill b{display:block;color:var(--accent);font-size:14px}
   .radar-skill span{font-size:9px;color:var(--muted);font-weight:700}
 
+
+/* ===== ESPARTA ELITE · visual refresh ===== */
+:root{--bg:#050a14;--card:#0b1525;--card2:#111f33;--accent:#16baff;--accent-dark:#078bd0;--accent-glow:rgba(22,186,255,.15);--text:#f4f8ff;--muted:#91a2ba}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(0,126,210,.17),transparent 42%),#050a14;padding-left:16px;padding-right:16px}
+header{padding:12px 2px 15px;border-bottom:1px solid rgba(74,132,190,.22);margin-bottom:20px}
+header h1{font-size:21px;letter-spacing:3px;text-shadow:0 0 22px rgba(22,186,255,.28)}
+.badge{background:rgba(16,34,57,.92);border:1px solid rgba(22,186,255,.22);padding:7px 11px}
+.header-settings{border-color:#294361;background:#101e32;color:#d6e9fb}
+.card{background:linear-gradient(145deg,rgba(16,30,50,.98),rgba(9,18,32,.98));border:1px solid rgba(82,132,184,.19);border-radius:19px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.card h2{font-size:16px;letter-spacing:.1px}
+.card h3{letter-spacing:.35px}
+.stat-box{background:linear-gradient(145deg,#142944,#0d1a2d);border:1px solid rgba(91,151,207,.18);border-radius:14px}
+button.btn{background:linear-gradient(105deg,#0798e8,#22c5ff);box-shadow:0 7px 20px rgba(0,157,232,.18);transition:transform .18s ease,filter .18s ease}
+button.btn:active{transform:scale(.98);filter:brightness(.94)}
+button.btn-sec,.seg-btn{background:#12243b;border-color:#294461}
+.seg-btn.active{background:linear-gradient(105deg,#078fd8,#20bfff);color:#04111e}
+.pill{background:#122139;border-color:rgba(104,150,194,.12)}
+.pill.active{background:rgba(22,186,255,.13);box-shadow:inset 0 0 0 1px rgba(22,186,255,.14)}
+nav{background:rgba(5,11,21,.94);border-top:1px solid rgba(75,130,185,.22);backdrop-filter:blur(20px);padding-top:11px}
+.nav-btn{font-size:10px;letter-spacing:.1px;min-width:62px!important;padding:2px 4px 4px;border-radius:12px}
+.nav-icon{font-size:20px;filter:saturate(.85)}
+.nav-btn.active{color:#27bdff;text-shadow:0 0 14px rgba(22,186,255,.35)}
+.fifa-card{box-shadow:0 18px 45px rgba(0,0,0,.42),0 0 0 5px rgba(22,186,255,.035);transform:translateY(-2px)}
+#my-progress{background:linear-gradient(150deg,#101f35,#091321);border-color:rgba(22,186,255,.28);box-shadow:0 14px 35px rgba(0,0,0,.22)}
+#my-progress>h2{color:#f4f8ff}
+.progress-chart-wrap,.radar-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+/* Inicio premium */
+.elite-kicker{display:flex;align-items:center;gap:8px;color:#83a3c5;font-size:9px;font-weight:900;letter-spacing:2px;margin:2px 2px 12px}
+.elite-kicker-dot{width:7px;height:7px;border-radius:50%;background:#18baff;box-shadow:0 0 12px #18baff}
+.elite-hero{position:relative;overflow:hidden;padding:20px 18px 17px;border:1px solid rgba(54,164,231,.36);border-radius:23px;background:radial-gradient(circle at 90% 10%,rgba(0,167,255,.23),transparent 34%),linear-gradient(145deg,#142b47 0%,#0b192d 55%,#081321 100%);box-shadow:0 18px 38px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:23px}
+.elite-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(72,178,238,.09);border-radius:50%;right:-86px;top:80px;box-shadow:0 0 0 22px rgba(72,178,238,.025),0 0 0 44px rgba(72,178,238,.018);pointer-events:none}
+.elite-hero-top{display:flex;justify-content:space-between;align-items:flex-start}
+.elite-eyebrow,.elite-overline{font-size:9px;font-weight:900;letter-spacing:2px;color:#8ea9c8}
+.elite-title{font-size:25px;line-height:1.12;letter-spacing:-.7px;margin:8px 0 0;font-weight:900}
+.elite-title span{color:#20bdff}
+.elite-emblem{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:rgba(19,177,255,.11);border:1px solid rgba(41,190,255,.3);font-size:23px;box-shadow:0 0 25px rgba(0,160,255,.1)}
+.elite-date{font-size:11px;color:#91a9c5;text-transform:capitalize;margin:12px 0 17px}
+.elite-rating-row{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.elite-rating-label{font-size:9px;letter-spacing:1.5px;color:#91aac6;font-weight:900}
+.elite-rating-number{font-size:66px;line-height:.98;font-weight:950;letter-spacing:-4px;color:#f4fbff;text-shadow:0 0 28px rgba(20,182,255,.18)}
+.elite-rating-tier{font-size:9px;letter-spacing:1.4px;color:#22bfff;font-weight:900;margin-top:5px}
+.elite-rating-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.elite-position{font-size:21px;font-weight:900;color:#eaf7ff;background:rgba(17,184,255,.12);border:1px solid rgba(32,189,255,.28);border-radius:10px;padding:7px 12px}
+.elite-position-caption{font-size:8px;letter-spacing:1.5px;color:#8ea9c8;font-weight:800}
+.elite-flame{font-size:11px;color:#ffbf69;background:rgba(255,165,65,.1);border:1px solid rgba(255,177,84,.17);padding:6px 9px;border-radius:9px;margin-top:7px}
+.elite-hero-line{height:1px;background:linear-gradient(90deg,rgba(41,186,255,.4),rgba(41,186,255,0));margin:17px 0 4px}
+.elite-primary{display:flex;justify-content:space-between;align-items:center;text-align:left;letter-spacing:1px;font-size:11px!important;padding:13px 15px!important;margin-top:10px!important;position:relative;z-index:1}
+.elite-primary span{font-size:17px}
+.elite-section-heading{display:flex;justify-content:space-between;align-items:flex-end;margin:0 2px 12px}
+.elite-section-heading h2{font-size:20px;margin:4px 0 0;letter-spacing:-.4px}
+.elite-live{font-size:8px;letter-spacing:.8px;color:#7fa2c5;font-weight:900;padding-bottom:4px}
+.elite-live:first-letter{color:#20c58a}
+.elite-focus-card{display:flex;gap:12px;align-items:flex-start;padding:15px;border-radius:17px;background:linear-gradient(120deg,#112943,#0d1b2e);border:1px solid rgba(50,145,210,.2);margin-bottom:10px}
+.elite-focus-icon,.elite-info-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:rgba(18,181,255,.12);font-size:17px}
+.elite-focus-label,.elite-info-label{font-size:8px;letter-spacing:1.5px;color:#21baff;font-weight:900}
+.elite-focus-card h3{font-size:15px;color:#f3f8ff;margin:4px 0}
+.elite-focus-card p,.elite-info-card p{font-size:12px;color:#aebed2;margin:0;line-height:1.5}
+.elite-info-grid{gap:9px}
+.elite-info-card{padding:13px 11px;border-radius:16px;background:#0c192a;border:1px solid rgba(85,133,182,.18);min-width:0}
+.elite-info-icon{margin-bottom:10px}
+.elite-info-card p{font-size:11px;margin-top:6px}
+.elite-footer-note{text-align:center;color:#607d9e;font-size:8px;font-weight:900;letter-spacing:2px;margin:21px 0 8px}
+.elite-footer-note span{color:#20baff}
+@media(max-width:370px){.elite-title{font-size:22px}.elite-rating-number{font-size:58px}.elite-live{font-size:7px}}
+@media(prefers-reduced-motion:no-preference){.elite-hero{animation:eliteRise .45s ease-out both}.elite-focus-card{animation:eliteRise .55s ease-out both}@keyframes eliteRise{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+
 </style>
 </head>
 <body>
@@ -176,7 +242,20 @@ preguntas.forEach((p,i) => partesUI.push('<label>' + (i+1) + '. ' + p[0] + '</la
 partesUI.push('<div class="grid-2"><div><label>Pie Derecho (1-5 ★)</label><select id="ob-der"><option value="1">1 ★</option><option value="2">2 ★</option><option value="3">3 ★</option><option value="4" selected>4 ★</option><option value="5">5 ★</option></select></div><div><label>Pie Izquierdo (1-5 ★)</label><select id="ob-izq"><option value="1">1 ★</option><option value="2" selected>2 ★</option><option value="3">3 ★</option><option value="4">4 ★</option><option value="5">5 ★</option></select></div></div>');
 partesUI.push('<button class="btn" onclick="finalizarTest()">Calcular Mi Carta FIFA</button></div></div>');
 partesUI.push('<header><h1>⚔️ ESPARTA</h1><div class="header-actions"><div class="badge" id="header-info">Cargando...</div><button class="header-settings" onclick="tab(&quot;ajustes&quot;, this)" aria-label="Ajustes de ESPARTA">⚙ Ajustes</button></div></header>');
-partesUI.push('<div id="sec-inicio" class="section active"><div class="card"><h2>🏠 Bienvenido a ESPARTA</h2><p id="home-date"></p><div class="stat-box"><div class="stat-val" id="home-ovr">--</div><div class="stat-lbl">TU OVR ACTUAL</div></div><h3 id="daily-title"></h3><p id="daily-tip"></p><h3>⚽ Enfoque de fútbol</h3><p id="daily-football"></p><h3>🥗 Nutrición</h3><p id="daily-food"></p><button class="btn" onclick="tab(\'rutina\',document.querySelector(\'[data-tab=rutina]\'))">Ir a mi entrenamiento</button></div></div>');
+partesUI.push(`<div id="sec-inicio" class="section active">
+<div class="elite-kicker"><span class="elite-kicker-dot"></span> CENTRO DE RENDIMIENTO · ESPARTA</div>
+<section class="elite-hero">
+  <div class="elite-hero-top"><div><div class="elite-eyebrow">BIENVENIDO DE VUELTA</div><h2 class="elite-title">Tu próxima mejora<br><span>empieza hoy.</span></h2></div><div class="elite-emblem">⚔️</div></div>
+  <p class="elite-date" id="home-date"></p>
+  <div class="elite-rating-row"><div><div class="elite-rating-label">VALORACIÓN GENERAL</div><div class="elite-rating-number" id="home-ovr">--</div><div class="elite-rating-tier" id="home-tier">JUGADOR EN DESARROLLO</div></div><div class="elite-rating-side"><span class="elite-position" id="home-position">MCO</span><span class="elite-position-caption">POSICIÓN</span><span class="elite-flame">🔥 <b id="home-streak">0</b> días</span></div></div>
+  <div class="elite-hero-line"></div>
+  <button class="btn elite-primary" onclick="tab('rutina',document.querySelector('[data-tab=rutina]'))">ENTRAR A ENTRENAR <span>↗</span></button>
+</section>
+<div class="elite-section-heading"><div><span class="elite-overline">TU JORNADA</span><h2>Plan de hoy</h2></div><span class="elite-live">● ENFOQUE DIARIO</span></div>
+<div class="elite-focus-card"><div class="elite-focus-icon">🎯</div><div><div class="elite-focus-label">MENTALIDAD</div><h3 id="daily-title"></h3><p id="daily-tip"></p></div></div>
+<div class="grid-2 elite-info-grid"><div class="elite-info-card"><div class="elite-info-icon">⚽</div><div class="elite-info-label">EN EL CAMPO</div><p id="daily-football"></p></div><div class="elite-info-card"><div class="elite-info-icon">🥗</div><div class="elite-info-label">RECARGA</div><p id="daily-food"></p></div></div>
+<div class="elite-footer-note"><span>⚡</span> DISCIPLINA. CONSTANCIA. PROGRESO.</div>
+</div>`);
 partesUI.push('<div id="sec-rutina" class="section"><div class="streak-card"><div class="streak-top"><div><div class="streak-num">🔥 <span id="streak-val">0</span> Días de Racha</div><div class="streak-sub" id="streak-msg">Completa tus ejercicios de hoy para sumar</div></div><button class="shield-pill" id="btn-shield" onclick="usarEscudo()">🛡️ Escudo: 1</button></div><div class="milestone-bar"><div class="ms-badge" id="ms-3">🔥 3d<br>+1 FIS</div><div class="ms-badge" id="ms-7">🛡️ 7d<br>+1 RI</div><div class="ms-badge" id="ms-14">⚔️ 14d<br>+1 MED</div><div class="ms-badge" id="ms-30">👑 30d<br>+2 MED</div></div></div><div class="pill-row" id="day-pills"></div><div class="card"><h2>⚽ Sesión 1: Mañana / Físico</h2><div id="list-s1"></div><div class="add-row"><input type="text" id="add-s1" placeholder="Añadir ejercicio a Sesión 1..."><button class="btn" onclick="agregarEjercicio(1)">+</button></div></div><div id="s2-container"></div></div>');
 partesUI.push('<div id="sec-lab" class="section"><div class="seg-control"><button class="seg-btn active" id="btn-seg-plio" onclick="switchLab(\'plio\')">⚡ Pliometría Científica</button><button class="seg-btn" id="btn-seg-iq" onclick="switchLab(\'iq\')">🧠 IQ Futbolístico</button></div><div id="lab-plio"><div class="card"><span class="science-tag">🔬 PROTOCOLO CIENTÍFICO (CICLO SSC)</span><h2>Reglas Reales de Pliometría</h2><div class="grid-2" style="margin:8px 0;"><div class="stat-box"><div class="stat-val">&lt; 250 ms</div><div class="stat-lbl">Contacto en suelo (como pisar lava)</div></div><div class="stat-box"><div class="stat-val">90 - 120s</div><div class="stat-lbl">Descanso obligatorio entre series</div></div></div><ul><li><b>Límite exacto:</b> <span id="plio-limit-txt">60-80</span> saltos por sesión, máx. 2 veces/semana.</li><li><b>Siempre al inicio:</b> Se entrena descansado después de calentar.</li></ul></div><div class="card"><h2>🎯 Progresión en 3 Fases</h2><div class="pill-row"><div class="pill active" onclick="verFasePlio(1, this)">Fase 1: Frenado</div><div class="pill" onclick="verFasePlio(2, this)">Fase 2: Impulso</div><div class="pill" onclick="verFasePlio(3, this)">Fase 3: Reactividad</div></div><div id="plio-detalle"></div></div></div><div id="lab-iq" style="display:none;"><div class="card"><h2>🧠 IQ Táctico: <span id="iq-pos-title" style="color:var(--accent);">Posición</span></h2><p style="font-size:12.5px;color:var(--muted);">Conceptos cognitivos de Coach Ferguson:</p><div id="iq-content"></div></div></div></div>');
 partesUI.push('<div id="sec-energia" class="section"><div class="card"><h2>🌙 Rastreador de Sueño</h2><div id="sleep-ui"></div><p id="sleep-last" style="font-size:12px;color:var(--muted);margin-bottom:0;"></p></div><div class="card"><h2>🔥 Combustible Diario (<span id="cal-mode-lbl">1 Sesión</span>)</h2><div class="grid-3"><div class="stat-box"><div class="stat-val" id="stat-cal">--</div><div class="stat-lbl">Calorías / día</div></div><div class="stat-box"><div class="stat-val" id="stat-agua">-- L</div><div class="stat-lbl">Agua / día</div></div><div class="stat-box"><div class="stat-val" id="stat-prot">-- g</div><div class="stat-lbl">Proteína / día</div></div></div></div><div class="card"><h2>🥗 Comida Saludable</h2><div class="pill-row"><div class="pill active" onclick="verComida(\'pre\', this)">Antes de entrenar</div><div class="pill" onclick="verComida(\'post\', this)">Después</div><div class="pill" onclick="verComida(\'partido\', this)">Día de partido</div></div><div id="comida-detalle"></div></div></div>');
@@ -657,7 +736,7 @@ function mostrarPestanaAjustes(pestana){
   document.getElementById("settings-provider-tab").classList.toggle("active",proveedor);
   document.getElementById("settings-notifications-tab").classList.toggle("active",!proveedor);
 }
-function renderInicio(){const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const items=[["Escanea antes de recibir","Mira por encima de ambos hombros antes de que llegue el balón.","Recibe perfilado y orienta tu primer toque al espacio libre.","Combina carbohidratos, proteína, frutas y verduras en tus comidas."],["Recuperar también es entrenar","Alterna sesiones intensas con días suaves y prioriza el sueño.","Recupera bien entre sprints para conservar la calidad.","Bebe agua regularmente y repón energía con una comida variada."],["Un primer toque con propósito","Tu primer toque debe preparar la siguiente acción.","Practica controles orientados con ambos perfiles.","Una fruta y yogur pueden ser una colación sencilla."],["Fuerza con técnica","La calidad del movimiento importa más que hacer más repeticiones.","Trabaja estabilidad de cadera, rodilla y tobillo con control.","Incluye alimentos variados y fuentes de proteína."],["Cabeza levantada","Detecta compañeros y espacios antes de recibir.","Practica pases a dos toques y cambia la orientación.","No esperes a tener sed intensa para hidratarte."],["Acelera con intención","Los primeros pasos requieren empuje y coordinación.","Haz aceleraciones cortas después de calentar; para si pierdes técnica.","Arroz, pasta, papa o pan pueden aportar energía para entrenar."],["Constancia inteligente","Una rutina sostenible vale más que entrenar al máximo a diario.","Registra tus sesiones y deja tiempo para recuperarte.","La variedad semanal importa más que un alimento milagroso."]];const x=items[((day%items.length)+items.length)%items.length];document.getElementById("home-date").textContent=d.toLocaleDateString("es",{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("home-ovr").textContent=calcularOVR();document.getElementById("daily-title").textContent=x[0];document.getElementById("daily-tip").textContent=x[1];document.getElementById("daily-football").textContent=x[2];document.getElementById("daily-food").textContent=x[3];}
+function renderInicio(){const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const items=[["Escanea antes de recibir","Mira por encima de ambos hombros antes de que llegue el balón.","Recibe perfilado y orienta tu primer toque al espacio libre.","Combina carbohidratos, proteína, frutas y verduras en tus comidas."],["Recuperar también es entrenar","Alterna sesiones intensas con días suaves y prioriza el sueño.","Recupera bien entre sprints para conservar la calidad.","Bebe agua regularmente y repón energía con una comida variada."],["Un primer toque con propósito","Tu primer toque debe preparar la siguiente acción.","Practica controles orientados con ambos perfiles.","Una fruta y yogur pueden ser una colación sencilla."],["Fuerza con técnica","La calidad del movimiento importa más que hacer más repeticiones.","Trabaja estabilidad de cadera, rodilla y tobillo con control.","Incluye alimentos variados y fuentes de proteína."],["Cabeza levantada","Detecta compañeros y espacios antes de recibir.","Practica pases a dos toques y cambia la orientación.","No esperes a tener sed intensa para hidratarte."],["Acelera con intención","Los primeros pasos requieren empuje y coordinación.","Haz aceleraciones cortas después de calentar; para si pierdes técnica.","Arroz, pasta, papa o pan pueden aportar energía para entrenar."],["Constancia inteligente","Una rutina sostenible vale más que entrenar al máximo a diario.","Registra tus sesiones y deja tiempo para recuperarte.","La variedad semanal importa más que un alimento milagroso."]];const x=items[((day%items.length)+items.length)%items.length];const ovr=calcularOVR();const tier=ovr>=95?"LEYENDA":ovr>=90?"ÉLITE":ovr>=75?"ORO":ovr>=65?"PLATA":"JUGADOR EN DESARROLLO";document.getElementById("home-date").textContent=d.toLocaleDateString("es",{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("home-ovr").textContent=ovr;document.getElementById("home-tier").textContent=tier;document.getElementById("home-position").textContent=state.pos||"—";document.getElementById("home-streak").textContent=Number(state.racha)||0;document.getElementById("daily-title").textContent=x[0];document.getElementById("daily-tip").textContent=x[1];document.getElementById("daily-football").textContent=x[2];document.getElementById("daily-food").textContent=x[3];}
 function currentMonth(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
 function aiReady(){return !!(state.aiBaseUrl&&state.aiAccessToken);}
 async function aiRequest(payload){
