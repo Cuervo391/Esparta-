@@ -34,6 +34,16 @@
   button.btn { width: 100%; padding: 12px; border-radius: 12px; border: none; background: var(--accent); color: #030e1c; font-weight: 800; font-size: 14px; margin-top: 10px; cursor: pointer; }
   button.btn-sec { background: var(--card2); color: var(--accent); border: 1px solid #233554; }
   button.btn-sleep { background: linear-gradient(135deg, #0066b2, #00b0ff); color: #fff; font-size: 15px; padding: 14px; }
+  .sleep-chart-wrap{margin-top:14px;padding:13px;background:linear-gradient(145deg,#0b1729,#081321);border:1px solid rgba(82,132,184,.2);border-radius:15px}
+  .sleep-chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .sleep-chart-title{font-size:12px;font-weight:900;color:#eaf5ff;letter-spacing:.4px}
+  .sleep-chart-meta{font-size:10px;color:var(--muted)}
+  .sleep-chart{width:100%;display:block;height:auto}
+  .sleep-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:5px;font-size:10px;color:var(--muted)}
+  .sleep-legend span{display:flex;align-items:center;gap:5px}
+  .sleep-swatch{width:8px;height:8px;border-radius:3px;display:inline-block}
+  .sleep-empty{padding:13px;border:1px dashed #29436b;border-radius:12px;color:var(--muted);font-size:11px;line-height:1.5;text-align:center;margin-top:10px}
+
   button.btn-wake { background: linear-gradient(135deg, #ef6c00, #ffb74d); color: #1a0d00; font-size: 15px; padding: 14px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
@@ -258,7 +268,7 @@ partesUI.push(`<div id="sec-inicio" class="section active">
 </div>`);
 partesUI.push('<div id="sec-rutina" class="section"><div class="streak-card"><div class="streak-top"><div><div class="streak-num">🔥 <span id="streak-val">0</span> Días de Racha</div><div class="streak-sub" id="streak-msg">Completa tus ejercicios de hoy para sumar</div></div><button class="shield-pill" id="btn-shield" onclick="usarEscudo()">🛡️ Escudo: 1</button></div><div class="milestone-bar"><div class="ms-badge" id="ms-3">🔥 3d<br>+1 FIS</div><div class="ms-badge" id="ms-7">🛡️ 7d<br>+1 RI</div><div class="ms-badge" id="ms-14">⚔️ 14d<br>+1 MED</div><div class="ms-badge" id="ms-30">👑 30d<br>+2 MED</div></div></div><div class="pill-row" id="day-pills"></div><div class="card"><h2>⚽ Sesión 1: Mañana / Físico</h2><div id="list-s1"></div><div class="add-row"><input type="text" id="add-s1" placeholder="Añadir ejercicio a Sesión 1..."><button class="btn" onclick="agregarEjercicio(1)">+</button></div></div><div id="s2-container"></div></div>');
 partesUI.push('<div id="sec-lab" class="section"><div class="seg-control"><button class="seg-btn active" id="btn-seg-plio" onclick="switchLab(\'plio\')">⚡ Pliometría Científica</button><button class="seg-btn" id="btn-seg-iq" onclick="switchLab(\'iq\')">🧠 IQ Futbolístico</button></div><div id="lab-plio"><div class="card"><span class="science-tag">🔬 PROTOCOLO CIENTÍFICO (CICLO SSC)</span><h2>Reglas Reales de Pliometría</h2><div class="grid-2" style="margin:8px 0;"><div class="stat-box"><div class="stat-val">&lt; 250 ms</div><div class="stat-lbl">Contacto en suelo (como pisar lava)</div></div><div class="stat-box"><div class="stat-val">90 - 120s</div><div class="stat-lbl">Descanso obligatorio entre series</div></div></div><ul><li><b>Límite exacto:</b> <span id="plio-limit-txt">60-80</span> saltos por sesión, máx. 2 veces/semana.</li><li><b>Siempre al inicio:</b> Se entrena descansado después de calentar.</li></ul></div><div class="card"><h2>🎯 Progresión en 3 Fases</h2><div class="pill-row"><div class="pill active" onclick="verFasePlio(1, this)">Fase 1: Frenado</div><div class="pill" onclick="verFasePlio(2, this)">Fase 2: Impulso</div><div class="pill" onclick="verFasePlio(3, this)">Fase 3: Reactividad</div></div><div id="plio-detalle"></div></div></div><div id="lab-iq" style="display:none;"><div class="card"><h2>🧠 IQ Táctico: <span id="iq-pos-title" style="color:var(--accent);">Posición</span></h2><p style="font-size:12.5px;color:var(--muted);">Conceptos cognitivos de Coach Ferguson:</p><div id="iq-content"></div></div></div></div>');
-partesUI.push('<div id="sec-energia" class="section"><div class="card"><h2>🌙 Rastreador de Sueño</h2><div id="sleep-ui"></div><p id="sleep-last" style="font-size:12px;color:var(--muted);margin-bottom:0;"></p></div><div class="card"><h2>🔥 Combustible Diario (<span id="cal-mode-lbl">1 Sesión</span>)</h2><div class="grid-3"><div class="stat-box"><div class="stat-val" id="stat-cal">--</div><div class="stat-lbl">Calorías / día</div></div><div class="stat-box"><div class="stat-val" id="stat-agua">-- L</div><div class="stat-lbl">Agua / día</div></div><div class="stat-box"><div class="stat-val" id="stat-prot">-- g</div><div class="stat-lbl">Proteína / día</div></div></div></div><div class="card"><h2>🥗 Comida Saludable</h2><div class="pill-row"><div class="pill active" onclick="verComida(\'pre\', this)">Antes de entrenar</div><div class="pill" onclick="verComida(\'post\', this)">Después</div><div class="pill" onclick="verComida(\'partido\', this)">Día de partido</div></div><div id="comida-detalle"></div></div></div>');
+partesUI.push('<div id="sec-energia" class="section"><div class="card"><h2>🌙 Rastreador de Sueño</h2><div id="sleep-ui"></div><p id="sleep-last" style="font-size:12px;color:var(--muted);margin-bottom:0;"></p><div id="sleep-chart"></div></div><div class="card"><h2>🔥 Combustible Diario (<span id="cal-mode-lbl">1 Sesión</span>)</h2><div class="grid-3"><div class="stat-box"><div class="stat-val" id="stat-cal">--</div><div class="stat-lbl">Calorías / día</div></div><div class="stat-box"><div class="stat-val" id="stat-agua">-- L</div><div class="stat-lbl">Agua / día</div></div><div class="stat-box"><div class="stat-val" id="stat-prot">-- g</div><div class="stat-lbl">Proteína / día</div></div></div></div><div class="card"><h2>🥗 Comida Saludable</h2><div class="pill-row"><div class="pill active" onclick="verComida(\'pre\', this)">Antes de entrenar</div><div class="pill" onclick="verComida(\'post\', this)">Después</div><div class="pill" onclick="verComida(\'partido\', this)">Día de partido</div></div><div id="comida-detalle"></div></div></div>');
 partesUI.push('<div id="sec-coach" class="section"><div class="card"><h2>💬 Coach Ferguson</h2><div class="pill-row"><div class="pill" onclick="preguntaRapida(\'¿Cómo mejorar mi explosividad en los primeros 5 metros?\')">⚡ Arranque 5m</div><div class="pill" onclick="preguntaRapida(\'¿Cómo entreno mi pie más débil?\')">🦶 Pie débil</div><div class="pill" onclick="preguntaRapida(\'¿Qué debo comer hoy según mis calorías?\')">🥗 Qué comer</div></div><div class="chat-box" id="chat-box"><div class="msg ai">Soy <b>Coach Ferguson</b>. Tengo tu carta, edad, peso y posición. Pregúntame lo que necesites.</div></div><div class="chat-input-row"><input type="text" id="chat-input" placeholder="Escribe tu pregunta..." onkeypress="if(event.key===\'Enter\') enviarChat()"><button class="btn" onclick="enviarChat()">Enviar</button></div></div></div>');
 partesUI.push('<div id="sec-perfil" class="section"><div class="fifa-wrap"><div class="fifa-card tier-bronze" id="fifa-card-box"><div class="fifa-top"><div class="fifa-left"><div class="fifa-ovr" id="card-ovr">60</div><div class="fifa-pos" id="card-pos">MCO</div><div class="fifa-tier-tag" id="card-tier">BRONCE</div></div><label for="photo-upload" id="card-photo-wrap" style="margin:0;"><div class="fifa-photo">⚽</div></label><input type="file" id="photo-upload" accept="image/*" style="display:none;" onchange="cargarFoto(event)"></div><div class="fifa-name" id="card-name">GUERRERO</div><div class="fifa-stats"><div class="fifa-stat-row"><span id="st-ri">60</span><span>RIT</span></div><div class="fifa-stat-row"><span id="st-re">60</span><span>REG</span></div><div class="fifa-stat-row"><span id="st-ti">60</span><span>TIR</span></div><div class="fifa-stat-row"><span id="st-de">60</span><span>DEF</span></div><div class="fifa-stat-row"><span id="st-pa">60</span><span>PAS</span></div><div class="fifa-stat-row"><span id="st-fis">60</span><span>FIS</span></div></div><div class="fifa-feet">DER <span id="card-der">4</span>★ • IZQ <span id="card-izq">2</span>★</div></div></div><p style="text-align:center;font-size:11px;color:var(--muted);margin-top:-6px;">Toca el círculo de la carta para tu foto • Plata: 65+ • Oro: 75+ • Élite: 90+ • 99: Élite mundial</p><div class="card position-manager" id="position-manager"><div class="position-manager-head"><div><span class="position-kicker">IDENTIDAD EN EL CAMPO</span><h2>⚽ Mi posición</h2></div><div class="position-current" id="position-current">MCO</div></div><p>Elige dónde juegas. ESPARTA adaptará tu perfil, el IQ táctico y los consejos del Coach Ferguson.</p><label for="position-select">Mi posición principal</label><select id="position-select"><option value="POR">Portero (POR)</option><option value="DFC">Defensa central (DFC)</option><option value="LI">Lateral izquierdo (LI)</option><option value="LD">Lateral derecho (LD)</option><option value="CAI">Carrilero izquierdo (CAI)</option><option value="CAD">Carrilero derecho (CAD)</option><option value="MCD">Mediocentro defensivo (MCD)</option><option value="MC">Mediocentro (MC)</option><option value="MCO">Mediapunta (MCO)</option><option value="MI">Mediocampista izquierdo (MI)</option><option value="MD">Mediocampista derecho (MD)</option><option value="EI">Extremo izquierdo (EI)</option><option value="ED">Extremo derecho (ED)</option><option value="SD">Segundo delantero (SD)</option><option value="DC">Delantero centro (DC)</option></select><button class="btn position-save" onclick="guardarPosicion()">Guardar posición <span>↗</span></button></div>');
 partesUI.push('<div class="card"><h2>⚽ Récord de Dominadas (Toques)</h2><div class="grid-2" style="margin-bottom:8px;"><div class="stat-box"><div class="stat-val" id="dom-rank">🪵 Recluta</div><div class="stat-lbl">Rango actual</div></div><div class="stat-box"><div class="stat-val" id="dom-best">0</div><div class="stat-lbl">Máximo sin caer</div></div></div><div class="add-row"><input type="number" id="in-dominadas" placeholder="Nuevo récord de dominadas..."><button class="btn" onclick="guardarDominadas()">Guardar</button></div></div>');
@@ -369,9 +379,9 @@ let state = JSON.parse(localStorage.getItem("esparta_v1") || "null") || {
   der: 4, izq: 2, foto: "", dominadas: 0, racha: 0, escudos: 1,
   hitos: { d3: false, d7: false, d14: false, d30: false },
   diaActual: "Lun", completados: {}, extraEjercicios: {},
-  sleep: { estado: "despierto", inicio: null, ultimaHoras: null }, notifications: { training: { enabled: false, time: "17:00" }, water: { enabled: false, time: "12:00" }, sleep: { enabled: false, time: "21:30" } }, notificationLast: {}, aiBaseUrl: "", aiProvider: "groq", aiAccessToken: "", evaluations: [], monthlyQuestions: []
+  sleep: { estado: "despierto", inicio: null, ultimaHoras: null, history: [] }, notifications: { training: { enabled: false, time: "17:00" }, water: { enabled: false, time: "12:00" }, sleep: { enabled: false, time: "21:30" } }, notificationLast: {}, aiBaseUrl: "", aiProvider: "groq", aiAccessToken: "", evaluations: [], monthlyQuestions: []
 };
-state.notifications = state.notifications || {};
+state.sleep = Object.assign({ estado: "despierto", inicio: null, ultimaHoras: null, history: [] }, state.sleep || {});\nstate.sleep.history = Array.isArray(state.sleep.history) ? state.sleep.history : [];\nstate.notifications = state.notifications || {};
 state.notifications.training = Object.assign({ enabled: false, time: "17:00" }, state.notifications.training || {});
 state.notifications.water = Object.assign({ enabled: false, time: "12:00" }, state.notifications.water || {});
 state.notifications.sleep = Object.assign({ enabled: false, time: "21:30" }, state.notifications.sleep || {});
@@ -544,18 +554,56 @@ function renderEnergia() {
     ui.innerHTML = '<p style="font-size:13px;">Durmiendo desde las <b>' + hora + '</b>.</p><button class="btn btn-wake" onclick="despertar()">☀️ Ya desperté</button>';
   } else { ui.innerHTML = '<button class="btn btn-sleep" onclick="irADormir()">🌙 Estoy durmiendo</button>'; }
   document.getElementById("sleep-last").textContent = state.sleep.ultimaHoras ? "Último descanso: " + state.sleep.ultimaHoras + "h (Meta: 8h+)" : "Sin registro de sueño aún.";
+  renderSleepChart();
   const doble = obtenerEjercicios(state.diaActual, 2).length > 0;
   document.getElementById("cal-mode-lbl").textContent = doble ? "2 Sesiones" : "1 Sesión";
   document.getElementById("stat-cal").textContent = Math.round(state.peso * 32 + (state.edad < 18 ? 250 : 0) + (doble ? 450 : 220));
   document.getElementById("stat-agua").textContent = (state.peso * 0.038 + (doble ? 0.6 : 0.3)).toFixed(1) + " L";
   document.getElementById("stat-prot").textContent = Math.round(state.peso * 1.8) + " g";
-  if (!document.getElementById("comida-detalle").innerHTML) document.getElementById("comida-detalle").innerHTML = "<p>" + COMIDAS.pre + "</p>";
 }
-function irADormir() { state.sleep.estado = "durmiendo"; state.sleep.inicio = Date.now(); guardarEstado(); renderEnergia(); }
+function renderSleepChart() {
+  const el = document.getElementById("sleep-chart");
+  if (!el) return;
+  const history = Array.isArray(state.sleep.history) ? state.sleep.history : [];
+  const days = [];
+  for (let i=6;i>=0;i--) {
+    const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-i);
+    const key=localDateKey(d);
+    const record=history.find(x=>x.date===key);
+    days.push({key,label:["D","L","M","X","J","V","S"][d.getDay()],hours:record?Number(record.hours):null});
+  }
+  const valid=days.filter(x=>Number.isFinite(x.hours));
+  if (!valid.length) {
+    el.innerHTML='<div class="sleep-empty">Tu gráfica aparecerá aquí cuando completes tu primer registro de sueño. Pulsa «Estoy durmiendo» y después «Ya desperté».</div>';
+    return;
+  }
+  const avg=valid.reduce((sum,x)=>sum+x.hours,0)/valid.length;
+  const W=320,H=142,base=104,top=18,maxHours=12,barW=25,gap=19;
+  const bars=days.map((d,i)=>{
+    const x=10+i*(barW+gap),h=d.hours===null?0:Math.min(maxHours,d.hours)/maxHours*(base-top),y=base-h;
+    const color=d.hours===null?"#26364c":d.hours<8?"#ef5350":"#27b77a";
+    const value=d.hours===null?"":d.hours.toFixed(1)+"h";
+    return '<rect x="'+x+'" y="'+(d.hours===null?base-2:y)+'" width="'+barW+'" height="'+(d.hours===null?2:h)+'" rx="5" fill="'+color+'" opacity="'+(d.hours===null?".38":"1")+'"/>'+(value?'<text x="'+(x+barW/2)+'" y="'+Math.max(11,y-6)+'" text-anchor="middle" fill="#eaf5ff" font-size="9" font-weight="700">'+value+'</text>':'')+'<text x="'+(x+barW/2)+'" y="122" text-anchor="middle" fill="#91a2ba" font-size="10">'+d.label+'</text>';
+  }).join("");
+  el.innerHTML='<div class="sleep-chart-wrap"><div class="sleep-chart-head"><span class="sleep-chart-title">🌙 HORAS DE SUEÑO · 7 DÍAS</span><span class="sleep-chart-meta">Promedio: '+avg.toFixed(1)+' h</span></div><svg class="sleep-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Horas dormidas en los últimos siete días; rojo menos de ocho horas y verde ocho horas o más"><line x1="5" y1="'+(base-8/12*(base-top))+'" x2="315" y2="'+(base-8/12*(base-top))+'" stroke="#e5a23b" stroke-width="1" stroke-dasharray="4 4" opacity=".75"/>'+bars+'</svg><div class="sleep-legend"><span><i class="sleep-swatch" style="background:#ef5350"></i> Menos de 8 h</span><span><i class="sleep-swatch" style="background:#27b77a"></i> 8 h o más</span></div></div>';
+}
+function irADormir() {
+  if (state.sleep.estado === "durmiendo") return;
+  state.sleep.estado = "durmiendo"; state.sleep.inicio = Date.now();
+  guardarEstado(); renderEnergia();
+}
 function despertar() {
-  const h = state.sleep.inicio ? Math.max(0.5, ((Date.now() - state.sleep.inicio) / 3600000)).toFixed(1) : "8.0";
-  state.sleep.estado = "despierto"; state.sleep.inicio = null; state.sleep.ultimaHoras = h;
-  if (parseFloat(h) >= 8) state.stats.fis = Math.min(99, state.stats.fis + 1);
+  if (state.sleep.estado !== "durmiendo" || !state.sleep.inicio) return;
+  const end=Date.now(),start=Number(state.sleep.inicio);
+  const h=Math.max(0.1,(end-start)/3600000);
+  const hours=Number(h.toFixed(1)),date=localDateKey(new Date(end));
+  state.sleep.estado="despierto"; state.sleep.inicio=null; state.sleep.ultimaHoras=hours.toFixed(1);
+  state.sleep.history=Array.isArray(state.sleep.history)?state.sleep.history:[];
+  state.sleep.history=state.sleep.history.filter(x=>x.date!==date);
+  state.sleep.history.push({date,hours,start,end});
+  state.sleep.history.sort((a,b)=>a.date.localeCompare(b.date));
+  state.sleep.history=state.sleep.history.slice(-90);
+  if (hours>=8) state.stats.fis=Math.min(99,state.stats.fis+1);
   guardarEstado(); renderTodo();
 }
 function verComida(tipo, el) {
