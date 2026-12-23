@@ -289,11 +289,33 @@ nav{background:rgba(5,11,21,.94);border-top:1px solid rgba(75,130,185,.22);backd
   #sec-energia .pill.active { background:rgba(167,139,250,.18) !important; border-color:#a78bfa !important; color:#d8cafa !important; }
   #sec-energia .sleep-chart-wrap { background:linear-gradient(145deg,#21182f,#110e18) !important; border-color:rgba(167,139,250,.35) !important; }
   #sec-energia .sleep-chart-title, #sec-energia .sleep-chart-meta { color:#e9ddff !important; }
-  #sec-energia .sleep-chart rect { fill:#a78bfa !important; }
   #sec-energia .sleep-chart line { stroke:#c4b5fd !important; }
   #sec-energia .sleep-chart text { fill:#e9ddff !important; }
   #sec-energia .sleep-swatch { background:#a78bfa !important; }
   #sec-energia .sleep-empty { background:#21182f !important; border-color:#8064b4 !important; color:#d8cafa !important; }
+
+/* ESPARTA · gráficas con estado desde cero */
+.progress-chart-wrap,.radar-panel{background:#090909 !important;border:1px solid #303030 !important;color:#f4f4f5}
+.progress-empty{background:#101010 !important;border-color:#414141 !important;color:#a1a1aa}
+.progress-chart-meta{font-size:10px;letter-spacing:.7px;color:#a1a1aa;font-weight:800;margin-bottom:8px}
+.progress-bar-swatch{background:#ffffff}
+.radar-panel{background:radial-gradient(circle at 50% 42%,#191919 0%,#0d0d0d 62%,#080808 100%) !important}
+.radar-label{fill:#d4d4d8}
+.radar-value{fill:#ffffff}
+.radar-skill{background:#141414;border-color:#363636}
+.radar-skill b{color:#ffffff}
+.goal-status{display:inline-block;font-size:10px;font-weight:800;margin:0 0 7px;padding:5px 8px;border-radius:20px}
+.goal-met{color:#22C55E;background:rgba(34,197,94,.12)}
+.goal-missed{color:#EF4444;background:rgba(239,68,68,.12)}
+.goal-empty{color:#a1a1aa;background:rgba(161,161,170,.1)}
+.goal-dot-green,.goal-dot-red{width:7px;height:7px;border-radius:50%;display:inline-block}
+.goal-dot-green{background:#22C55E}
+.goal-dot-red{background:#EF4444}
+#sec-energia .sleep-chart-wrap{background:linear-gradient(145deg,#21182f,#110e18) !important;border-color:rgba(167,139,250,.35) !important}
+#sec-energia .sleep-chart-title,#sec-energia .sleep-chart-meta{color:#e9ddff !important}
+#sec-energia .sleep-swatch{background:#26D9C8}
+#sec-energia .sleep-empty{background:#21182f !important;border-color:#8064b4 !important;color:#d8cafa !important}
+
 </style>
 </head>
 <body>
@@ -649,19 +671,17 @@ function renderSleepChart() {
     days.push({key,label:["D","L","M","X","J","V","S"][d.getDay()],hours:record?Number(record.hours):null});
   }
   const valid=days.filter(x=>Number.isFinite(x.hours));
-  if (!valid.length) {
-    el.innerHTML='<div class="sleep-empty">Tu gráfica aparecerá aquí cuando completes tu primer registro de sueño. Pulsa «Estoy durmiendo» y después «Ya desperté».</div>';
-    return;
-  }
-  const avg=valid.reduce((sum,x)=>sum+x.hours,0)/valid.length;
-  const W=320,H=142,base=104,top=18,maxHours=12,barW=25,gap=19;
+  const avg=valid.length?valid.reduce((sum,x)=>sum+x.hours,0)/valid.length:0;
+  const latest=valid.length?valid[valid.length-1]:null;
+  const status=latest?(latest.hours>=8?'<span class="goal-status goal-met">● Objetivo cumplido</span>':'<span class="goal-status goal-missed">● Objetivo no cumplido</span>'):'<span class="goal-status goal-empty">● Sin datos</span>';
+  const W=320,H=150,base=108,top=20,maxHours=12,barW=25,gap=19;
   const bars=days.map((d,i)=>{
-    const x=10+i*(barW+gap),h=d.hours===null?0:Math.min(maxHours,d.hours)/maxHours*(base-top),y=base-h;
-    const color=d.hours===null?"#26364c":d.hours<8?"#ef5350":"#27b77a";
-    const value=d.hours===null?"":d.hours.toFixed(1)+"h";
-    return '<rect x="'+x+'" y="'+(d.hours===null?base-2:y)+'" width="'+barW+'" height="'+(d.hours===null?2:h)+'" rx="5" fill="'+color+'" opacity="'+(d.hours===null?".38":"1")+'"/>'+(value?'<text x="'+(x+barW/2)+'" y="'+Math.max(11,y-6)+'" text-anchor="middle" fill="#eaf5ff" font-size="9" font-weight="700">'+value+'</text>':'')+'<text x="'+(x+barW/2)+'" y="122" text-anchor="middle" fill="#91a2ba" font-size="10">'+d.label+'</text>';
+    const x=10+i*(barW+gap),hours=d.hours===null?0:Math.max(0,d.hours),h=Math.min(maxHours,hours)/maxHours*(base-top),y=base-h;
+    const color=d.hours===null?"#414141":"#26D9C8";
+    const value=hours.toFixed(1)+"h";
+    return '<rect x="'+x+'" y="'+(h===0?base-3:y)+'" width="'+barW+'" height="'+Math.max(3,h)+'" rx="5" fill="'+color+'" opacity="'+(d.hours===null?".75":"1")+'"/><text x="'+(x+barW/2)+'" y="'+Math.max(11,y-6)+'" text-anchor="middle" fill="#f4f4f5" font-size="8" font-weight="700">'+(d.hours===null?"0h":value)+'</text><text x="'+(x+barW/2)+'" y="126" text-anchor="middle" fill="#a1a1aa" font-size="10">'+d.label+'</text>';
   }).join("");
-  el.innerHTML='<div class="sleep-chart-wrap"><div class="sleep-chart-head"><span class="sleep-chart-title">🌙 HORAS DE SUEÑO · 7 DÍAS</span><span class="sleep-chart-meta">Promedio: '+avg.toFixed(1)+' h</span></div><svg class="sleep-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Horas dormidas en los últimos siete días; rojo menos de ocho horas y verde ocho horas o más"><line x1="5" y1="'+(base-8/12*(base-top))+'" x2="315" y2="'+(base-8/12*(base-top))+'" stroke="#e5a23b" stroke-width="1" stroke-dasharray="4 4" opacity=".75"/>'+bars+'</svg><div class="sleep-legend"><span><i class="sleep-swatch" style="background:#ef5350"></i> Menos de 8 h</span><span><i class="sleep-swatch" style="background:#27b77a"></i> 8 h o más</span></div></div>';
+  el.innerHTML='<div class="sleep-chart-wrap"><div class="sleep-chart-head"><span class="sleep-chart-title">🌙 HORAS DE SUEÑO · 7 DÍAS</span><span class="sleep-chart-meta">Promedio: '+avg.toFixed(1)+' h</span></div>'+status+'<svg class="sleep-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Horas de sueño de los últimos siete días; barras turquesa, gris cuando no hay registro"><line x1="5" y1="'+(base-8/12*(base-top))+'" x2="315" y2="'+(base-8/12*(base-top))+'" stroke="#8b8b8b" stroke-width="1" stroke-dasharray="4 4" opacity=".8"/>'+bars+'</svg><div class="sleep-legend"><span><i class="sleep-swatch" style="background:#26D9C8"></i> Horas registradas</span><span><i class="sleep-swatch" style="background:#414141"></i> Sin registro</span><span><i class="sleep-swatch" style="background:#22C55E"></i> Meta: 8 h</span></div></div>';
 }
 function irADormir() {
   if (state.sleep.estado === "durmiendo") return;
@@ -900,35 +920,34 @@ function renderMiProgreso(){
 
   const radar=el("progress-radar-chart");
   const skillDefs=[["RITMO","ri"],["REGATE","re"],["TIRO","ti"],["DEFENSA","de"],["PASE","pa"],["FÍSICO","fis"]];
-  const skillValues=skillDefs.map(([label,key])=>({label,key,value:Math.max(1,Math.min(99,Number(state.stats?.[key])||1))}));
+  const hasSkillData=!!state.onboarded;
+  const skillValues=skillDefs.map(([label,key])=>({label,key,value:hasSkillData?Math.max(0,Math.min(99,Number(state.stats?.[key])||0)):0}));
   const cx=180,cy=126,r=86;
   const point=(index,scale)=>{const angle=(-90+index*60)*Math.PI/180;return {x:cx+Math.cos(angle)*r*scale,y:cy+Math.sin(angle)*r*scale};};
   const radarGrid=[25,50,75,99].map(level=>{const pts=skillDefs.map((_,i)=>{const p=point(i,level/99);return p.x.toFixed(1)+","+p.y.toFixed(1);}).join(" ");return '<polygon points="'+pts+'" fill="none" stroke="#38516f" stroke-width="1" opacity="'+(level===99?".9":".55")+'"/><text x="184" y="'+(cy-r*level/99+3)+'" fill="#7187a3" font-size="8">'+level+'</text>';}).join("");
   const radarAxes=skillDefs.map((_,i)=>{const p=point(i,1);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p.x.toFixed(1)+'" y2="'+p.y.toFixed(1)+'" stroke="#38516f" stroke-width="1"/>';}).join("");
   const radarPoints=skillValues.map((item,i)=>{const p=point(i,item.value/99);return p.x.toFixed(1)+","+p.y.toFixed(1);}).join(" ");
   const radarLabels=skillValues.map((item,i)=>{const p=point(i,1.22),anchor=p.x<cx-12?"end":p.x>cx+12?"start":"middle";return '<text class="radar-label" x="'+p.x.toFixed(1)+'" y="'+(p.y+3).toFixed(1)+'" text-anchor="'+anchor+'">'+item.label+'</text>';}).join("");
-  const radarDots=skillValues.map((item,i)=>{const p=point(i,item.value/99);return '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#f0f6fc" stroke="#00b0ff" stroke-width="2"/><text class="radar-value" x="'+p.x.toFixed(1)+'" y="'+(p.y-9).toFixed(1)+'" text-anchor="middle">'+item.value+'</text>';}).join("");
-  radar.innerHTML='<div class="radar-panel"><svg class="radar-chart" viewBox="0 0 360 250" role="img" aria-label="Mapa de habilidades: ritmo '+skillValues[0].value+', regate '+skillValues[1].value+', tiro '+skillValues[2].value+', defensa '+skillValues[3].value+', pase '+skillValues[4].value+', físico '+skillValues[5].value+'"><g>'+radarGrid+radarAxes+'</g><polygon points="'+radarPoints+'" fill="rgba(0,176,255,.25)" stroke="#00b0ff" stroke-width="2.8" stroke-linejoin="round"/>'+radarDots+radarLabels+'</svg><div class="radar-summary">'+skillValues.map(item=>'<div class="radar-skill"><b>'+item.value+'</b><span>'+item.label+'</span></div>').join("")+'</div></div>';
+  const radarDots=hasSkillData?skillValues.map((item,i)=>{const p=point(i,item.value/99);return '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/><text class="radar-value" x="'+p.x.toFixed(1)+'" y="'+(p.y-9).toFixed(1)+'" text-anchor="middle">'+item.value+'</text>';}).join(""):'<circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#71717a"/>';
+  radar.innerHTML='<div class="radar-panel"><svg class="radar-chart" viewBox="0 0 360 250" role="img" aria-label="Mapa de habilidades: ritmo '+skillValues[0].value+', regate '+skillValues[1].value+', tiro '+skillValues[2].value+', defensa '+skillValues[3].value+', pase '+skillValues[4].value+', físico '+skillValues[5].value+'"><g>'+radarGrid+radarAxes+'</g>'+(hasSkillData?'<polygon points="'+radarPoints+'" fill="rgba(255,255,255,.10)" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>':'')+radarDots+radarLabels+'</svg><div class="radar-summary">'+skillValues.map(item=>'<div class="radar-skill"><b>'+item.value+'</b><span>'+item.label+'</span></div>').join("")+'</div><div class="progress-legend">'+(hasSkillData?'Atributos de tu ficha':'Empieza en 0 · Completa tu evaluación inicial')+'</div></div>';
 
   const activity=el("progress-activity-chart");
   const days=[];
   for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);const key=localDateKey(d);days.push({key,label:["D","L","M","X","J","V","S"][d.getDay()],count:sessions.filter(x=>x.date===key).length});}
   const max=Math.max(1,...days.map(x=>x.count));
-  if(!sessions.length){
-    activity.innerHTML='<div class="progress-empty">Todavía necesitamos más registros para mostrar tu actividad. Completa una rutina diaria y aparecerá aquí.</div>';
-  }else{
-    activity.innerHTML='<div class="progress-chart-wrap"><svg class="progress-chart" viewBox="0 0 320 112" role="img" aria-label="Entrenamientos completos por día durante los últimos siete días">'+days.map((d,i)=>{const h=d.count?Math.max(5,d.count/max*68):2;const x=12+i*44;return '<rect x="'+x+'" y="'+(80-h)+'" width="25" height="'+h+'" rx="5" fill="#00b0ff" opacity="'+(d.count?'.95':'.18')+'"></rect><text x="'+(x+12.5)+'" y="99" text-anchor="middle" fill="#8b9bb4" font-size="10">'+d.label+'</text>'+(d.count?'<text x="'+(x+12.5)+'" y="'+(75-h)+'" text-anchor="middle" fill="#f0f6fc" font-size="9">'+d.count+'</text>':'');}).join("")+'</svg><div class="progress-legend"><span><i class="progress-bar-swatch"></i> Rutinas diarias completadas</span></div></div>';
-  }
+  const todayKey=localDateKey(new Date());
+  activity.innerHTML='<div class="progress-chart-wrap"><div class="progress-chart-meta">ENTRENAMIENTOS · ÚLTIMOS 7 DÍAS</div><svg class="progress-chart" viewBox="0 0 320 126" role="img" aria-label="Entrenamientos completados por día durante los últimos siete días; empieza en cero">'+days.map((d,i)=>{const h=d.count?Math.max(5,d.count/max*68):3;const x=12+i*44;const y=84-h;const dotColor=d.count>0?'#22C55E':(d.key<todayKey?'#EF4444':'#52525b');return '<rect x="'+x+'" y="'+y+'" width="25" height="'+h+'" rx="5" fill="'+(d.count>0?'#ffffff':'#414141')+'" opacity="'+(d.count?'.95':'.85')+'"></rect><circle cx="'+(x+12.5)+'" cy="99" r="3" fill="'+dotColor+'"/><text x="'+(x+12.5)+'" y="119" text-anchor="middle" fill="#a1a1aa" font-size="10">'+d.label+'</text>'+(d.count?'<text x="'+(x+12.5)+'" y="'+(y-5)+'" text-anchor="middle" fill="#f4f4f5" font-size="9">'+d.count+'</text>':'<text x="'+(x+12.5)+'" y="77" text-anchor="middle" fill="#a1a1aa" font-size="8">0</text>');}).join("")+'</svg><div class="progress-legend"><span><i class="progress-bar-swatch"></i> Sesiones registradas</span><span><i class="goal-dot-green"></i> Entrenaste</span><span><i class="goal-dot-red"></i> Día sin entrenamiento</span></div></div>';
 
   const chart=el("progress-ovr-chart");
   const history=(Array.isArray(state.evaluations)?state.evaluations:[]).filter(x=>Number.isFinite(Number(x.ovr))).slice().sort((a,b)=>String(a.month).localeCompare(String(b.month)));
+  const W=320,H=142,left=24,right=12,top=14,bottom=30;
   if(!history.length){
-    chart.innerHTML='<div class="progress-empty">Aún no hay evaluaciones mensuales guardadas. Cuando completes la primera evaluación, comenzaremos a registrar tu evolución de OVR.</div>';
+    const now=new Date(),months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.toLocaleDateString("es",{month:"short"}).replace(".",""));}
+    chart.innerHTML='<div class="progress-chart-wrap"><div class="progress-chart-meta">EVOLUCIÓN DE OVR · EVALUACIÓN MENSUAL</div><svg class="progress-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolución del OVR desde cero; sin evaluaciones todavía">'+[0,25,50,75,99].map(v=>{const y=top+(99-v)/99*(H-top-bottom);return '<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="#414141" stroke-width="1"/><text x="3" y="'+(y+3)+'" fill="#a1a1aa" font-size="8">'+v+'</text>';}).join("")+'<polyline points="'+left+','+(H-bottom)+' '+(W-right)+','+(H-bottom)+'" fill="none" stroke="#71717a" stroke-width="2" stroke-dasharray="4 4"/>'+months.map((m,i)=>'<text x="'+(left+i*(W-left-right)/5)+'" y="'+(H-8)+'" text-anchor="middle" fill="#a1a1aa" font-size="9">'+m+'</text>').join("")+'</svg><div class="progress-legend">OVR actual: 0 · Tu primera evaluación iniciará la evolución.</div></div>';
   }else{
-    const W=320,H=126,left=24,right=12,top=12,bottom=28;
-    const pts=history.map((x,i)=>({x:history.length===1?W/2:left+i*(W-left-right)/(history.length-1),y:top+(99-Number(x.ovr))/98*(H-top-bottom),ovr:Number(x.ovr),month:String(x.month||"").slice(5)}));
+    const pts=history.map((x,i)=>({x:history.length===1?W/2:left+i*(W-left-right)/(history.length-1),y:top+(99-Number(x.ovr))/99*(H-top-bottom),ovr:Number(x.ovr),month:String(x.month||"").slice(5),previous:i?Number(history[i-1].ovr):null}));
     const poly=pts.map(p=>p.x+","+p.y).join(" ");
-    chart.innerHTML='<div class="progress-chart-wrap"><svg class="progress-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolución mensual del OVR">'+[25,50,75].map(v=>{const y=top+(99-v)/98*(H-top-bottom);return '<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="#233554" stroke-width="1"/>';}).join("")+'<polyline points="'+poly+'" fill="none" stroke="#00b0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#00b0ff" stroke="#f0f6fc" stroke-width="1.5"/><text x="'+p.x+'" y="'+(p.y-9)+'" text-anchor="middle" fill="#f0f6fc" font-size="10">'+p.ovr+'</text><text x="'+p.x+'" y="'+(H-8)+'" text-anchor="middle" fill="#8b9bb4" font-size="9">'+p.month+'</text>').join("")+'</svg><div class="progress-legend"><span><i class="progress-dot"></i> OVR de cada evaluación mensual</span></div></div>';
+    chart.innerHTML='<div class="progress-chart-wrap"><div class="progress-chart-meta">EVOLUCIÓN DE OVR · '+history.length+' EVALUACIÓN'+(history.length===1?'':'ES')+'</div><svg class="progress-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolución mensual del OVR">'+[0,25,50,75,99].map(v=>{const y=top+(99-v)/99*(H-top-bottom);return '<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="#414141" stroke-width="1"/>';}).join("")+'<polyline points="'+poly+'" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="'+(p.previous===null?'#ffffff':p.ovr>p.previous?'#22C55E':p.ovr<p.previous?'#EF4444':'#a1a1aa')+'" stroke="#ffffff" stroke-width="1.5"/><text x="'+p.x+'" y="'+(p.y-9)+'" text-anchor="middle" fill="#f4f4f5" font-size="10">'+p.ovr+'</text><text x="'+p.x+'" y="'+(H-8)+'" text-anchor="middle" fill="#a1a1aa" font-size="9">'+p.month+'</text>').join("")+'</svg><div class="progress-legend"><span><i class="goal-dot-green"></i> OVR subió</span><span><i class="goal-dot-red"></i> OVR bajó</span><span><i class="progress-dot"></i> Sin cambio</span></div></div>';
   }
 }
 
