@@ -10,10 +10,10 @@
 <title>ESPARTA | Futbol Pro</title>
 <link id="manifest-link" rel="manifest">
 <style>
-  :root { --bg: #050a14; --card: #0b1525; --card2: #111f33; --accent: #16baff; --accent-dark: #078bd0; --accent-glow: rgba(22,186,255,.15); --text: #f4f8ff; --muted: #91a2ba; }
+  :root { --bg: #050507; --card: #0d0d12; --card2: #17151d; --accent: #b69cff; --accent-dark: #8b5cf6; --accent-glow: rgba(167,139,250,.16); --text: #f7f5fb; --muted: #aaa4b7; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--text); padding: calc(54px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom)) 14px; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 12px 0; border-bottom: 1px solid #19263d; margin-bottom: 14px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 12px 0; border-bottom: 1px solid #28232f; margin-bottom: 14px; }
   h1 { margin: 0; font-size: 20px; letter-spacing: 2px; font-weight: 900; color: var(--accent); }
   .badge { background: var(--card2); padding: 5px 10px; border-radius: 20px; font-size: 11px; color: var(--accent); font-weight: 700; }
   .header-actions { display:flex; align-items:center; gap:7px; }
@@ -23,17 +23,17 @@
   .settings-tabs .seg-btn { min-height:42px; }
   .section { display: none; }
   .section.active { display: block; }
-  .card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid #1b2942; }
+  .card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid #29242f; }
   .card h2 { margin: 0 0 10px 0; font-size: 16px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
   .card h3 { margin: 10px 0 6px 0; font-size: 14px; color: var(--accent); }
   p, li { font-size: 13.5px; line-height: 1.5; color: #d6e2f0; }
   ul { padding-left: 18px; margin: 6px 0; }
   li { margin-bottom: 6px; }
   label { display: block; font-size: 12px; color: var(--muted); margin: 9px 0 4px 0; }
-  input, select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #233554; background: var(--card2); color: #fff; font-size: 14px; outline: none; }
+  input, select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #342b40; background: var(--card2); color: #fff; font-size: 14px; outline: none; }
   button.btn { width: 100%; padding: 12px; border-radius: 12px; border: none; background: var(--accent); color: #030e1c; font-weight: 800; font-size: 14px; margin-top: 10px; cursor: pointer; }
-  button.btn-sec { background: var(--card2); color: var(--accent); border: 1px solid #233554; }
-  button.btn-sleep { background: linear-gradient(135deg, #0066b2, #00b0ff); color: #fff; font-size: 15px; padding: 14px; }
+  button.btn-sec { background: var(--card2); color: var(--accent); border: 1px solid #342b40; }
+  button.btn-sleep { background: linear-gradient(135deg, #6d3cc7, #a78bfa); color: #fff; font-size: 15px; padding: 14px; box-shadow: 0 5px 18px rgba(139,92,246,.2); }
   .sleep-chart-wrap{margin-top:14px;padding:13px;background:linear-gradient(145deg,#0b1729,#081321);border:1px solid rgba(82,132,184,.2);border-radius:15px}
   .sleep-chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
   .sleep-chart-title{font-size:12px;font-weight:900;color:#eaf5ff;letter-spacing:.4px}
@@ -44,7 +44,7 @@
   .sleep-swatch{width:8px;height:8px;border-radius:3px;display:inline-block}
   .sleep-empty{padding:13px;border:1px dashed #29436b;border-radius:12px;color:var(--muted);font-size:11px;line-height:1.5;text-align:center;margin-top:10px}
 
-  button.btn-wake { background: linear-gradient(135deg, #ef6c00, #ffb74d); color: #1a0d00; font-size: 15px; padding: 14px; }
+  button.btn-wake { background: linear-gradient(135deg, #6d3cc7, #a78bfa); color: #fff; font-size: 15px; padding: 14px; box-shadow: 0 5px 18px rgba(139,92,246,.2); }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .stat-box { background: var(--card2); padding: 10px 6px; border-radius: 12px; text-align: center; border: 1px solid #1f304d; }
