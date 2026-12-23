@@ -381,7 +381,9 @@ let state = JSON.parse(localStorage.getItem("esparta_v1") || "null") || {
   diaActual: "Lun", completados: {}, extraEjercicios: {},
   sleep: { estado: "despierto", inicio: null, ultimaHoras: null, history: [] }, notifications: { training: { enabled: false, time: "17:00" }, water: { enabled: false, time: "12:00" }, sleep: { enabled: false, time: "21:30" } }, notificationLast: {}, aiBaseUrl: "", aiProvider: "groq", aiAccessToken: "", evaluations: [], monthlyQuestions: []
 };
-state.sleep = Object.assign({ estado: "despierto", inicio: null, ultimaHoras: null, history: [] }, state.sleep || {});\nstate.sleep.history = Array.isArray(state.sleep.history) ? state.sleep.history : [];\nstate.notifications = state.notifications || {};
+state.sleep = Object.assign({ estado: "despierto", inicio: null, ultimaHoras: null, history: [] }, state.sleep || {});
+state.sleep.history = Array.isArray(state.sleep.history) ? state.sleep.history : [];
+state.notifications = state.notifications || {};
 state.notifications.training = Object.assign({ enabled: false, time: "17:00" }, state.notifications.training || {});
 state.notifications.water = Object.assign({ enabled: false, time: "12:00" }, state.notifications.water || {});
 state.notifications.sleep = Object.assign({ enabled: false, time: "21:30" }, state.notifications.sleep || {});
