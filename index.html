@@ -552,12 +552,23 @@ function addFood(){const name=document.getElementById("food-name").value.trim(),
 function renderFood(){const today=new Date().toISOString().slice(0,10),a=(state.foodLog||[]).filter(x=>x.date===today),sum=k=>a.reduce((s,x)=>s+(Number(x[k])||0),0);document.getElementById("food-total-cal").textContent=Math.round(sum("cal"));document.getElementById("food-total-protein").textContent=Math.round(sum("protein"))+"g";document.getElementById("food-total-carbs").textContent=Math.round(sum("carbs"))+"g";document.getElementById("food-list").innerHTML=a.length?a.map(x=>"<div class='food-row'><span>"+x.name+"<small> · "+Math.round(x.protein)+"g proteína</small></span><b>"+Math.round(x.cal)+" kcal</b></div>").join(""):"<p>Aún no registras comidas hoy.</p>";}
 async function estimateFoodPhoto(){
  const f=document.getElementById("food-photo").files[0],out=document.getElementById("food-photo-result");if(!f)return alert("Selecciona una foto.");
- if(!aiReady())return alert("Configura la conexión privada de ESPARTA en Perfil.");if(f.size>8*1024*1024)return alert("La foto debe pesar menos de 8 MB.");
- out.textContent="Estimando por imagen...";
- try{const data=await fileAsBase64(f),raw=await aiRequest({contents:[{parts:[{text:"Identifica visualmente los alimentos y estima una porción razonable. Devuelve SOLO JSON con name, calories, protein_g, carbs_g, fat_g. Aclara que son estimaciones y no inventes precisión."},{inlineData:{mimeType:f.type||"image/jpeg",data}}]}]});
- const clean=raw.replace(/```json|```/g,"").trim();const d=JSON.parse(clean.slice(clean.indexOf("{"),clean.lastIndexOf("}")+1));
- document.getElementById("food-name").value=d.name||"Comida estimada";document.getElementById("food-cal").value=d.calories||0;document.getElementById("food-protein").value=d.protein_g||0;document.getElementById("food-carbs").value=d.carbs_g||0;document.getElementById("food-fat").value=d.fat_g||0;out.textContent="Estimación orientativa cargada. Revísala antes de guardarla.";
- }catch(e){out.textContent="No se pudo estimar: "+e.message;}
+ if(!aiReady())return alert("Configura la conexión privada de ESPARTA en Perfil.");
+ if(!f.type||!f.type.startsWith("image/"))return alert("Selecciona un archivo de imagen válido.");
+ if(f.size>8*1024*1024)return alert("La foto debe pesar menos de 8 MB.");
+ out.textContent="Gemini está analizando tu comida...";
+ try{
+  const data=await fileAsBase64(f);
+  const raw=await aiRequest({contents:[{parts:[{text:"Identifica visualmente todos los alimentos visibles y estima una porción razonable. Devuelve SOLO un objeto JSON válido con name, calories, protein_g, carbs_g, fat_g. Usa números para los nutrientes. Las cantidades son estimaciones, no inventes precisión."},{inlineData:{mimeType:f.type,data}}]}]}, "gemini");
+  const clean=raw.replace(/```json|```/g,"").trim(),start=clean.indexOf("{"),end=clean.lastIndexOf("}");
+  if(start<0||end<start)throw new Error("Gemini no devolvió los datos nutricionales en el formato esperado. Inténtalo otra vez.");
+  const d=JSON.parse(clean.slice(start,end+1));
+  document.getElementById("food-name").value=d.name||"Comida estimada";
+  document.getElementById("food-cal").value=Number(d.calories)||0;
+  document.getElementById("food-protein").value=Number(d.protein_g)||0;
+  document.getElementById("food-carbs").value=Number(d.carbs_g)||0;
+  document.getElementById("food-fat").value=Number(d.fat_g)||0;
+  out.textContent="Estimación orientativa cargada con Gemini. Revísala antes de guardarla.";
+ }catch(e){out.textContent="No se pudo estimar con Gemini: "+e.message;}
 }
 
 function renderTodo() {
@@ -893,10 +904,23 @@ function mostrarPestanaAjustes(pestana){
 function renderInicio(){const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const items=[["Escanea antes de recibir","Mira por encima de ambos hombros antes de que llegue el balón.","Recibe perfilado y orienta tu primer toque al espacio libre.","Combina carbohidratos, proteína, frutas y verduras en tus comidas."],["Recuperar también es entrenar","Alterna sesiones intensas con días suaves y prioriza el sueño.","Recupera bien entre sprints para conservar la calidad.","Bebe agua regularmente y repón energía con una comida variada."],["Un primer toque con propósito","Tu primer toque debe preparar la siguiente acción.","Practica controles orientados con ambos perfiles.","Una fruta y yogur pueden ser una colación sencilla."],["Fuerza con técnica","La calidad del movimiento importa más que hacer más repeticiones.","Trabaja estabilidad de cadera, rodilla y tobillo con control.","Incluye alimentos variados y fuentes de proteína."],["Cabeza levantada","Detecta compañeros y espacios antes de recibir.","Practica pases a dos toques y cambia la orientación.","No esperes a tener sed intensa para hidratarte."],["Acelera con intención","Los primeros pasos requieren empuje y coordinación.","Haz aceleraciones cortas después de calentar; para si pierdes técnica.","Arroz, pasta, papa o pan pueden aportar energía para entrenar."],["Constancia inteligente","Una rutina sostenible vale más que entrenar al máximo a diario.","Registra tus sesiones y deja tiempo para recuperarte.","La variedad semanal importa más que un alimento milagroso."]];const x=items[((day%items.length)+items.length)%items.length];const ovr=calcularOVR();const tier=ovr>=95?"LEYENDA":ovr>=90?"ÉLITE":ovr>=75?"ORO":ovr>=65?"PLATA":"JUGADOR EN DESARROLLO";document.getElementById("home-date").textContent=d.toLocaleDateString("es",{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("home-ovr").textContent=ovr;document.getElementById("home-tier").textContent=tier;document.getElementById("home-position").textContent=state.pos||"—";document.getElementById("home-streak").textContent=Number(state.racha)||0;document.getElementById("daily-title").textContent=x[0];document.getElementById("daily-tip").textContent=x[1];document.getElementById("daily-football").textContent=x[2];document.getElementById("daily-food").textContent=x[3];}
 function currentMonth(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
 function aiReady(){return !!(state.aiBaseUrl&&state.aiAccessToken);}
-async function aiRequest(payload){
+async function aiRequest(payload, providerOverride){
  if(!aiReady())throw new Error("Falta configurar la dirección del servidor y la clave privada en Perfil.");
- const res=await fetch(state.aiBaseUrl.replace(/\/$/,"")+"/api/ai",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+state.aiAccessToken,"X-ESPARTA-Provider":state.aiProvider||"groq"},body:JSON.stringify(payload)});
- const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"El servidor ESPARTA rechazó la solicitud.");return data.text||"";
+ const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),60000);
+ try{
+  const provider=providerOverride||state.aiProvider||"groq";
+  const res=await fetch(state.aiBaseUrl.replace(/\/$/,"")+"/api/ai",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+state.aiAccessToken,"X-ESPARTA-Provider":provider},body:JSON.stringify(payload),signal:controller.signal});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok){
+   if(res.status===429)throw new Error("Se alcanzó el límite gratuito de Gemini. Inténtalo cuando se restablezca la cuota.");
+   throw new Error(data.error||"El servidor ESPARTA rechazó la solicitud.");
+  }
+  if(!data.text)throw new Error("El proveedor no devolvió una respuesta. Inténtalo de nuevo.");
+  return data.text;
+ }catch(e){
+  if(e.name==="AbortError")throw new Error("La solicitud tardó demasiado (60 segundos). Comprueba tu conexión e inténtalo otra vez.");
+  throw e;
+ }finally{clearTimeout(timeout);}
 }
 function geminiCall(prompt){return aiRequest({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.8}});}
 async function probarConexionIA(){
