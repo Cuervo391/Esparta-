@@ -688,11 +688,11 @@ function renderSleepChart() {
   const W=320,H=150,base=108,top=20,maxHours=12,barW=25,gap=19;
   const bars=days.map((d,i)=>{
     const x=10+i*(barW+gap),hours=d.hours===null?0:Math.max(0,d.hours),h=Math.min(maxHours,hours)/maxHours*(base-top),y=base-h;
-    const color=d.hours===null?"#414141":"#26D9C8";
+    const color=d.hours===null?"#414141":(hours>=8?"#22C55E":"#EF4444");
     const value=hours.toFixed(1)+"h";
     return '<rect x="'+x+'" y="'+(h===0?base-3:y)+'" width="'+barW+'" height="'+Math.max(3,h)+'" rx="5" fill="'+color+'" opacity="'+(d.hours===null?".75":"1")+'"/><text x="'+(x+barW/2)+'" y="'+Math.max(11,y-6)+'" text-anchor="middle" fill="#f4f4f5" font-size="8" font-weight="700">'+(d.hours===null?"0h":value)+'</text><text x="'+(x+barW/2)+'" y="126" text-anchor="middle" fill="#a1a1aa" font-size="10">'+d.label+'</text>';
   }).join("");
-  el.innerHTML='<div class="sleep-chart-wrap"><div class="sleep-chart-head"><span class="sleep-chart-title">🌙 HORAS DE SUEÑO · 7 DÍAS</span><span class="sleep-chart-meta">Promedio: '+avg.toFixed(1)+' h</span></div>'+status+'<svg class="sleep-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Horas de sueño de los últimos siete días; barras turquesa, gris cuando no hay registro"><line x1="5" y1="'+(base-8/12*(base-top))+'" x2="315" y2="'+(base-8/12*(base-top))+'" stroke="#8b8b8b" stroke-width="1" stroke-dasharray="4 4" opacity=".8"/>'+bars+'</svg><div class="sleep-legend"><span><i class="sleep-swatch" style="background:#26D9C8"></i> Horas registradas</span><span><i class="sleep-swatch" style="background:#414141"></i> Sin registro</span><span><i class="sleep-swatch" style="background:#22C55E"></i> Meta: 8 h</span></div></div>';
+  el.innerHTML='<div class="sleep-chart-wrap"><div class="sleep-chart-head"><span class="sleep-chart-title">🌙 HORAS DE SUEÑO · 7 DÍAS</span><span class="sleep-chart-meta">Promedio: '+avg.toFixed(1)+' h</span></div>'+status+'<svg class="sleep-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Horas de sueño de los últimos siete días; verde si cumple 8 horas, rojo si no cumple y gris si no hay registro"><line x1="5" y1="'+(base-8/12*(base-top))+'" x2="315" y2="'+(base-8/12*(base-top))+'" stroke="#8b8b8b" stroke-width="1" stroke-dasharray="4 4" opacity=".8"/>'+bars+'</svg><div class="sleep-legend"><span><i class="sleep-swatch" style="background:#22C55E"></i> Objetivo cumplido · 8 h+</span><span><i class="sleep-swatch" style="background:#EF4444"></i> Objetivo no cumplido</span><span><i class="sleep-swatch" style="background:#414141"></i> Sin registro</span></div></div>';
 }
 function irADormir() {
   if (state.sleep.estado === "durmiendo") return;
