@@ -537,7 +537,7 @@ async function analyzeFilm(){
  if(f.size>18*1024*1024)return alert("Este clip supera 18 MB. Recorta un fragmento más corto.");
  const b=document.getElementById("film-analyze"),out=document.getElementById("film-result");b.disabled=true;b.textContent="Analizando vídeo...";
  try{const data=await fileAsBase64(f),mime=f.type||"video/mp4",focus=document.getElementById("film-focus").value,q=document.getElementById("film-question").value;
- const answer=await aiRequest({contents:[{parts:[{text:"Analiza este clip de fútbol como entrenador. Jugador posición "+state.pos+". Enfoque: "+focus+". Pregunta: "+q+". Describe solo lo que realmente se vea, separa observaciones de inferencias, da 3 aciertos, 3 mejoras y 2 ejercicios. No inventes métricas ni lesiones. Responde en español."},{inlineData:{mimeType:mime,data}}]}],generationConfig:{temperature:.35}});
+ const answer=await aiRequest({contents:[{parts:[{text:"Analiza este clip de fútbol como entrenador. Jugador posición "+state.pos+". Enfoque: "+focus+". Pregunta: "+q+". Describe solo lo que realmente se vea, separa observaciones de inferencias, da 3 aciertos, 3 mejoras y 2 ejercicios. No inventes métricas ni lesiones. Responde en español."},{inlineData:{mimeType:mime,data}}]}],generationConfig:{temperature:.35}},"gemini");
  out.innerHTML="<div class='drill-step'></div>";out.firstChild.textContent=answer;state.filmHistory=state.filmHistory||[];state.filmHistory.unshift({date:new Date().toLocaleDateString("es"),focus,answer});state.filmHistory=state.filmHistory.slice(0,10);guardarEstado();renderFilmHistory();
  }catch(e){out.textContent="No se pudo analizar: "+e.message;}finally{b.disabled=false;b.textContent="Analizar con IA";}
 }
@@ -558,7 +558,7 @@ async function estimateFoodPhoto(){
  out.textContent="Gemini está analizando tu comida...";
  try{
   const data=await fileAsBase64(f);
-  const raw=await aiRequest({contents:[{parts:[{text:"Identifica visualmente todos los alimentos visibles y estima una porción razonable. Devuelve SOLO un objeto JSON válido con name, calories, protein_g, carbs_g, fat_g. Usa números para los nutrientes. Las cantidades son estimaciones, no inventes precisión."},{inlineData:{mimeType:f.type,data}}]}]}, "gemini");
+  const raw=await aiRequest({contents:[{parts:[{text:"Identifica visualmente todos los alimentos visibles y estima una porción razonable. Devuelve SOLO un objeto JSON válido con name, calories, protein_g, carbs_g, fat_g. Usa números para los nutrientes. Las cantidades son estimaciones orientativas; si no puedes identificar un alimento o su porción, indícalo en name sin inventar precisión."},{inlineData:{mimeType:f.type,data}}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json"}}, "gemini");
   const clean=raw.replace(/```json|```/g,"").trim(),start=clean.indexOf("{"),end=clean.lastIndexOf("}");
   if(start<0||end<start)throw new Error("Gemini no devolvió los datos nutricionales en el formato esperado. Inténtalo otra vez.");
   const d=JSON.parse(clean.slice(start,end+1));
@@ -922,7 +922,7 @@ async function aiRequest(payload, providerOverride){
   throw e;
  }finally{clearTimeout(timeout);}
 }
-function geminiCall(prompt){return aiRequest({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.8}});}
+function geminiCall(prompt){return aiRequest({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.8}},"gemini");}
 async function probarConexionIA(){
  state.aiBaseUrl=document.getElementById("in-ai-url").value.trim().replace(/\/$/,"");state.aiProvider=document.getElementById("in-ai-provider").value;state.aiAccessToken=document.getElementById("in-ai-token").value.trim();guardarEstado();
  try{const t=await aiRequest({contents:[{parts:[{text:"Responde únicamente: ESPARTA conectada."}]}]});alert("✅ Conexión correcta: "+t);}catch(e){alert("No se pudo conectar: "+e.message);}
@@ -999,7 +999,7 @@ async function enviarChat() {
   if (aiReady()) {
     try {
       const prompt = "Eres Coach Ferguson, entrenador de fútbol de ESPARTA. Jugador: " + state.nombre + ", " + state.edad + " años, " + state.peso + "kg, posición " + state.pos + ", OVR " + calcularOVR() + ", atributos " + JSON.stringify(state.stats) + ". Prioriza sus debilidades y responde en español con consejos prácticos y seguros. MENTALIDAD DE ENTRENADOR: inspírate en el liderazgo de Sir Alex Ferguson en el Manchester United de 2008, sin afirmar que eres él ni imitar literalmente su identidad. Sé disciplinado, competitivo, exigente, directo y justo. No aceptes excusas repetidas: si el jugador admite que no entrenó o no cumplió, llámale la atención con firmeza, explícale la responsabilidad que tiene y ayúdale a fijar una acción concreta para corregirlo. Señala errores con claridad y exige esfuerzo, constancia, puntualidad y compromiso; reconoce los avances reales y apoya al jugador cuando atraviese dificultades. Corrige sin insultar, humillar, amenazar ni desmotivar. Nunca recomiendes entrenar con dolor o lesión, sobreentrenar ni poner en riesgo su salud; adapta la exigencia a su edad y recuperación. ESTILO DE RESPUESTA: por defecto responde de forma breve, clara, natural y directa (aproximadamente 2 a 5 frases). No des discursos largos, no repitas información ni añadas detalles que no te pidieron. Si el usuario pide explícitamente más detalle, una explicación completa, ejemplos o pasos, entonces amplía la respuesta todo lo necesario. En una conversación de entrenamiento, habla como un entrenador: escucha, corrige y haz una pregunta a la vez cuando sea útil. Nunca sacrifiques la precisión ni la seguridad por ser breve. Pregunta: " + txt;
-      const reply = await geminiCall(prompt) || respuestaFergusonLocal(txt);
+      const reply = await aiRequest({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7}},"groq") || respuestaFergusonLocal(txt);
       if (thinking.parentNode) thinking.remove();
       box.innerHTML += '<div class="msg ai">' + reply.replace(/\n/g, "<br>") + '</div>'; box.scrollTop = box.scrollHeight; return;
     } catch (e) {}
