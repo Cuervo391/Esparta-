@@ -555,6 +555,7 @@ async function estimateFoodPhoto(){
  if(!aiReady())return alert("Configura la conexión privada de ESPARTA en Perfil.");
  if(!f.type||!f.type.startsWith("image/"))return alert("Selecciona un archivo de imagen válido.");
  if(f.size>8*1024*1024)return alert("La foto debe pesar menos de 8 MB.");
+ const button=document.querySelector('button[onclick="estimateFoodPhoto()"]');if(button){button.disabled=true;button.textContent="Gemini está analizando...";}
  out.textContent="Gemini está analizando tu comida...";
  try{
   const data=await fileAsBase64(f);
@@ -568,7 +569,7 @@ async function estimateFoodPhoto(){
   document.getElementById("food-carbs").value=Number(d.carbs_g)||0;
   document.getElementById("food-fat").value=Number(d.fat_g)||0;
   out.textContent="Estimación orientativa cargada con Gemini. Revísala antes de guardarla.";
- }catch(e){out.textContent="No se pudo estimar con Gemini: "+e.message;}
+ }catch(e){out.textContent="No se pudo estimar con Gemini: "+e.message;}finally{if(button){button.disabled=false;button.textContent="Estimar desde fotografía";}}
 }
 
 function renderTodo() {
@@ -912,7 +913,7 @@ async function aiRequest(payload, providerOverride){
   const res=await fetch(state.aiBaseUrl.replace(/\/$/,"")+"/api/ai",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+state.aiAccessToken,"X-ESPARTA-Provider":provider},body:JSON.stringify(payload),signal:controller.signal});
   const data=await res.json().catch(()=>({}));
   if(!res.ok){
-   if(res.status===429)throw new Error("Se alcanzó el límite gratuito de Gemini. Inténtalo cuando se restablezca la cuota.");
+   if(res.status===429)throw new Error("Se alcanzó el límite de uso de "+provider+". Inténtalo más tarde o revisa la cuota del proveedor.");
    throw new Error(data.error||"El servidor ESPARTA rechazó la solicitud.");
   }
   if(!data.text)throw new Error("El proveedor no devolvió una respuesta. Inténtalo de nuevo.");
